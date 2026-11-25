@@ -98,6 +98,8 @@ Observations:
 - Clauses 8 and 1 supply about 70 percent of the summed count. They are the first to sample if precision needs work.
 - Clause 11 returned two records and none were relevant. It can be dropped in a future version without affecting recall on the known studies.
 - The exclusions applied were the title-only terms in the string. The category exclusion X2 was not applied.
+- 5 records found were duplicates and removed in the merge. this leaves 2071 papers to review.
+- 112 papers report having no abstract and must be flagged here.
 
 Limits of the validation: the sample DOIs tested were all retrieved, but the known studies list holds too few human terrestrial papers to split into development, validation and unseen sets (the protocol aims for 45 to 60), so no unbiased recall figure exists yet. Several known papers may not be indexed in Web of Science at all (for example agency conference proceedings), and no string can retrieve those.
 
