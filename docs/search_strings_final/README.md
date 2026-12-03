@@ -1,0 +1,13 @@
+# Final search strings (3 December 2026)
+
+Approved set for the three remaining Web of Science searches. Each `.txt` file is one line to paste into Web of Science Core Collection Advanced Search. Counts were run in Web of Science on 3 December 2026.
+
+| Module | File | Records | Notes |
+| :-- | :-- | --: | :-- |
+| HA human aquatic | `HA_v5_wos.txt` | 1,485 | Overall success metrics only. See `README_HA_v5.md`. |
+| NT natural terrestrial | `NT_v6_wos.txt` | 1,411 | Natural predators on prey that humans hunt (HT prey). See `README_NT_NA_v6.md`. |
+| NA natural aquatic | `NA_v6_wos.txt` | 1,206 | Natural predators on fished or hunted aquatic prey (HA prey). See `README_NT_NA_v6.md`. |
+
+HT stays at v3 (`docs/search_strings.md`, 2,076 records). Its title exclusion uses unquoted `angling`, which Web of Science reads as "angle", so quote it if HT is re-run.
+
+`docs/search_candidates_2026-12/` holds the earlier literature reviews and the broader v2/v4 candidates (HA 31,560, NT 5,654, NA 4,048 records). They are superseded by this folder.

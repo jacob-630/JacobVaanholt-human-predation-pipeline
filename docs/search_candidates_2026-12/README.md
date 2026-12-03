@@ -1,5 +1,7 @@
 # Candidate search strings for HA, NT and NA (December 2026)
 
+> Superseded by `docs/search_strings_final/` (3 Dec 2026). Kept for the literature reviews and benchmark lists.
+
 Revisions of the three modules that have not been run yet: HA v1 to **HA v2**, natural predator core v3 to **core v4** (shared by NT and NA), and NT and NA v3 to **NT v4** and **NA v4**. HT v3 is unchanged. Nothing here has been run in Web of Science, so there are no record counts yet. These replace the HA, NT and NA candidates in `docs/search_strings.md` once they have been tested.
 
 Each module was revised from the known studies list plus 15 to 25 further papers from its literature. Each one was then checked against a benchmark set with a small local script that treats NEAR as word distance. Several papers could be tested on title only. The benchmarks were also used to choose the terms, so the hit rates below are development-set recall, not independent estimates. The Web of Science DOI regression searches are the real test.
