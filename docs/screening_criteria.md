@@ -1,0 +1,53 @@
+# Screening criteria
+
+Version 1.0, 15 December 2026. Applies to all four modules (HT, HA, NT, NA). Agreed item by item with Jacob after a pilot of 25 NT records and a recheck of the first 63 HT labels.
+
+![Screening flowchart](figures/screening_flowchart.png)
+
+## Stage 1: title and abstract (ASReview)
+
+Work through the questions in order. The first "no" means the record is irrelevant. **If you're unsure at any step, label it relevant and tick Needs full text.**
+
+0. **Abstract.** A record with no abstract goes to a manual queue, where Jacob checks the paper itself. AI never decides these records (HT 112, HA 56, NT 8, NA 2 at export).
+1. **Prey.** The prey is a wild or feral vertebrate in the field. Natural water bodies count, including stocked ones.
+   Out: domestic animals, herded reindeer, invertebrates, lab or captive animals, hatchery ponds, enclosures, tanks.
+2. **Predator.** The predator is a human hunter, fisher or trapper (recreational, subsistence, commercial, ground-based cull or ethnographic), or a vertebrate predator of a species that humans hunt anywhere. Pest shooting counts as hunting, and hunting with dogs counts.
+   Out: poaching and bushmeat, falconry, bycatch, aircraft shooting (of any kind), poison, traps set for removal, capture by researchers, scavenging.
+3. **Outcome.** The paper observes prey being detected, approached, attacked, killed or captured, wounded or lost. Wounding prevalence (the % of live prey carrying pellets or bite scars) also counts.
+   Out: attitudes, economics, disease, survival, cause of death, harvest rate as % of the population, harvest totals with no effort.
+4. **Observed data.** The paper uses real observations (a model fitted to observed hunts is fine) or is a review.
+   Out: pure simulations and theory.
+
+**Relevant.** Three flags only: *Review*, *Needs full text*, *Wounding*. Anything else goes in the note box as a single word: `cull`, `ethnographic`, `n<10`.
+
+Judge the numbers, not the paper's purpose: a paper that uses CPUE or hunter sightings as a population index still reports hunting outcomes. Check what "harvest rate" means in each paper, since per hunter counts and % of the population does not. The word "encounter" can mean a researcher detecting animals in a capture-recapture study, which is not predation.
+
+## Stage 2: full text
+
+Stages, defined the same way for human and natural predators:
+
+| Stage | Definition | Fishing equivalent |
+| :-- | :-- | :-- |
+| Encounter | Prey detected (seen), legal or not | Fish encounters gear |
+| Approach | Stalk or chase begun | Fish follows or inspects lure |
+| Attack | Shot fired, strike, final rush | Bite or strike |
+| Kill | Killed or captured | Hooked and landed (catch-and-release counts) |
+| Loss | Wounded and lost, struck and lost, kill stolen | Bite-off, escape |
+
+Record whichever stages a paper reports. A jump across stages (e.g. encounter → kill) is allowed if you note which stages it spans. Choosing not to attack after an encounter is not coded by reason.
+
+Extract only **observed counts or rates calculated directly from them**. Model outputs and predictions are never extracted. A paper whose only numbers are model outputs is excluded at full text.
+
+| Data | Use |
+| :-- | :-- |
+| Stage proportions (successes ÷ tries, including wounding prevalence) | **Main analysis.** Human vs natural, stage differences, wounding |
+| Rates per time (kills or sightings per hunter-day, predator kill rates) | **Bonus.** Analysed separately, never pooled with proportions. Compare across predator types only per hour of active hunting |
+| Hunter season success (% of hunters who killed) | **Context only**, human only, never converted to a daily rate |
+| None of the above | **Exclude**, with the reason recorded for PRISMA |
+
+Small samples (n < 10 attempts) are kept with the `n<10` note and dropped in a sensitivity analysis. Reviews are mined for primary sources, and their data is not extracted twice. When the same dataset appears in several papers, all are screened in and merged at extraction.
+
+## Other rules
+
+- Date window 1980–2026. Any language is fine with an English abstract.
+- Labels in the HT and NT projects made before this version get rechecked against it before screening continues. The first recheck of the HT labels is in `/mnt/project-files/screening/HT_labels_recheck.csv` (project files).
