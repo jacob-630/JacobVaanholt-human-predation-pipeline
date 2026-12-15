@@ -1,6 +1,6 @@
 # Screening criteria
 
-Version 1.0, 15 December 2026. Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
+Version 1.1, 15 December 2026 (adds the gear-trial rule). Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
 
 This is the one-page summary. The full manual, with rationale, worked examples and instructions for a second reviewer or AI screener, is [screening_manual.md](screening_manual.md).
 
@@ -20,7 +20,9 @@ Work through the questions in order. The first "no" means the record is irreleva
 4. **Observed data.** The paper uses real observations (a model fitted to observed hunts is fine) or is a review.
    Out: pure simulations and theory.
 
-**Relevant.** Three flags only: *Review*, *Needs full text*, *Wounding*. Anything else goes in the note box as a single word: `cull`, `ethnographic`, `n<10`.
+**Relevant.** Three flags only: *Review*, *Needs full text*, *Wounding*. Anything else goes in the note box as a single word: `cull`, `ethnographic`, `n<10`, `gear trial`.
+
+**Gear trials** (hook, lure or bait comparisons) are relevant only if they report strike, hook, landing or loss counts, or catch per angler effort. Trials that report only injury, hooking location or release mortality are out. At extraction, use the control gear or pool the arms.
 
 Judge the numbers, not the paper's purpose: a paper that uses CPUE or hunter sightings as a population index still reports hunting outcomes. Check what "harvest rate" means in each paper, since per hunter counts and % of the population does not. The word "encounter" can mean a researcher detecting animals in a capture-recapture study, which is not predation.
 
