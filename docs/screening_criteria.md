@@ -2,6 +2,8 @@
 
 Version 1.0, 15 December 2026. Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
 
+This is the one-page summary. The full manual, with rationale, worked examples and instructions for a second reviewer or AI screener, is [screening_manual.md](screening_manual.md).
+
 ![Screening flowchart](figures/screening_flowchart.png)
 
 ## Stage 1: title and abstract (ASReview)
