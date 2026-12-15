@@ -1,6 +1,6 @@
 # Screening criteria
 
-Version 1.0, 15 December 2026. Applies to all four modules (HT, HA, NT, NA). Agreed item by item with Jacob after a pilot of 25 NT records and a recheck of the first 63 HT labels.
+Version 1.0, 15 December 2026. Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
 
 ![Screening flowchart](figures/screening_flowchart.png)
 
@@ -8,7 +8,7 @@ Version 1.0, 15 December 2026. Applies to all four modules (HT, HA, NT, NA). Agr
 
 Work through the questions in order. The first "no" means the record is irrelevant. **If you're unsure at any step, label it relevant and tick Needs full text.**
 
-0. **Abstract.** A record with no abstract goes to a manual queue, where Jacob checks the paper itself. AI never decides these records (HT 112, HA 56, NT 8, NA 2 at export).
+0. **Abstract.** A record with no abstract goes to a manual queue for human review of the paper only. AI never decides these records (HT 112, HA 56, NT 8, NA 2 at export).
 1. **Prey.** The prey is a wild or feral vertebrate in the field. Natural water bodies count, including stocked ones.
    Out: domestic animals, herded reindeer, invertebrates, lab or captive animals, hatchery ponds, enclosures, tanks.
 2. **Predator.** The predator is a human hunter, fisher or trapper (recreational, subsistence, commercial, ground-based cull or ethnographic), or a vertebrate predator of a species that humans hunt anywhere. Pest shooting counts as hunting, and hunting with dogs counts.
