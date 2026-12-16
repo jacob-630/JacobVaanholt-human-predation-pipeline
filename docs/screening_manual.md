@@ -1,6 +1,6 @@
 # Screening manual
 
-Version 1.0, 15 December 2026. This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
+Version 1.1, 15 December 2026 (1.1 adds rule 34 on gear trials). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
 
 ## Contents
 
@@ -121,6 +121,7 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 17 | In catch-and-release angling, catching the fish counts as success even though it is released. | The capture succeeded. Release happens afterwards. |
 | 18 | Researchers capturing animals (darting, netting, live-trapping for collars) is excluded. | It is not predation. |
 | 19 | Lab and captive studies are excluded. Natural water bodies are included, stocked or not. Fully controlled systems (hatchery ponds, enclosures, tanks) are excluded. | Behaviour in controlled systems doesn't reflect real hunts. |
+| 34 | Gear trials (hook, lure or bait comparisons) are included only if they report stage counts for the fishing (bites or strikes, hooked, landed, lost) or a catch rate per angler effort. Add the note `gear trial`. At extraction, use the standard or control gear (or pool the arms) and treat gear type as a moderator. Trials that report only injury, hooking location or release mortality are excluded. | Gear trials are often the only angling papers that count each stage, but they are manipulations, not ordinary fishing. Injury after capture says nothing about hunting success. |
 
 ### Data
 
@@ -187,6 +188,7 @@ These are real records from the HT and NT projects.
 - **"Encounter."** This can mean a researcher detecting an animal (capture-recapture, camera traps). That is not predation.
 - **"Hunting success" used loosely.** Activity or diet papers sometimes mention hunting success as an interpretation without any data on hunts.
 - **Livestock mixed with wild prey.** Keep the record if the wild prey part has outcome data (e.g. snow leopards killing both livestock and bharal).
+- **Hook and lure trials.** The circle-hook literature is large. Most of it is about injury and release mortality, which is out (rule 34). Keep only trials with strike, hook or landing counts, or catch per effort.
 - **Records in the "wrong" module.** Human hunting data found by a natural module, or the reverse, is screened on its own merits.
 
 ## 8. ASReview workflow
