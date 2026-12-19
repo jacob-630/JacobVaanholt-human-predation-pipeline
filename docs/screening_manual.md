@@ -1,6 +1,6 @@
 # Screening manual
 
-Version 1.2, 19 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-37 after in-app screening). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
+Version 1.2, 19 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
 
 ## Contents
 
@@ -122,6 +122,7 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 18 | Researchers capturing animals (darting, netting, live-trapping for collars) is excluded. | It is not predation. |
 | 19 | Lab and captive studies are excluded. Natural water bodies are included, stocked or not. Fully controlled systems (hatchery ponds, enclosures, tanks) are excluded. | Behaviour in controlled systems doesn't reflect real hunts. |
 | 34 | Gear trials (hook, lure or bait comparisons) are included only if they report stage counts for the fishing (bites or strikes, hooked, landed, lost) or a catch rate per angler effort. Add the note `gear trial`. At extraction, use the standard or control gear (or pool the arms) and treat gear type as a moderator. Trials that report only injury, hooking location or release mortality are excluded. | Gear trials are often the only angling papers that count each stage, but they are manipulations, not ordinary fishing. Injury after capture says nothing about hunting success. |
+| 39 | Gill nets and other passive nets are excluded. In papers comparing nets with hook gear, use only the hook data. | Nets don't match the question: there is no active strike or attack to succeed or fail (decided 19 Dec 2026). |
 
 ### Data
 
@@ -139,6 +140,7 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 35 | A rate of attempts with no outcome (e.g. porpoise capture attempts, or buzzes, per hour) is included as rate-per-time data. | It still measures hunting effort and can pair with kill rates from other papers. |
 | 36 | Natural predators hunting birds on land or shore (e.g. raptors on shorebirds) belong in NT, even if they were found in NA. Label them relevant in whichever module they appear in, and note the module. | Records can't be moved between ASReview projects. |
 | 37 | Papers whose kills are only predicted by a model (e.g. GPS-cluster kill sites never checked in the field) are excluded. Papers with field-verified kills are included. | Applies rule 23 to kill-rate studies. |
+| 38 | Fenced areas are included when conditions stay wild: prey free-ranging inside the fence, natural hunting and escape possible (e.g. large private game reserves). Small enclosures and pens stay excluded (rule 19). | What matters is whether hunts and outcomes match what would happen in the wild (decided 19 Dec 2026). |
 
 ### Process
 
