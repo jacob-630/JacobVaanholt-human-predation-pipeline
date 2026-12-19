@@ -1,6 +1,6 @@
 # Screening manual
 
-Version 1.1, 15 December 2026 (1.1 adds rule 34 on gear trials). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
+Version 1.2, 19 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-37 after in-app screening). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
 
 ## Contents
 
@@ -53,7 +53,7 @@ The question to ask is: **"Could this paper give us an observed count of what ha
 
 **Human predator.** A person who hunts, fishes or traps for recreation, food or sale. This includes Indigenous and ethnographic hunters, and culling done by ground hunters on foot or with dogs.
 
-**Natural predator.** A non-human vertebrate predator whose prey includes a species that humans hunt anywhere in the world (for example wolves on elk, leopards on chital, ravens on pigeons, seals on salmon). This is the prey-overlap rule used to build the NT and NA searches.
+**Natural predator.** A non-human vertebrate predator whose prey includes a species that humans hunt anywhere in the world (for example wolves on elk, leopards on chital, ravens on pigeons, seals on salmon). This is the prey-overlap rule used to build the NT and NA searches. Once a paper is found, that predator's hunts on any wild vertebrate prey count (rule 1).
 
 **Stages of a hunt.** These are defined in the same way for both kinds of predator:
 
@@ -83,7 +83,7 @@ Work through the questions in order. **The first "no" makes the record irrelevan
 | :-- | :-- | :-- |
 | 0 | Does the record have an abstract? | Send it to the manual queue (section 9). Do not decide it. |
 | 1 | Is the prey a wild or feral vertebrate in a field setting? | Irrelevant |
-| 2 | Is the predator a human hunter, fisher or trapper, or a vertebrate predator of a species that humans hunt? | Irrelevant |
+| 2 | Is the predator a human hunter, fisher or trapper, or a vertebrate natural predator (rule 1)? | Irrelevant |
 | 3 | Does the paper observe prey being detected, approached, attacked, killed or captured, wounded or lost, or report the % of live prey carrying wounds? | Irrelevant |
 | 4 | Is it based on real observations, or is it a review? | Irrelevant |
 
@@ -97,9 +97,9 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 
 | # | Rule | Rationale |
 | :-- | :-- | :-- |
-| 1 | Prey must be wild vertebrates. Natural predators are included only when they prey on a species that humans hunt. | Keeps the human and natural sets comparable (prey-overlap rule). |
+| 1 | Prey must be wild vertebrates. The searches target natural predators of species that humans hunt, but a natural predator hunting other prey (e.g. coyotes on voles, raptors on shorebirds) is also included. | The prey-overlap rule keeps the searches focused. Hunts on other prey still give a baseline success rate for that predator (decided 19 Dec 2026). |
 | 2 | Feral animals count as wild. | They live and escape like wild animals. |
-| 3 | Herded semi-domestic reindeer count as livestock and are excluded. | They are owned and managed. |
+| 3 | Free-ranging semi-domestic reindeer count as wild prey. Reindeer kept like livestock (fenced, corralled or closely herded) are excluded. | Free-ranging reindeer detect and escape predators like wild ones (decided 19 Dec 2026). |
 | 4 | "A species humans hunt" means hunted anywhere, not necessarily in the study area. Pest shooting counts as hunting. | Avoids judging local legality. |
 | 5 | Natural predators must be vertebrates. | Matches the scope of the searches. |
 | 6 | Scavenging is not predation and is excluded. | There is no hunt to succeed or fail at. |
@@ -132,16 +132,19 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 22 | Natural predator kill rates (kills per predator per day, days per kill) are included at title and abstract as rate-per-time data. | They are the natural equivalent of kills per hunter-day. |
 | 23 | Include at title and abstract if the paper works with observed hunts, kills, sightings or attempts, even if it then fits a model. At full text, extract only observed counts or rates calculated directly from them. Model outputs and predictions are never extracted. Pure simulations are excluded. | The review needs actual data, not model estimates. |
 | 24 | Prey-side rates are excluded: harvest rate as % of the population, survival, cause of death. | They measure the effect on the prey population, not hunting success. |
-| 25 | Exception to rule 24: wounding prevalence (the % of live animals carrying pellets or bite scars) is included, with the Wounding flag. | It is evidence for research question 3. |
+| 25 | Exception to rule 24: wounding prevalence (the % of live animals carrying pellets, bite scars or other injuries) is included, with the Wounding flag. This includes reviews where injury causes are mixed; extract the % of the population showing injury. | It is evidence for research question 3. |
 | 26 | Small samples are included, with the note `n<10` when fewer than 10 attempts are reported. | Small samples carry little weight in a meta-analysis. A sensitivity analysis drops them. |
 | 27 | Reviews are included and flagged Review. Their data is taken from the original papers, so nothing is counted twice. | Reviews lead to primary studies. |
 | 28 | When the same dataset appears in several papers, all of them are screened in. Duplicates are merged at extraction. | Overlap is easier to judge from full texts. |
+| 35 | A rate of attempts with no outcome (e.g. porpoise capture attempts, or buzzes, per hour) is included as rate-per-time data. | It still measures hunting effort and can pair with kill rates from other papers. |
+| 36 | Natural predators hunting birds on land or shore (e.g. raptors on shorebirds) belong in NT, even if they were found in NA. Label them relevant in whichever module they appear in, and note the module. | Records can't be moved between ASReview projects. |
+| 37 | Papers whose kills are only predicted by a model (e.g. GPS-cluster kill sites never checked in the field) are excluded. Papers with field-verified kills are included. | Applies rule 23 to kill-rate studies. |
 
 ### Process
 
 | # | Rule | Rationale |
 | :-- | :-- | :-- |
-| 29 | Title and abstract screening is inclusive. If you're unsure, label the record relevant and tick Needs full text. | Missing a relevant paper costs more than reading one extra full text. |
+| 29 | Title and abstract screening is inclusive. A human reviewer who is unsure labels the record relevant and ticks Needs full text. An AI screener that is unsure stops and asks a human reviewer before labelling. | Missing a relevant paper costs more than reading one extra full text, and the human reviewer wants to check every uncertain call (decided 19 Dec 2026). |
 | 30 | Use the label, three flags (Review, Needs full text, Wounding) and short notes. | Keeps screening fast. Everything else is extracted later. |
 | 31 | Records with no abstract go to the manual queue. A human reviewer checks the paper itself, and AI never decides them. | A title alone is too little to judge reliably. |
 | 32 | The 1980–2026 date window applies. Any language is fine if there is an English abstract. | From the protocol. |
@@ -240,11 +243,11 @@ When an AI model pre-screens records, give it this manual and the following inst
 
 - Screen one record at a time, using only its title and abstract.
 - If the abstract is empty, return `manual` and do not judge the record.
-- Otherwise apply steps 1–4 in section 4 and the rules in section 5. When unsure, return `relevant` with `needs_full_text: true`.
+- Otherwise apply steps 1–4 in section 4 and the rules in section 5. When unsure, return `ask` and say what the question is (rule 29). Do not guess.
 - Return one line of JSON per record:
 
 ```json
-{"id": "<record id>", "decision": "relevant | irrelevant | manual", "failed_step": "1 | 2 | 3 | 4 | null", "flags": ["review", "needs_full_text", "wounding"], "note": "<at most 20 words, naming the rule number where one applies>"}
+{"id": "<record id>", "decision": "relevant | irrelevant | manual | ask", "failed_step": "1 | 2 | 3 | 4 | null", "flags": ["review", "needs_full_text", "wounding"], "note": "<at most 20 words, naming the rule number where one applies>"}
 ```
 
 - Never write AI decisions into ASReview directly. A human reviewer checks them first, because labels train the model.
