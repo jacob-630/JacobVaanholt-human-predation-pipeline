@@ -1,6 +1,6 @@
 # Screening manual
 
-Version 1.2, 19 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
+Version 1.3, 20 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
 
 ## Contents
 
@@ -115,7 +115,7 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 11 | The `ethnographic` note covers traditional or forager hunting. Modern Indigenous subsistence hunting with rifles is treated as ordinary hunting. | The note marks a hunting style, not an identity. |
 | 12 | Recreational, subsistence and commercial hunting and fishing are all included. | All are human predation. |
 | 13 | Hunting with dogs is included, because the dog is a tool. Falconry is excluded, per the protocol. | Falconry is predation by a bird. |
-| 14 | Poaching and bushmeat hunting are excluded. | Data quality is poor, the practice may not resemble ordinary hunting, and the searches don't target it. |
+| 14 | Poaching (illegal hunting) is excluded. Legal or customary bushmeat (wild-meat) hunting, for food or for sale, is included like any other commercial or subsistence hunting. Add the note `bushmeat`. Where legality is unclear from the abstract (e.g. hunting in or near a park), include and check at full text. | Bushmeat hunters mostly use the same methods as other hunters (shotguns, plus snares), and many studies are researcher hunter follows with good encounter and catch data. Poaching data are poor and hidden (revised 20 Dec 2026; until then all bushmeat was excluded). |
 | 15 | Human trapping is included. Captures per trap-night are a rate per time. Captures per animal that visits a trap are a stage proportion. | Uses the same denominators as the rest of the review. |
 | 16 | Commercial fishing is included (mostly catch per effort). Bycatch is excluded. | Bycatch is not the target of the hunt. |
 | 17 | In catch-and-release angling, catching the fish counts as success even though it is released. | The capture succeeded. Release happens afterwards. |
@@ -123,6 +123,7 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 19 | Lab and captive studies are excluded. Natural water bodies are included, stocked or not. Fully controlled systems (hatchery ponds, enclosures, tanks) are excluded. | Behaviour in controlled systems doesn't reflect real hunts. |
 | 34 | Gear trials (hook, lure or bait comparisons) are included only if they report stage counts for the fishing (bites or strikes, hooked, landed, lost) or a catch rate per angler effort. Add the note `gear trial`. At extraction, use the standard or control gear (or pool the arms) and treat gear type as a moderator. Trials that report only injury, hooking location or release mortality are excluded. | Gear trials are often the only angling papers that count each stage, but they are manipulations, not ordinary fishing. Injury after capture says nothing about hunting success. |
 | 39 | Gill nets and other passive nets are excluded. In papers comparing nets with hook gear, use only the hook data. | Nets don't match the question: there is no active strike or attack to succeed or fail (decided 19 Dec 2026). |
+| 40 | Papers that pool several methods (e.g. eradication or subsistence studies mixing ground shooting, dogs and traps or snares) are included with the note `mixed methods, filter by method at extraction`. At extraction, keep only data from methods that are in scope, or drop the paper if they can't be separated. | Abstracts rarely split results by method, and the in-scope part is often reported separately in the full text (decided 20 Dec 2026). |
 
 ### Data
 
