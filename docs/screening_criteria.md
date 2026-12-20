@@ -1,6 +1,6 @@
 # Screening criteria
 
-Version 1.2, 19 December 2026 (1.1 adds the gear-trial rule; 1.2 adds scope decisions from in-app screening and the stop-and-ask rule for AI screening). Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
+Version 1.3, 20 December 2026 (1.1 adds the gear-trial rule; 1.2 adds scope decisions from in-app screening and the stop-and-ask rule for AI screening; 1.3 brings in legal bushmeat hunting and mixed-method papers). Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
 
 This is the one-page summary. The full manual, with rationale, worked examples and instructions for a second reviewer or AI screener, is [screening_manual.md](screening_manual.md).
 
@@ -13,8 +13,8 @@ Work through the questions in order. The first "no" means the record is irreleva
 0. **Abstract.** A record with no abstract goes to a manual queue for human review of the paper only. AI never decides these records (HT 112, HA 56, NT 8, NA 2 at export).
 1. **Prey.** The prey is a wild or feral vertebrate in the field. Natural water bodies count, including stocked ones. Free-ranging semi-domestic reindeer count as wild.
    Out: domestic animals, livestock-like herded or fenced reindeer, invertebrates, lab or captive animals, hatchery ponds, small enclosures, tanks. Large fenced reserves with wild-like conditions are in.
-2. **Predator.** The predator is a human hunter, fisher or trapper (recreational, subsistence, commercial, ground-based cull or ethnographic), or a vertebrate natural predator. The searches target natural predators of species that humans hunt, but a natural predator's hunts on other prey (e.g. voles, shorebirds) are also in, as a baseline for that predator. Pest shooting counts as hunting, and hunting with dogs counts.
-   Out: poaching and bushmeat, falconry, bycatch, gill nets and other passive nets, aircraft shooting (of any kind), poison, traps set for removal, capture by researchers, scavenging.
+2. **Predator.** The predator is a human hunter, fisher or trapper (recreational, subsistence, commercial including legal bushmeat, ground-based cull or ethnographic), or a vertebrate natural predator. The searches target natural predators of species that humans hunt, but a natural predator's hunts on other prey (e.g. voles, shorebirds) are also in, as a baseline for that predator. Pest shooting counts as hunting, and hunting with dogs counts. Papers that pool in-scope and out-of-scope methods are in, with a note to filter by method at extraction.
+   Out: poaching (illegal hunting), falconry, bycatch, gill nets and other passive nets, aircraft shooting (of any kind), poison, traps set for removal, capture by researchers, scavenging.
 3. **Outcome.** The paper observes prey being detected, approached, attacked, killed or captured, wounded or lost. Wounding prevalence (the % of live prey carrying pellets, bite scars or other injuries, even when causes are mixed) also counts. A rate of attempts with no outcome (e.g. capture attempts per hour) also counts.
    Out: attitudes, economics, disease, survival, cause of death, harvest rate as % of the population, harvest totals with no effort.
 4. **Observed data.** The paper uses real observations (a model fitted to observed hunts is fine) or is a review.
