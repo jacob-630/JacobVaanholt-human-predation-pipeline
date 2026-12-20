@@ -1,6 +1,8 @@
 # Data Extraction Manual
 
-Version 0.1 (draft), 20 December 2026. This manual explains how to extract data from the full texts of papers that pass screening. It follows on from the [screening manual](screening_manual.md): the stages, the three kinds of success measure and the scope rules are defined there and are not repeated here. Extraction is done by Claude, in two independent passes. Automatic checks run on every pass. A human reviewer checks every row the checks flag and every row where the two passes disagree.
+Version 0.2 (draft), 20 December 2026. This manual explains how to extract data from the full texts of papers that pass screening. It follows on from the [screening manual](screening_manual.md): the stages, the three kinds of success measure and the scope rules are defined there and are not repeated here.
+
+The design follows current guidance and evidence on AI-assisted extraction (section 12). Claude takes the place of the first human extractor, and a human reviewer takes the place of the second. Claude extracts each paper in two passes that use different methods, and automatic checks run on every pass. A human reviewer then verifies every number that enters the main analysis against the paper, plus anything flagged and a random sample of the rest. Before the main run, the approach is validated on papers that a human reviewer has extracted independently (section 10).
 
 Contents
 
@@ -11,9 +13,12 @@ Contents
 5. Row fields
 6. Extraction rules
 7. Automatic checks
-8. Two passes and human review
+8. Two passes and human verification
 9. Instructions for the Claude extractor
-10. Pilot test, 20 December 2026
+10. Validation before the main run
+11. Reporting
+12. Basis in current methods
+13. Pilot test, 20 December 2026
 
 ## 1. What is extracted
 
@@ -33,12 +38,13 @@ A paper with no row of any family is excluded at full text, with a reason (secti
 ## 2. Workflow
 
 1. **Get the full text.** Save it as `data/raw/fulltext/<record_id>.pdf`.
-2. **Pass A.** A Claude session reads the PDF and writes `data/interim/extraction/<record_id>.passA.json` following section 9. Claude looks at the page image of every table it extracts from.
-3. **Pass B.** A separate Claude session that has not seen pass A does the same and writes `<record_id>.passB.json`.
+2. **Pass A (whole paper).** A Claude session reads the whole PDF and writes `data/interim/extraction/<record_id>.passA.json` following section 9. Claude looks at the page image of every table it extracts from.
+3. **Pass B (number sweep).** A separate Claude session that has not seen pass A works through the paper one section and one table at a time, and lists every count, rate or percentage that could become a row. It writes `<record_id>.passB.json`. The method differs from pass A on purpose. Two runs of the same model with the same method tend to miss the same numbers, and missed numbers are the commonest LLM extraction error (section 12).
 4. **Automatic checks.** Run `src/extraction/check_rows.py` on both passes (section 7).
 5. **Compare.** Run `src/extraction/compare_passes.py` on the two passes (section 8).
-6. **Human review.** The reviewer resolves the flagged rows and disagreements against the page images, and saves the agreed record as `<record_id>.final.json`.
-7. **Load.** Final records are loaded into the review database (not built yet).
+6. **Review queue.** Run `src/extraction/review_queue.py`. It lists the rows the human reviewer must verify, and why (section 8).
+7. **Human verification.** The reviewer checks each queued row against the page, corrects it if needed, and saves the agreed record as `<record_id>.final.json`.
+8. **Load.** Final records are loaded into the review database (not built yet).
 
 The PDFs and extraction files stay in `data/`, which git ignores. The code and this manual stay in the repository.
 
@@ -57,6 +63,7 @@ The PDFs and extraction files stay in `data/`, which git ignores. The code and t
 | Field | Content |
 | :-- | :-- |
 | `record_id` | As above |
+| `extractor` | Who made the pass: `{"model": "<exact model name and version>", "date": "YYYY-MM-DD", "pass": "A", "brief_version": "0.2"}`. A human extraction uses `"model": "human"`. Needed for reporting (section 11). |
 | `title`, `citation`, `doi` | Title exactly as printed in the paper. The title is used to check that the PDF is the right paper. |
 | `module` | HT, HA, NT or NA. Fix it if screening put the paper in the wrong module (e.g. raptors on shorebirds belong in NT). |
 | `predator_type` | `human` or `natural` |
@@ -131,9 +138,9 @@ python src/extraction/check_rows.py --pdf-dir data/raw/fulltext --json-dir data/
 
 Requires `pymupdf` and `pymupdf4llm`.
 
-## 8. Two passes and human review
+## 8. Two passes and human verification
 
-Two independent passes replace a second human extractor. `src/extraction/compare_passes.py` matches the rows of the two passes on their numbers (family, n_tries, n_success, value), not their wording. It reports:
+`src/extraction/compare_passes.py` matches the rows of the two passes on their numbers (family, n_tries, n_success, value), not their wording. It reports:
 
 - rows found by only one pass
 - matched rows that differ in stage, unit, aggregation, arm or flags
@@ -143,19 +150,25 @@ Two independent passes replace a second human extractor. `src/extraction/compare
 python src/extraction/compare_passes.py data/interim/extraction/HT_0123.passA.json data/interim/extraction/HT_0123.passB.json
 ```
 
-The human reviewer looks at:
+Agreement between the two passes is **not** treated as verification. Both passes come from the same model, so their errors are not independent. Human checking is set by how much a number matters:
 
-1. every disagreement between passes
-2. every row a check flagged
-3. every row of a scanned PDF
-4. every `rejected` entry marked `alignment unclear` or `author request`
-5. a random 10% of rows that passed everything, to estimate the error rate of unflagged rows
+| Tier | Rows | Human check |
+| :-- | :-- | :-- |
+| 1 | Every P and W row (the numbers that go into the main analysis and the wounding question) | Every row: n_tries, n_success, stage span and arm checked against the page |
+| 2 | R and S rows, and paper fields | Rows a check flagged, rows the passes disagree on, every row from a scanned PDF, and a random 10% of the rest |
+| 3 | `rejected` entries marked `alignment unclear` or `author request`, and excluded papers | Every one: confirm the decision |
 
-Agreement between passes (rows matched ÷ all rows) and the error rate in the random 10% are reported in the thesis methods.
+Verifying means confirming a number on the page, using the quote and location. It does not mean extracting the paper again. Any error found in the random 10% of tier 2 is logged. If more than 5% of those sampled rows are wrong, tier 2 is checked in full for that batch.
+
+```
+python src/extraction/review_queue.py --json-dir data/interim/extraction --out data/interim/extraction/review_queue.csv
+```
+
+The queue is a spreadsheet with one line per row to check. It has columns to mark the row correct or give the corrected value, and these feed the error rates reported in section 11.
 
 ## 9. Instructions for the Claude extractor
 
-Give each pass this brief, the screening manual, this manual and the PDF. Pass B must run in a different session from pass A and must not see pass A's output.
+Give each pass this brief, the screening manual, this manual and the PDF. Pass B must run in a different session from pass A and must not see pass A's output. The model should read the PDF itself (text and page images), not text pasted from a converter.
 
 > You are extracting data for a systematic review of predation success by human and natural predators on wild vertebrate prey. Read the screening manual (sections 3 and 5) and the extraction manual. Then read the whole PDF, including tables and figure captions, and view the page image of every page that has a table you use.
 >
@@ -168,7 +181,50 @@ Give each pass this brief, the screening manual, this manual and the PDF. Pass B
 >
 > Do not guess. A number you can't place goes in `rejected` with the reason, for the human reviewer.
 
-## 10. Pilot test, 20 December 2026
+For **pass B**, replace steps 3 and 4 with:
+
+> 3. Work through the paper in order: abstract, methods, each results subsection, each table (using its page image), each figure caption, discussion. In each part, list every count, rate or percentage that describes predators detecting, approaching, attacking, killing or losing prey, or the effort spent hunting.
+> 4. Turn each into a row or a `rejected` entry under the same rules as pass A. Don't skip a number because it looks minor: the comparison with pass A decides what was missed.
+
+Record the model name and version and the date in `extractor` for both passes. Keep the brief, the model and its settings fixed for the whole main run. If any of them change, run the validation in section 10 again on a few papers.
+
+## 10. Validation before the main run
+
+The joint position statement of Cochrane, Campbell, JBI and the Collaboration for Environmental Evidence asks reviewers to show that an AI tool works for their own review before relying on it (section 12). Published accuracy figures come from medical trials, which are far more uniformly reported than field studies of hunting.
+
+1. Choose about 10 included papers. Mix human and natural predators, scanned and born-digital PDFs, and papers with tables.
+2. A human reviewer extracts them using this manual, **before** seeing any Claude output, so the reference isn't anchored on Claude's answers.
+3. Claude runs passes A and B on the same papers, and the normal checks and human verification follow.
+4. Where the reference and Claude's final rows differ, the reviewer goes back to the paper and decides which is right. Human extraction makes mistakes too.
+5. Run `src/extraction/validation_metrics.py` to compare Claude's final rows with the corrected reference. For P and W rows it reports recall (share of reference rows Claude found), precision (share of Claude's rows that are real) and the share of matched rows with exactly the right numbers.
+
+Go ahead with the main run only if, after human verification, no tier 1 errors remain and recall of P and W rows is at least 95%. If recall is lower, revise the brief and repeat on new papers. Recall is the measure to watch: published studies find that missed numbers are far more common than invented ones.
+
+## 11. Reporting
+
+The thesis methods should state:
+
+- that extraction was AI-assisted, the model name and version, the dates it was used, and that the brief (section 9) and model settings were kept fixed
+- the workflow: two Claude passes, automatic checks, tiered human verification (section 8)
+- results of the validation (section 10): recall, precision and number accuracy for P and W rows
+- the share of rows a human checked, and the error rates found in tier 1 and in the tier 2 random sample
+- the limits: one human reviewer, same model for both passes, scanned PDFs
+
+Keep the brief, every pass file, the review queue with its corrections, and the validation output. They are the record that lets someone else audit the extraction.
+
+## 12. Basis in current methods
+
+Duplicate extraction by two people working independently has long been the standard, and the Cochrane Handbook expects it at least for outcome data. Current guidance and evidence on AI assistance:
+
+- **Joint position statement, 2025** (Cochrane, Campbell Collaboration, JBI, Collaboration for Environmental Evidence; Flemyng et al. 2025, JBI Evidence Synthesis 23:2162–2166). AI is acceptable with human oversight. The review team stays responsible, must justify the AI use, should check that the tool works in their own review, and must report the tool, version, date, purpose and limitations. It supports the RAISE recommendations (Responsible use of AI in evidence SynthEsis), which were still in development in 2025.
+- **Gartlehner et al. 2025, AI-assisted data extraction with a large language model: a study within reviews** (medRxiv preprint). Across six reviews and 9,341 data items, Claude extraction followed by human checking had fewer incorrect items than human extraction with human checking (9.0% vs 11.0%). Major errors were about equal (2.5% vs 2.7%), and it saved about 41 minutes per study. Missed data was the commonest error in both arms.
+- **ASPIRE study, 2026** (Research Synthesis Methods). An LLM replaced one of two human extractors across 147 trials. It cut time by about 82%, and true error rates were similar to humans. But for the numbers a meta-analysis needs, the LLM was wrong in about 77% of the cells where the two extractors disagreed. The authors recommend that the LLM replace one extractor only, with an independent human check focused on numeric inputs.
+- **Benchmarks of statistical extraction, 2025–2026** (e.g. arXiv 2507.15152; Oami et al. 2026, Frontiers in Digital Health; Kataoka et al. 2026, Research Synthesis Methods). Numeric results are the hardest fields, and omissions far outnumber invented values. Prompts written for the specific review help more than self-checking does, and results vary between repeated runs. All recommend a human check of every effect-size input.
+- **Ecology pipelines** (Krishna Moorthy et al., EcoEvoRxiv; Parkinson et al. 2026, Ecological Informatics). They recommend structured output, source text for every answer, working section by section to reduce omissions, and validating a sample against expert extraction. Numbers from figures were too unreliable to use without a human check.
+
+How this manual applies it: Claude replaces the first extractor (passes A and B). Every number that enters the main analysis is checked by a human (tier 1). Pass B uses a different method to catch omissions. The approach is validated on independently extracted papers before the main run, and the reporting covers everything the position statement lists.
+
+## 13. Pilot test, 20 December 2026
 
 Eight PDFs were extracted by hand in a Claude session and checked with the scripts. They cover scanned JSTOR files, born-digital files, a conference proceedings paper and a PDF that opens with part of another article. Five papers gave 20 rows (6 P, 9 R, 5 S); three were excluded (successful hunters only, harvest totals only, a synthesis paper).
 
