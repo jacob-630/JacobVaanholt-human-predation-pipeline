@@ -158,6 +158,14 @@ Agreement between the two passes is **not** treated as verification. Both passes
 | 2 | R and S rows, and paper fields | Rows a check flagged, rows the passes disagree on, every row from a scanned PDF, and a random 10% of the rest |
 | 3 | `rejected` entries marked `alignment unclear` or `author request`, and excluded papers | Every one: confirm the decision |
 
+**Reducing tier 1 once accuracy is shown.** Checking every P and W row is the starting rule, not a permanent one. Once the validation (section 10) and the first batch of about 50 papers are done, tier 1 can be cut to the rows most likely to be wrong, if the agreed rows have proved reliable:
+
+- Measure the error rate among P and W rows that both passes found with identical numbers and that no check flagged ("clean agreed rows"). Use the validation papers plus every tier 1 row checked in the first batch.
+- If that error rate is 2% or lower (with at least 100 clean agreed rows checked), switch to reduced checking. From then on, the reviewer checks every P and W row that was flagged, disputed, derived (rule 6), read from a figure or taken from a scanned PDF, plus a random 20% of clean agreed rows.
+- Keep logging errors in the 20% sample. If the error rate in a batch rises above 2%, check that batch in full and return to full tier 1 checking.
+
+This is acceptance sampling: the share of rows checked depends on the measured error rate, and both are reported (section 11). Recent studies support it. Rows where independent extractions agree are rarely wrong, and disagreement picks out most errors (Wittlinger et al. 2026, medRxiv; Macháček et al. 2026, Research Square). Those studies compared different models, or a model with a human. Both of our passes use the same model, which is why the reduction has to be earned on this review's own data first.
+
 Verifying means confirming a number on the page, using the quote and location. It does not mean extracting the paper again. Any error found in the random 10% of tier 2 is logged. If more than 5% of those sampled rows are wrong, tier 2 is checked in full for that batch.
 
 ```
@@ -207,7 +215,7 @@ The thesis methods should state:
 - that extraction was AI-assisted, the model name and version, the dates it was used, and that the brief (section 9) and model settings were kept fixed
 - the workflow: two Claude passes, automatic checks, tiered human verification (section 8)
 - results of the validation (section 10): recall, precision and number accuracy for P and W rows
-- the share of rows a human checked, and the error rates found in tier 1 and in the tier 2 random sample
+- the share of rows a human checked, the error rates found in tier 1 and in the tier 2 random sample, and, if reduced checking was used, when it started and the error rate in its 20% sample
 - the limits: one human reviewer, same model for both passes, scanned PDFs
 
 Keep the brief, every pass file, the review queue with its corrections, and the validation output. They are the record that lets someone else audit the extraction.
