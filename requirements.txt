@@ -11,6 +11,8 @@ openai
 
 # PDF Parsing & Extraction
 pypdf2
+pymupdf
+pymupdf4llm
 unstructured
 
 # Database

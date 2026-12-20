@@ -14,6 +14,6 @@ How successful are humans at capturing wild vertebrate prey (fish, mammals, bird
 ### 3. AI Workflow Strategy
 - **Search:** Automated API queries (Scopus/WoS).
 - **Screening:** ASReview (Active Learning) for efficiency. Eligibility rules and flowchart: [screening_criteria.md](screening_criteria.md); full manual: [screening_manual.md](screening_manual.md).
-- **Extraction:** LangChain/CrewAI Agents with "Human-in-the-loop" verification.
+- **Extraction:** Two independent Claude passes per paper, automatic checks, and human review of flagged rows and disagreements (see `extraction_manual.md`).
 
 ---
