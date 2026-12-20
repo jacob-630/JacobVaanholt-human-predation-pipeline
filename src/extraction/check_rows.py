@@ -86,6 +86,9 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
     first_page = norm(pymupdf.open(pdf)[0].get_text())
     if title and fuzzy_in(title[:80], first_page) < 0.85:
         p("-", "title not on page 1: PDF may start with another article; extract only the target article's pages")
+    ex = rec.get("extractor") or {}
+    if not (ex.get("model") and ex.get("date") and ex.get("pass")):
+        p("-", "extractor block incomplete: need model, date and pass (manual section 4)")
     if rec.get("outcome") not in OUTCOMES:
         p("-", f"outcome must be one of {sorted(OUTCOMES)}")
     if rec.get("outcome") == "exclude" and not rec.get("exclusion_reason"):
