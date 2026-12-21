@@ -1,6 +1,6 @@
 # Screening manual
 
-Version 1.3, 20 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
+Version 1.4, 21 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods; 1.4 adds rule 41, the success-or-failure rule for human modules, see section 14). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
 
 ## Contents
 
@@ -17,6 +17,7 @@ Version 1.3, 20 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rule
 11. Instructions for an AI screener
 12. Checking agreement between reviewers
 13. Changing the rules
+14. Amendments
 
 ---
 
@@ -124,6 +125,7 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 34 | Gear trials (hook, lure or bait comparisons) are included only if they report stage counts for the fishing (bites or strikes, hooked, landed, lost) or a catch rate per angler effort. Add the note `gear trial`. At extraction, use the standard or control gear (or pool the arms) and treat gear type as a moderator. Trials that report only injury, hooking location or release mortality are excluded. | Gear trials are often the only angling papers that count each stage, but they are manipulations, not ordinary fishing. Injury after capture says nothing about hunting success. |
 | 39 | Gill nets and other passive nets are excluded. In papers comparing nets with hook gear, use only the hook data. | Nets don't match the question: there is no active strike or attack to succeed or fail (decided 19 Dec 2026). |
 | 40 | Papers that pool several methods (e.g. eradication or subsistence studies mixing ground shooting, dogs and traps or snares) are included with the note `mixed methods, filter by method at extraction`. At extraction, keep only data from methods that are in scope, or drop the paper if they can't be separated. | Abstracts rarely split results by method, and the in-scope part is often reported separately in the full text (decided 20 Dec 2026). |
+| 41 | **Human modules (HT, HA) only.** A paper is relevant only if it reports a success-or-failure proportion: per-attempt or per-stage data, losses or wounding, the % of hunters or anglers who succeeded (or filled a tag or permit), the % of trips or days with zero catch, or sightings and kills per unit effort reported together (which give kills per encounter). A paper that reports only a rate with no failures in it (fish per angler-hour, kg per hunter-hour, birds per hunter-day, catch per set, CPUE used as a stock index) is irrelevant, with the note `PER-EFFORT ONLY` so it can be pulled back. If the abstract doesn't say which kind of number it reports, keep it and tick Needs full text. Rule 21's rate-per-time data stay in scope for natural predators. | A rate with no failures can't be turned into a success proportion, so it can't be compared with natural predators. Per-effort-only papers dominated HA and stopped it from ever reaching its stopping rule (decided 21 Dec 2026, section 14). |
 
 ### Data
 
@@ -274,3 +276,29 @@ When a new edge case comes up:
 1. Decide it, and write it down as a new numbered rule with its rationale.
 2. Increase the version number at the top of this manual and of `screening_criteria.md`.
 3. Recheck any labels the change affects.
+
+## 14. Amendments
+
+Dated changes to the rules after screening began, with their effect on labels already made.
+
+### 21 December 2026: success-or-failure rule for human modules (rule 41)
+
+**Change.** In HT and HA, papers that report only a catch or kill rate per unit effort, with no failures, are no longer relevant at title and abstract. Papers reporting any success-or-failure proportion stay in (see rule 41).
+
+**Why.** Rate-only papers can't give a success proportion, so they can't enter the main comparison with natural predators. They made up most HA includes, and HA could not reach its stopping rule of 100 irrelevant records in a row.
+
+**Recheck of existing labels.** Every included record was rechecked against rule 41 before any change. Records already tagged per attempt, per encounter, per shot, Loss or Wounding were kept without change. The rest were read one at a time. Flipped records keep their tags and get the note `PER-EFFORT ONLY (rule amendment 21 Dec 2026 ...)` followed by their old note. Kept records where the abstract was unclear get Needs full text and a note. Records with no abstract keep their earlier human decision. A copy of each results database was saved first (`results.copy_before_rule_amendment_2026-12-21.db`).
+
+| Module | Includes before | Flipped to irrelevant | Kept, Needs full text added | Includes after |
+| :-- | --: | --: | --: | --: |
+| HT | 346 | 147 (42%) | 32 | 199 |
+| HA | 499 | 398 (80%) | 17 | 101 |
+
+**Safeguard.** Before applying, the share of a module's includes that would flip was checked. If it was over half, a random sample was shown for human review before any change. HT was under half and was applied. HA was over half (about 330 of 499 projected from a random sample of 45), so the sample went to human review first. Human review approved applying the rule, and approved again when the full read found 398 flips rather than 330. The extra flips were mostly hook-type longline trials and creel catch-per-hour surveys. Flipped records include 3 HT and 15 HA baseline (prior) labels.
+
+**Effect on stopping.** The stopping rule counts irrelevant records in a row from the most recent screening decisions, so flipping earlier labels does not change the current run. It now builds faster because new rate-only records are labelled irrelevant.
+
+**Files.** Full lists of changed records: `screening/rule_amendment_2026-12-21/HT_changes.csv` and `HA_changes.csv` in the project files (record id, title, change, old note).
+
+**Pulling records back.** Filter ASReview notes for `PER-EFFORT ONLY` to list every record this amendment removed, for example to build a secondary per-effort dataset later.
+
