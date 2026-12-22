@@ -18,6 +18,7 @@ The OpenURL resolver setting does not affect "Find Full Text", so it can be left
 | :-- | :-- |
 | `fulltext_list.csv` | One row per paper: record id, citation, DOI, open-access status, batch, flags |
 | `zotero_import.ris` | The same papers, for Zotero |
+| `free_copies.csv` | Free copies of missing papers (`find_free_copies.py`) |
 | `doi_additions.csv` | DOIs found for papers that had none (`find_missing_dois.py`) |
 
 `record_id` is the module and the ASReview record id (`HT_0123`). Papers found outside the searches have no ASReview id and get an X number from their row in the additions file (`NT_X07`).
@@ -44,23 +45,33 @@ Each paper has a batch. Batch 00 is a test of 10 papers, half open access and ha
 3. Look at the result before going on. If the open-access papers arrive and the subscription ones don't, Zotero is not seeing the UVic address.
 4. Continue one batch at a time, at most two or three batches a day. If a publisher shows a CAPTCHA or an access warning, stop and leave it until the next day. Don't restart the batch straight away.
 
-## 5. Name, check and list what is missing
+## 5. File and check what arrived
 
 ```
-python src/fulltext/collect_pdfs.py --source ~/Zotero/storage --source ~/fulltext_inbox --dest data/raw/fulltext
+python src/fulltext/collect_pdfs.py --source ~/Zotero/storage --source data/raw/fulltext_inbox --dest data/raw/fulltext --batch 01
 ```
 
-`--dest` can be a USB stick, e.g. `/Volumes/<name>/fulltext`. Then give that folder as `--pdf-dir` to the extraction scripts. The script copies each PDF as `<record_id>.pdf`, flags files that look wrong (login page, wrong paper, preview only, scan, same file twice), and writes `fulltext_status.csv` and `fulltext_missing.csv`. Run it after every batch.
+The script works out which paper each PDF is from its title or DOI, whatever the file is called, and copies it as `<record_id>.pdf`. It flags files that look wrong (login page, wrong paper, preview only, scan, same file twice). It never guesses: a PDF it can't match to exactly one paper is listed as "not recognised". Rename that one to `<record_id>.pdf` and run the script again.
+
+`--dest` can be a USB stick, e.g. `/Volumes/<name>/fulltext`. Then give that folder as `--pdf-dir` to the extraction scripts.
 
 ## 6. Papers that are still missing
 
-Work down `fulltext_missing.csv`, which has a DOI link and a Google Scholar link for each paper:
+Don't add, drag or delete anything in Zotero for these. The pipeline only needs the PDF.
 
-1. Open the link in the browser and download the PDF. Off campus, look the paper up in UVic Library Search instead.
-2. No access or no DOI: search the title in UVic Library Search and Google Scholar.
-3. Still nothing: request it by [interlibrary loan](https://search.library.uvic.ca/discovery/blankIll?vid=01VIC_INST:01UVIC). It is free for students and articles arrive by email as PDFs. Undergraduates can only borrow from Canadian libraries unless a professor signs a permission letter.
-4. Save each PDF as `<record_id>.pdf` in `~/fulltext_inbox` and run the script again.
-5. If a paper can't be found anywhere, write `unavailable` in the `manual_status` column of `fulltext_status.csv`. It is then excluded at full text as "full text not available".
+1. Look up free copies, then run the command in section 5 again so that they appear as links:
+
+   ```
+   python src/fulltext/find_free_copies.py
+   ```
+
+2. Open `data/interim/fulltext/fulltext_missing.html` in the browser, on campus wifi or the VPN. It lists the missing papers of the batch as links, grouped by publisher.
+3. Save each PDF into `data/raw/fulltext_inbox` with whatever name it has. It is quicker to set that folder as the browser's download folder for the session.
+4. No access: search the title in UVic Library Search. Still nothing: request it by [interlibrary loan](https://search.library.uvic.ca/discovery/blankIll?vid=01VIC_INST:01UVIC). It is free for students and articles arrive by email as PDFs. Undergraduates can only borrow from Canadian libraries unless a professor signs a permission letter.
+5. Run the command in section 5 again.
+6. If a paper can't be found anywhere, write `unavailable` in the `manual_status` column of `fulltext_status.csv`. It is then excluded at full text as "full text not available".
+
+Some free copies are accepted or submitted manuscripts, not the published version (`free_copies.csv` says which). Use the published version when it is available, because numbers can change between versions.
 
 ## 7. Before extraction starts
 

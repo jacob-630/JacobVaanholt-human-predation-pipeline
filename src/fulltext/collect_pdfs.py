@@ -2,13 +2,13 @@
 """
 Copy downloaded PDFs into one folder as <record_id>.pdf, check each one, and list what is missing.
 
-    python src/fulltext/collect_pdfs.py --source ~/Zotero/storage --source ~/fulltext_inbox \
-        --dest /Volumes/<USB stick>/fulltext
+    python src/fulltext/collect_pdfs.py --source ~/Zotero/storage --source data/raw/fulltext_inbox \
+        --dest data/raw/fulltext --batch 01
 
-Run it as often as you like. It looks through every --source folder for files named after a
-record_id (Zotero names them that way with the {{ callNumber }} template; name PDFs you get by hand
-or by interlibrary loan the same way, e.g. HT_0123.pdf). Originals are only read. A PDF already in
---dest is kept unless --replace is given.
+PDFs can have any file name: identify.py works out which paper each one is from its title or DOI. A
+PDF that can't be matched to exactly one paper is listed under "not recognised" and left alone.
+Rename it to <record_id>.pdf to settle it. Originals are only read. A PDF already in --dest is kept
+unless --replace is given. Run it as often as you like.
 
 Checks, because a downloaded file is not always the paper:
     not a PDF        a login or error page saved with a .pdf name (never copied)
@@ -17,15 +17,16 @@ Checks, because a downloaded file is not always the paper:
     no text layer    a scan, so the title can't be checked and it needs OCR before extraction
     same file as     two records got the identical PDF
 
-Writes next to the list: fulltext_status.csv (all papers) and fulltext_missing.csv (still to get,
-with links). The manual_status and manual_note columns of fulltext_status.csv are yours: they are
-kept between runs. manual_status "ok" clears a check, "unavailable" stops a paper being listed as
-missing.
+Writes next to the list: fulltext_status.csv (all papers), fulltext_missing.csv and
+fulltext_missing.html (still to get, as links grouped by publisher; --batch limits these two to one
+or more batches). Free copies found by find_free_copies.py are used as links when there are any. The
+manual_status and manual_note columns of fulltext_status.csv are yours: they are kept between runs.
+manual_status "ok" clears a check, "unavailable" stops a paper being listed as missing.
 """
 import argparse
 import csv
 import hashlib
-import re
+import html
 import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -33,11 +34,20 @@ from urllib.parse import quote_plus
 
 import pymupdf
 
-NAME = re.compile(r"((?:HT|HA|NT|NA)_(?:\d{4}|X\d{2}))(?:[ _-]?\(?\d{1,2}\)?)?", re.I)
+from identify import RECORD_NAME, identify, title_overlap
+
 STATUS = ["record_id", "status", "problem", "pdf_pages", "expected_pages", "batch", "title", "year",
           "journal", "doi", "flags", "manual_status", "manual_note"]
 MISSING = ["record_id", "batch", "title", "authors", "year", "journal", "volume", "issue", "pages",
-           "doi", "open_access", "link", "google_scholar", "flags", "manual_note"]
+           "doi", "open_access", "link", "free_copy", "google_scholar", "flags", "manual_note"]
+PUBLISHERS = {"10.1002": "Wiley", "10.1111": "Wiley", "10.1046": "Wiley", "10.2193": "Wiley",
+              "10.1016": "Elsevier (ScienceDirect)", "10.1006": "Elsevier (ScienceDirect)",
+              "10.1007": "Springer", "10.1038": "Springer", "10.2307": "JSTOR",
+              "10.2981": "BioOne", "10.1644": "Oxford", "10.1093": "Oxford",
+              "10.1080": "Taylor & Francis", "10.1577": "American Fisheries Society",
+              "10.1139": "Canadian Science Publishing", "10.1071": "CSIRO",
+              "10.1017": "Cambridge", "10.1098": "Royal Society", "10.1371": "PLOS",
+              "10.3354": "Inter-Research"}
 
 
 def read_csv(path):
@@ -50,10 +60,6 @@ def write_csv(path, fields, rows):
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-
-
-def words(text):
-    return set(re.findall(r"[^\W\d_]{4,}", text.lower()))
 
 
 def is_pdf(path):
@@ -76,14 +82,38 @@ def check(path, paper):
     if text_length < 200 * pages:
         problems.append("no text layer")
     else:
-        # Join words broken over two lines before comparing.
-        title, found = words(paper["title"]), words(re.sub(r"-\s*\n\s*", "", first))
-        if title and len(title & found) < 0.6 * len(title):
+        overlap = title_overlap(paper["title"], first)
+        if overlap is not None and overlap < 0.6:
             problems.append("wrong paper?")
     expected = int(paper["n_pages"] or 0)
     if pages < expected / 2:
         problems.append("incomplete?")
     return pages, problems
+
+
+def write_links(path, missing):
+    """A page of links to click through, grouped by publisher."""
+    groups = defaultdict(list)
+    for p in missing:
+        prefix = p["doi"].split("/")[0]
+        groups[PUBLISHERS.get(prefix, "Other publishers") if prefix else "No DOI"].append(p)
+    parts = ["<!DOCTYPE html><meta charset='utf-8'><title>PDFs still to get</title>",
+             "<style>body{font:16px/1.5 system-ui;max-width:52rem;margin:2rem auto;padding:0 1rem}"
+             "li{margin:.6rem 0}small{color:#666}a:visited{color:#999}</style>",
+             f"<h1>PDFs still to get: {len(missing)}</h1>",
+             "<p>Save each PDF into <b>data/raw/fulltext_inbox</b> with whatever name it has. "
+             "Links you have opened turn grey.</p>"]
+    for name, papers in sorted(groups.items(), key=lambda g: (g[0] == "No DOI", -len(g[1]))):
+        parts.append(f"<h2>{html.escape(name)} ({len(papers)})</h2><ul>")
+        for p in papers:
+            links = [("free copy", p["free_copy"]), ("publisher", p["link"]),
+                     ("Google Scholar", p["google_scholar"])]
+            links = " · ".join(f"<a target='_blank' href='{html.escape(url, quote=True)}'>{label}</a>"
+                               for label, url in links if url)
+            parts.append(f"<li>{html.escape(p['title'])} <small>{p['year']}, {p['record_id']}"
+                         f"</small><br>{links}</li>")
+        parts.append("</ul>")
+    path.write_text("\n".join(parts), encoding="utf-8")
 
 
 def main():
@@ -92,6 +122,7 @@ def main():
     ap.add_argument("--source", action="append", required=True, help="can be given more than once")
     ap.add_argument("--dest", required=True)
     ap.add_argument("--list", default="data/interim/fulltext/fulltext_list.csv")
+    ap.add_argument("--batch", action="append", help="only list these batches as missing")
     ap.add_argument("--replace", action="store_true", help="overwrite PDFs already in --dest")
     args = ap.parse_args()
 
@@ -102,22 +133,28 @@ def main():
         raise SystemExit(f"{dest.parent} does not exist. Is the USB stick plugged in?")
     dest.mkdir(exist_ok=True)
 
-    candidates, bad = defaultdict(list), {}
+    candidates, bad, unknown = defaultdict(list), {}, []
     for source in args.source:
         source = Path(source).expanduser()
         if not source.is_dir():
             raise SystemExit(f"Source folder not found: {source}")
         for path in sorted(source.rglob("*.[pP][dD][fF]")):
-            match = NAME.fullmatch(path.stem)
-            if not match or path.name.startswith("._"):
+            if path.name.startswith("._"):
                 continue
-            rid = match.group(1).upper()
-            if rid not in known:
-                print(f"  not in the list, skipped: {path}")
-            elif not is_pdf(path):
-                bad[rid] = path
-            else:
+            named = RECORD_NAME.fullmatch(path.stem)
+            if not is_pdf(path):
+                if named and named.group(1).upper() in known:
+                    bad[named.group(1).upper()] = path
+                else:
+                    unknown.append((path, "not a PDF, probably a saved web page"))
+                continue
+            rid, how = identify(path, papers)
+            if rid:
                 candidates[rid].append(path)
+                if how != "file name":
+                    print(f"  {rid} recognised by {how}: {path.name}")
+            else:
+                unknown.append((path, how))
 
     copied = 0
     for rid, paths in candidates.items():
@@ -141,8 +178,11 @@ def main():
             by_hash[hashlib.sha256(path.read_bytes()).digest()].append(p["record_id"])
     twins = {rid: [i for i in ids if i != rid] for ids in by_hash.values() for rid in ids}
 
+    free = {r["record_id"]: r["url"] for r in read_csv(out / "free_copies.csv")} \
+        if (out / "free_copies.csv").exists() else {}
     for p in papers:
         rid = p["record_id"]
+        p["free_copy"] = free.get(rid, "")
         p["manual_status"] = old.get(rid, {}).get("manual_status", "").strip().lower()
         p["manual_note"] = old.get(rid, {}).get("manual_note", "")
         p["expected_pages"] = p["n_pages"]
@@ -162,12 +202,20 @@ def main():
         p["google_scholar"] = "https://scholar.google.com/scholar?q=" + quote_plus(f'"{p["title"]}"')
 
     write_csv(out / "fulltext_status.csv", STATUS, papers)
-    write_csv(out / "fulltext_missing.csv", MISSING, [p for p in papers if p["status"] == "missing"])
+    missing = [p for p in papers if p["status"] == "missing"
+               and (not args.batch or p["batch"] in args.batch)]
+    write_csv(out / "fulltext_missing.csv", MISSING, missing)
+    write_links(out / "fulltext_missing.html", missing)
     print(f"{copied} new PDFs copied to {dest}")
     print("status:", dict(Counter(p["status"] for p in papers)))
     for p in papers:
         if p["status"] == "check":
             print(f"  check {p['record_id']}: {p['problem']}")
+    if unknown:
+        print("not recognised:")
+        for path, why in unknown:
+            print(f"  {path.name}: {why}")
+    print(f"still to get{' in batch ' + ', '.join(args.batch) if args.batch else ''}: {len(missing)}")
 
 
 if __name__ == "__main__":
