@@ -8,6 +8,9 @@ Only titles are sent. Writes doi_additions.csv next to the list. A DOI is accept
 nearly matches, the year is within one, and the first author's surname matches. A near-identical
 title that fails the year or author test is written with accepted = "check": look at it and change
 it to "yes" or "no". Then run build_fulltext_list.py again to fill in the accepted DOIs.
+
+Crossref turns requests away when it is busy. Those papers get accepted = "search failed". Running
+the script again retries only them and leaves every other row, and your edits, as they are.
 """
 import argparse
 import csv
@@ -77,6 +80,13 @@ def best_match(paper, candidates):
     return best
 
 
+def save(path, rows):
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -85,9 +95,19 @@ def main():
     with open(args.list, encoding="utf-8-sig", newline="") as f:
         papers = [p for p in csv.DictReader(f) if p["doi_source"] in ("", "Crossref", "OpenAlex")]
 
-    rows = []
+    out = Path(args.list).with_name("doi_additions.csv")
+    done = {}
+    if out.exists():
+        with open(out, encoding="utf-8-sig", newline="") as f:
+            done = {r["record_id"]: r for r in csv.DictReader(f) if r["accepted"] != "search failed"}
+
+    rows = {p["record_id"]: {"accepted": "search failed", **{k: p[k] for k in
+            ("record_id", "title", "year", "authors")}} for p in papers}
+    rows.update({rid: r for rid, r in done.items() if rid in rows})
     for paper in papers:
-        found = None
+        if paper["record_id"] in done:
+            continue
+        found, failed = None, False
         for source, search in (("Crossref", crossref), ("OpenAlex", openalex)):
             if found and found["accepted"] == "yes":
                 break
@@ -95,18 +115,16 @@ def main():
                 match = best_match(paper, search(paper["title"]))
             except OSError as err:
                 print(f"  {paper['record_id']}: {source} failed ({err}), run again later")
+                failed = True
                 continue
             if match and (not found or match["accepted"] == "yes"):
                 found = {**match, "source": source}
-            time.sleep(0.2)
-        rows.append({"accepted": "none found", **{k: paper[k] for k in
-                     ("record_id", "title", "year", "authors")}, **(found or {})})
-    out = Path(args.list).with_name("doi_additions.csv")
-    with open(out, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        w.writeheader()
-        w.writerows(rows)
-    print(f"{len(papers)} papers without a DOI:", dict(Counter(r["accepted"] for r in rows)))
+            time.sleep(1)
+        if failed and not (found and found["accepted"] == "yes"):
+            found = {"accepted": "search failed"}
+        rows[paper["record_id"]].update(found or {"accepted": "none found"})
+        save(out, rows.values())
+    print(f"{len(papers)} papers without a DOI:", dict(Counter(r["accepted"] for r in rows.values())))
 
 
 if __name__ == "__main__":
