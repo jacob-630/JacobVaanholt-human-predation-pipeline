@@ -1,6 +1,6 @@
 # Screening manual
 
-Version 1.4, 21 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods; 1.4 adds rule 41, the success-or-failure rule for human modules, see section 14). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
+Version 1.5, 22 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods; 1.4 adds rule 41, the success-or-failure rule for human modules, see section 14; 1.5 adds rules 42-59 from the last screening rounds, the stopping rule and its checks, and updates section 11 to match how AI screening was done). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
 
 ## Contents
 
@@ -115,15 +115,15 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 10 | Ethnographic hunters are included, with the note `ethnographic`. | Allows traditional and modern hunting to be compared. |
 | 11 | The `ethnographic` note covers traditional or forager hunting. Modern Indigenous subsistence hunting with rifles is treated as ordinary hunting. | The note marks a hunting style, not an identity. |
 | 12 | Recreational, subsistence and commercial hunting and fishing are all included. | All are human predation. |
-| 13 | Hunting with dogs is included, because the dog is a tool. Falconry is excluded, per the protocol. | Falconry is predation by a bird. |
-| 14 | Poaching (illegal hunting) is excluded. Legal or customary bushmeat (wild-meat) hunting, for food or for sale, is included like any other commercial or subsistence hunting. Add the note `bushmeat`. Where legality is unclear from the abstract (e.g. hunting in or near a park), include and check at full text. | Bushmeat hunters mostly use the same methods as other hunters (shotguns, plus snares), and many studies are researcher hunter follows with good encounter and catch data. Poaching data are poor and hidden (revised 20 Dec 2026; until then all bushmeat was excluded). |
+| 13 | Hunting with dogs is included, because the dog is a tool. Falconry is excluded, per the protocol. Hunts where the dog itself makes the kill (e.g. sighthound coursing) are excluded from every module. | A trained hawk or sighthound is neither a human hunter nor a wild predator (dogs decided 20-21 Dec 2026). |
+| 14 | Poaching (illegal hunting) is excluded. Legal or customary bushmeat (wild-meat) hunting, for food or for sale, is included like any other commercial or subsistence hunting. Add the note `bushmeat`. Where legality is unclear from the abstract (e.g. hunting in or near a park), include and check at full text. Subsistence or commercial wild-meat hunting that is technically prohibited stays in with a legality note. Killing protected species, or hunting inside a national park, counts as poaching. | Bushmeat hunters mostly use the same methods as other hunters (shotguns, plus snares), and many studies are researcher hunter follows with good encounter and catch data. Poaching data are poor and hidden (revised 20 Dec 2026; until then all bushmeat was excluded). |
 | 15 | Human trapping is included. Captures per trap-night are a rate per time. Captures per animal that visits a trap are a stage proportion. | Uses the same denominators as the rest of the review. |
 | 16 | Commercial fishing is included (mostly catch per effort). Bycatch is excluded. | Bycatch is not the target of the hunt. |
 | 17 | In catch-and-release angling, catching the fish counts as success even though it is released. | The capture succeeded. Release happens afterwards. |
 | 18 | Researchers capturing animals (darting, netting, live-trapping for collars) is excluded. | It is not predation. |
-| 19 | Lab and captive studies are excluded. Natural water bodies are included, stocked or not. Fully controlled systems (hatchery ponds, enclosures, tanks) are excluded. | Behaviour in controlled systems doesn't reflect real hunts. |
+| 19 | Lab and captive studies are excluded. Natural water bodies are included, stocked or not. Fully controlled systems (hatchery ponds, experimental ponds, enclosures, tanks) are excluded. Stocked community ponds and put-and-take waters are included if the fish behave naturally, with the note `stocked pond`. Freshly stocked hatchery fish and pen-reared game birds are excluded, even in natural habitat. A foraging study that gives no setting and is probably a lab study is excluded. | Behaviour in controlled systems doesn't reflect real hunts. |
 | 34 | Gear trials (hook, lure or bait comparisons) are included only if they report stage counts for the fishing (bites or strikes, hooked, landed, lost) or a catch rate per angler effort. Add the note `gear trial`. At extraction, use the standard or control gear (or pool the arms) and treat gear type as a moderator. Trials that report only injury, hooking location or release mortality are excluded. | Gear trials are often the only angling papers that count each stage, but they are manipulations, not ordinary fishing. Injury after capture says nothing about hunting success. |
-| 39 | Gill nets and other passive nets are excluded. In papers comparing nets with hook gear, use only the hook data. | Nets don't match the question: there is no active strike or attack to succeed or fail (decided 19 Dec 2026). |
+| 39 | Gill nets and other passive nets are excluded, and so are active commercial nets (purse seine, trawl, seine). Dip nets and cast nets worked by hand by one fisher are included. In papers comparing nets with hook gear, use only the hook data. | Nets don't match the question: there is no active strike or attack to succeed or fail (decided 19 Dec 2026). |
 | 40 | Papers that pool several methods (e.g. eradication or subsistence studies mixing ground shooting, dogs and traps or snares) are included with the note `mixed methods, filter by method at extraction`. At extraction, keep only data from methods that are in scope, or drop the paper if they can't be separated. | Abstracts rarely split results by method, and the in-scope part is often reported separately in the full text (decided 20 Dec 2026). |
 | 41 | **Human modules (HT, HA) only.** A paper is relevant only if it reports a success-or-failure proportion: per-attempt or per-stage data, losses or wounding, the % of hunters or anglers who succeeded (or filled a tag or permit), the % of trips or days with zero catch, or sightings and kills per unit effort reported together (which give kills per encounter). A paper that reports only a rate with no failures in it (fish per angler-hour, kg per hunter-hour, birds per hunter-day, catch per set, CPUE used as a stock index) is irrelevant, with the note `PER-EFFORT ONLY` so it can be pulled back. If the abstract doesn't say which kind of number it reports, keep it and tick Needs full text. Exception (HT, decided 21 Dec 2026): human kill rates per unit effort (kills per hunter-day, offtake per hunter-hour) are relevant with the note `R family`, the same treatment as natural-predator kill rates (rule 22), so both sides of the rate comparison are kept. Sightings-only rates, effort-only tracking and trapping data stay out. HA is not covered by this exception: catch per angler-hour and similar rates stay out there. | A rate with no failures can't be turned into a success proportion, so it can't be compared with natural predators. Per-effort-only papers dominated HA and stopped it from ever reaching its stopping rule (decided 21 Dec 2026, section 14). |
 
@@ -145,14 +145,39 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 37 | Papers whose kills are only predicted by a model (e.g. GPS-cluster kill sites never checked in the field) are excluded. Papers with field-verified kills are included. | Applies rule 23 to kill-rate studies. |
 | 38 | Fenced areas are included when conditions stay wild: prey free-ranging inside the fence, natural hunting and escape possible (e.g. large private game reserves). Small enclosures and pens stay excluded (rule 19). | What matters is whether hunts and outcomes match what would happen in the wild (decided 19 Dec 2026). |
 
+### Added in version 1.5
+
+Decided by human review between 20 and 22 December 2026, as the cases came up.
+
+| # | Rule | Rationale |
+| :-- | :-- | :-- |
+| 42 | Domestic cats (feral or free-ranging) and feral or free-roaming domestic dogs are excluded as predators. | They are not wild predators. Rule 2 on feral animals applies to prey. |
+| 43 | Captive-raised predators released into the wild are included, with a note. | They hunt wild prey in natural conditions. |
+| 44 | Prey presented in a container or by an experimenter (e.g. prey in a jar, artificial prey) is excluded. | The prey can't escape. |
+| 45 | Capture attempts detected by a sensor on the predator (accelerometer, mouth-opening sensor, echolocation buzzes) are included under rule 35. Success inferred only from body condition or dive shape is excluded. | A detected attempt is an observed event. Body condition is not. |
+| 46 | Counts of shots or volleys heard by recorders are excluded. | The shots can't be tied to an animal or a hunter. |
+| 47 | A single observed attack (n = 1) is included with the note `n<10`. | Extends rule 26. |
+| 48 | A record that belongs in another module is labelled relevant where it was found, with the note `belongs in HT` (or HA, NT, NA). | Extends rule 36 to all modules. |
+| 49 | Embedded shot in live birds counts as wounding. Hooking injuries in living fish count too, with a note that some come from intended catch and release. | Both show attacks the prey survived. |
+| 50 | Protected or non-target birds crippled by legal hunters are included, with the Wounding flag and a caution note. | It is loss during legal hunting. |
+| 51 | Papers that mention wounding loss as something observed in the hunt, but give no number, are included with Needs full text. Passing mentions are excluded (e.g. lost carcasses as a lead source for scavengers). | The full text often holds the count. |
+| 52 | Papers that mention hunter success without saying how it was measured are included with Needs full text. Satisfaction surveys, attitude surveys and economic site-choice models are excluded unless they clearly report success data. | Same reason as rule 51. |
+| 53 | Harvest mortality of tracked animals is excluded unless shot animals are split into retrieved and lost. The share of the fish present that get caught is also excluded. | Both are prey-side rates (rule 24). |
+| 54 | Whaling and seal hunts are included if the paper reports shots fired, misses, or animals struck and lost. Papers that only describe wounds or time to death in landed animals are excluded. | Landed animals are all successes. |
+| 55 | Setline and longline camera studies are included if they count stages (approach, bite, hooked, lost). Longline papers that give only a hooking rate per hook, and hook trials that give only the share deep-hooked, are excluded. | Only stage counts give a success proportion. |
+| 56 | Bycatch and depredation: bycatch papers are excluded (rule 16). Catch taken off the line by whales or sharks counts as loss. | Follows rule 7. |
+| 57 | Animals admitted to wildlife rehabilitation centres are excluded, even with gunshot injuries. | Patients are not a sample of the population. |
+| 58 | Hunts recalled in interviews with no count of hunts are excluded. | There is no denominator. |
+| 59 | Books, book chapters and handbook entries are excluded. | Their data come from other sources and access is poor. |
+
 ### Process
 
 | # | Rule | Rationale |
 | :-- | :-- | :-- |
-| 29 | Title and abstract screening is inclusive. A human reviewer who is unsure labels the record relevant and ticks Needs full text. An AI screener that is unsure stops and asks a human reviewer before labelling. | Missing a relevant paper costs more than reading one extra full text, and the human reviewer wants to check every uncertain call (decided 19 Dec 2026). |
+| 29 | Title and abstract screening is inclusive. A human reviewer who is unsure labels the record relevant and ticks Needs full text. An AI screener that is unsure stops and asks a human reviewer before labelling. | Missing a relevant paper costs more than reading one extra full text, and every uncertain call is checked by a human (decided 19 Dec 2026). |
 | 30 | Use the label, three flags (Review, Needs full text, Wounding) and short notes. | Keeps screening fast. Everything else is extracted later. |
-| 31 | Records with no abstract go to the manual queue. A human reviewer checks the paper itself, and AI never decides them. | A title alone is too little to judge reliably. |
-| 32 | The 1980–2026 date window applies. Any language is fine if there is an English abstract. | From the protocol. |
+| 31 | Records with no abstract go to the manual queue. A human reviewer checks the paper itself, and AI never decides them. AI may search the web for the missing abstract or full text. If it finds one, the record is screened from that text with the note `abstract found online`. | A title alone is too little to judge reliably. |
+| 32 | The 1980–2026 date window comes from the protocol. It is on hold at title and abstract: earlier papers that pass every other rule are kept with the note `pre-1980`, and the cut-off is decided later. All languages are kept if there is an English abstract. | Dropping them later is easy, finding them again is not. |
 | 33 | Labels made before version 1.0 are rechecked against this manual before screening continues. | Keeps the labels consistent. |
 
 ## 6. Worked examples
@@ -216,7 +241,11 @@ Each module has its own ASReview LAB project. For each record:
 
 The other tag groups in the projects (Region, Realm, Predator, Stage reported, Measure type) are optional at this stage. Those details are taken from the full text at extraction.
 
-Labels train the active learning model. A label that is wrong in a systematic way changes what the model shows you next, so recheck labels when the rules change (rule 33). Stop screening according to the stopping rule written in the protocol (SAFE procedure: a minimum share of records screened, a run of consecutive irrelevant records, and a check that the held-back known studies were found).
+Labels train the active learning model. A label that is wrong in a systematic way changes what the model shows you next, so recheck labels when the rules change (rule 33). Stop screening according to the rule below.
+
+### Stopping rule
+
+Each module stops after **100 irrelevant records in a row**, set in ASReview on 19 December 2026. This follows the SAFE procedure (Boetje and van de Schoot 2024, doi:10.1186/s13643-024-02502-7), whose experts considered 50 in a row a reasonable minimum. After a module stops, four more checks are run: the share of records screened, whether the held-back known studies were reached, the shape of the recall plot, and a second model of a different type. Section 14 has the results.
 
 ## 9. Records with no abstract
 
@@ -247,7 +276,7 @@ Reasons for exclusion at full text: wrong prey, wrong predator, no outcome data,
 When an AI model pre-screens records, give it this manual and the following instructions.
 
 - Screen one record at a time, using only its title and abstract.
-- If the abstract is empty, return `manual` and do not judge the record.
+- If the abstract is empty, search the web for it (rule 31). If none is found, return `manual` and do not judge the record.
 - Otherwise apply steps 1–4 in section 4 and the rules in section 5. When unsure, return `ask` and say what the question is (rule 29). Do not guess.
 - Return one line of JSON per record:
 
@@ -255,7 +284,8 @@ When an AI model pre-screens records, give it this manual and the following inst
 {"id": "<record id>", "decision": "relevant | irrelevant | manual | ask", "failed_step": "1 | 2 | 3 | 4 | null", "flags": ["review", "needs_full_text", "wounding"], "note": "<at most 20 words, naming the rule number where one applies>"}
 ```
 
-- Never write AI decisions into ASReview directly. A human reviewer checks them first, because labels train the model.
+- AI decisions may be entered in ASReview when a human reviewer has approved AI screening for that project, as was done here from 18 December 2026. Every AI label carries a note that starts with `Claude` and the date, so it can be filtered and checked. Enter labels through the app, not the database, so they count towards the stopping rule.
+- Work in batches of 50 to 100 per module and check in with the human reviewer between batches.
 - Each batch is spot-checked by a human. Every irrelevant decision with a borderline note is reviewed, plus a random sample of the rest.
 
 ## 12. Checking agreement between reviewers
@@ -304,3 +334,26 @@ Dated changes to the rules after screening began, with their effect on labels al
 
 **Pulling records back.** Filter ASReview notes for `PER-EFFORT ONLY` to list every record this amendment removed, for example to build a secondary per-effort dataset later.
 
+### 22 December 2026: screening finished, new rules and stopping checks
+
+**Change.** Rules 42-59 were added, and rules 13, 14, 19, 31, 32 and 39 were extended. They record decisions made during screening.
+
+**Final counts.** All four modules reached the stopping rule.
+
+| Module | Screened in the queue | Relevant | Share of all records labelled |
+| :-- | --: | --: | --: |
+| HT | 1,443 | 319 | 72% |
+| HA | 1,279 | 151 | 90% |
+| NT | 924 | 231 | 77% |
+| NA | 720 | 105 | 66% |
+
+"Screened in the queue" leaves out the starting labels. The share column includes them. No minimum share was fixed in advance, so this check is descriptive only.
+
+**Checks after stopping.**
+
+- **Held-back known studies.** 13 were held back. The searches had retrieved 6 of them, and screening reached all 6 (5 relevant, 1 excluded as rate-only under rule 41). The other 7 were never in the search results (6 on natural predators, 1 on human hunting), which is a gap in the searches and not in the screening.
+- **Second model.** Extra trees plus naive Bayes, instead of the support vector machine ASReview used, ranked the unscreened records. Three were added after human review (HT 695, NT 21, NA 1070). They are stored in ASReview outside the queue and are not in the table above.
+- **Replay with the second model.** The whole screening was simulated again with the second model, the same starting labels and the same stopping rule. By its own stopping point it had found 98.4% of the relevant records in HT, 88.7% in HA, 99.6% in NT and 99.0% in NA. The support vector machine did about the same in this replay (99.1%, 90.7%, 100% and 100%). HA was screened well past the point where either model would have stopped. Unscreened records count as irrelevant here, so the replay shows how the two models compare and not the true recall.
+- **Random 10% of unscreened records.** 145 were read and none was a clear miss. The upper 95% limit on the miss rate is about 2%, or roughly 30 of the 1,419 unscreened records.
+- **Random 10% of excluded records.** 371 were rechecked: every title, and the relevant abstract text. Three are being reconsidered (0.8%, 95% interval 0.2% to 2.3%).
+- **Exclusions older than a rule change.** Records excluded early on were compared with later rules, as rule 33 requires. The candidates are with human review. Any label changes will be added here.

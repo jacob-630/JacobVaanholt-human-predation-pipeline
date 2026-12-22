@@ -1,6 +1,6 @@
 # Screening criteria
 
-Version 1.4, 21 December 2026 (1.1 adds the gear-trial rule; 1.2 adds scope decisions from in-app screening and the stop-and-ask rule for AI screening; 1.3 brings in legal bushmeat hunting and mixed-method papers; 1.4 adds the success-or-failure rule for HT and HA). Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
+Version 1.5, 22 December 2026 (1.1 adds the gear-trial rule; 1.2 adds scope decisions from in-app screening and the stop-and-ask rule for AI screening; 1.3 brings in legal bushmeat hunting and mixed-method papers; 1.4 adds the success-or-failure rule for HT and HA; 1.5 adds the rules from the last screening rounds and the stopping rule). Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
 
 This is the one-page summary. The full manual, with rationale, worked examples and instructions for a second reviewer or AI screener, is [screening_manual.md](screening_manual.md).
 
@@ -53,10 +53,21 @@ Small samples (n < 10 attempts) are kept with the `n<10` note and dropped in a s
 
 ## Other rules
 
-- Date window 1980–2026. Any language is fine with an English abstract.
+- Date window 1980–2026, on hold at title and abstract: earlier papers are kept with the note `pre-1980`. Any language is fine with an English abstract.
+- Stop a module after 100 irrelevant records in a row, then run the checks in manual section 8.
 - Labels in the HT and NT projects made before this version get rechecked against it before screening continues. The first recheck of the HT labels is in `/mnt/project-files/screening/HT_labels_recheck.csv` (project files).
 
 ## Amendment, 21 December 2026 (rule 41, HT and HA only)
 
 Keep a human-predation paper only if it reports a success-or-failure proportion: per attempt or stage, losses or wounding, % of hunters or anglers successful, % of trips with zero catch, or sightings and kills per effort together. Rate-only papers (fish per hour, birds per hunter-day, CPUE as a stock index) are irrelevant, noted `PER-EFFORT ONLY`. Unclear abstracts stay in with Needs full text. Details and the recheck of existing labels: [screening_manual.md](screening_manual.md), section 14.
 
+## Additions, 22 December 2026 (rules 42-59)
+
+- **Predators out:** domestic cats, feral dogs, sighthounds, falconry hawks. Captive-raised predators released to the wild are in.
+- **Settings:** stocked community ponds are in. Experimental ponds, freshly stocked hatchery fish, pen-reared birds, probable lab studies and prey offered in containers are out.
+- **Gear:** purse seines, trawls and seines are out, like gill nets. Hand-worked dip nets and cast nets are in. Setline cameras with stage counts are in.
+- **Attempts:** sensor-detected capture attempts are in. Gunshot counts from recorders are out.
+- **Wounding:** embedded shot, hooking injuries in living fish and crippled non-target birds are in. Rehabilitation-centre patients are out. For whales and seals, the paper must report shots, misses or animals struck and lost.
+- **Unclear numbers:** hunter success or wounding loss mentioned without a number is in with Needs full text. Satisfaction surveys, site-choice models, recalled hunts with no counts, and books are out.
+
+The full wording is in [screening_manual.md](screening_manual.md), section 5.
