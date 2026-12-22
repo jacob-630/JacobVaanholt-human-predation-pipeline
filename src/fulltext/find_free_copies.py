@@ -5,9 +5,9 @@ Find a legal free copy for each paper in fulltext_missing.csv, using OpenAlex.
     python src/fulltext/find_free_copies.py --missing data/interim/fulltext/fulltext_missing.csv
 
 Only DOIs are sent. Nothing is downloaded: it writes free_copies.csv next to the list (record_id,
-url, version, host), and collect_pdfs.py turns those into links. A direct PDF is preferred over a
-web page, then the published version over an accepted manuscript, then that over a submitted one.
-Numbers can differ between versions, so note the version when a manuscript is used.
+url, version, host), and collect_pdfs.py turns those into links. The published version is
+preferred over an accepted manuscript, and that over a submitted one, because numbers can differ
+between versions. Within a version, a direct PDF is preferred over a web page.
 """
 import argparse
 import csv
@@ -23,8 +23,8 @@ VERSIONS = ["publishedVersion", "acceptedVersion", "submittedVersion"]
 
 def best_copy(work):
     copies = [c for c in work["locations"] if c["is_oa"] and (c["pdf_url"] or c["landing_page_url"])]
-    copies.sort(key=lambda c: (not c["pdf_url"], VERSIONS.index(c["version"])
-                               if c["version"] in VERSIONS else len(VERSIONS)))
+    copies.sort(key=lambda c: (VERSIONS.index(c["version"]) if c["version"] in VERSIONS
+                               else len(VERSIONS), not c["pdf_url"]))
     return copies[0] if copies else None
 
 
