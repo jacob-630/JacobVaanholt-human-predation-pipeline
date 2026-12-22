@@ -19,7 +19,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compare_passes import key  # noqa: E402
+from compare_passes import exact_key, loose_match  # noqa: E402
+
+
+def matched(row: dict, others: list[dict]) -> bool:
+    return any(exact_key(o) == exact_key(row) or loose_match(row, o) for o in others)
 
 SAMPLE_SHARE = 0.10
 
@@ -54,9 +58,9 @@ def main() -> int:
         rec = json.loads(j.read_text())
         rid = rec.get("record_id", j.name.split(".")[0])
         b_path = j.with_name(j.name.replace(".passA.", ".passB."))
-        b_keys = None
+        b_rows = None
         if b_path.exists():
-            b_keys = [key(r) for r in json.loads(b_path.read_text()).get("rows", [])]
+            b_rows = json.loads(b_path.read_text()).get("rows", [])
 
         def add(row, tier, reason):
             queue.append(dict(record_id=rid, row_id=row.get("row_id", "-"), tier=tier, reason=reason,
@@ -64,7 +68,8 @@ def main() -> int:
                               stage=f"{row.get('stage_from') or ''}->{row.get('stage_to') or ''}",
                               n_tries=row.get("n_tries"), n_success=row.get("n_success"),
                               value=row.get("value_reported"), location=row.get("location", ""),
-                              quote=row.get("quote", ""), verdict="", corrected_value=""))
+                              quote=row.get("quote", ""), derive=json.dumps(row.get("derive") or {}),
+                              verdict="", corrected_value=""))
 
         if rec.get("outcome") == "exclude":
             add({"row_id": "-", "quote": rec.get("exclusion_reason", "")}, 3, "excluded paper: confirm reason")
@@ -81,16 +86,15 @@ def main() -> int:
                 reasons.append("check: " + "; ".join(flagged[(rid, row.get("row_id"))]))
             if rid in scanned:
                 reasons.append("scanned PDF")
-            if b_keys is not None and key(row) not in b_keys:
+            if b_rows is not None and not matched(row, b_rows):
                 reasons.append("not matched in pass B")
             if reasons:
                 add(row, 2, " | ".join(reasons))
             else:
                 tier2_pool.append((row, rid))
-        if b_keys is not None:
-            a_keys = [key(r) for r in rec.get("rows", [])]
-            for rb in json.loads(b_path.read_text()).get("rows", []):
-                if key(rb) not in a_keys:
+        if b_rows is not None:
+            for rb in b_rows:
+                if not matched(rb, rec.get("rows", [])):
                     add(rb, 1 if rb.get("family") in ("P", "W") else 2, "found only in pass B (possible omission in A)")
 
     n_sample = round(SAMPLE_SHARE * len(tier2_pool)) if tier2_pool else 0
@@ -101,7 +105,8 @@ def main() -> int:
                           family=row.get("family"), group=row.get("group"),
                           stage=f"{row.get('stage_from') or ''}->{row.get('stage_to') or ''}",
                           n_tries=row.get("n_tries"), n_success=row.get("n_success"), value=row.get("value_reported"),
-                          location=row.get("location", ""), quote=row.get("quote", ""), verdict="", corrected_value=""))
+                          location=row.get("location", ""), quote=row.get("quote", ""),
+                          derive=json.dumps(row.get("derive") or {}), verdict="", corrected_value=""))
 
     queue.sort(key=lambda r: (r["record_id"], r["tier"], str(r["row_id"])))
     with open(a.out, "w", newline="") as f:
