@@ -1,0 +1,132 @@
+# Extraction brief
+
+Version 0.7, 22 December 2026. This is the complete brief given to each Claude extraction session, together with one PDF. It is self-contained: the extractor does not need the screening or extraction manuals, and should not be given them (they describe earlier test papers, which would anchor the extractor). The reasons behind the rules are in [extraction_manual.md](extraction_manual.md). Rules were tested on 13 papers on 22 December 2026 (manual section 14).
+
+Run one session per paper and per pass. Pass A follows the steps below; pass B follows the "Pass B variant". Output goes to `data/interim/extraction/<record_id>.passA.json` or `.passB.json`. After writing, run `python src/extraction/check_rows.py <pdf> <json>` and fix what it rightly flags.
+
+## What the review needs
+
+The stages of a hunt are the same for every predator:
+
+| Stage | Meaning | Hunting | Fishing | Natural predator |
+| :-- | :-- | :-- | :-- | :-- |
+| encounter | prey detected | deer seen | fish encounters gear | wolf detects elk |
+| approach | pursuit begun | stalk started | fish follows lure | stalk begun |
+| attack | final attempt | shot fired | bite or strike | final rush, strike, lunge |
+| kill | prey killed or captured | deer killed | fish hooked and landed | prey captured |
+| loss | hit or caught but not obtained | wounded, not recovered; struck and lost | bite-off, escape | kill stolen, prey escapes injured |
+
+Each extracted number becomes a **row** in one family:
+
+- **P, stage proportion:** successes ÷ tries at one stage or across several (kills per shot, kills per chase, landed per strike, lost per struck). Main data.
+- **W, wounding prevalence:** % of live animals carrying wounds, pellets, scars or hooking injuries.
+- **S, hunter or angler success share:** % of hunters or anglers who succeeded (or filled a tag), % of trips or days with zero catch, % at the bag limit. Human predators only.
+- **R, rate per time:** kills per hunter-day, kills per predator per day, attacks per hour, sightings per hunter-day.
+
+**Extract everything in scope, whatever the module.** The module rules below only decide how a paper is used later; code applies them. Do not drop R rows (sightings per day, gobblers heard per trip) because a module would not keep them: give them the flag `sightings only` and extract them.
+
+Module rules (applied by code afterwards, for your information):
+
+- **Natural predators (NT, NA):** keep P, W and R.
+- **Human terrestrial (HT):** keep P, W, S, and human kill rates (R) per unit effort. Sightings-only rates, effort-only tracking and trapping data are out.
+- **Human aquatic (HA):** keep P, W and S. A paper whose only data are rates with no failures (fish per angler-hour, catch per set, CPUE) is excluded with the reason `per-effort only (rule 41)`. Extract the R rows anyway, so they can be recovered later.
+- If a paper reports sightings and kills per effort for the same hunts, also derive kills per sighting as a P row.
+
+Scope (exclude the paper, or just that part of it):
+
+- Prey must be wild vertebrates. Feral animals and free-ranging semi-domestic reindeer count as wild. Fish stocked into natural water count as wild once released. Freshly stocked hatchery fish, pen-reared gamebirds, lab, tank and pond-hatchery studies are out.
+- Predators: human hunters, fishers and trappers, or vertebrate natural predators. Dogs, sighthounds and falcons hunting for people are out. Domestic cats are out. Researchers capturing animals are out.
+- Ground culling (on foot or with dogs) is in, noted `cull`. Aerial shooting, poison and traps for removal are out.
+- Poaching is out. Legal or customary bushmeat hunting is in (`bushmeat`). Subsistence hunting that is illegal under national law is in, with a legality note.
+- Gill nets, purse seines, trawls and other passive or active nets are out. Hook and line, spears, harpoons, hand dip-nets and cast nets are in.
+- Whaling and sealing: in when shots fired, misses or struck-and-lost animals are reported. Wound descriptions or time to death of landed animals alone are out.
+- Kills stolen by other predators = loss stage. Scavenging is not predation.
+- Observed data only. Model predictions, estimated totals and fitted values are out.
+- All languages are kept. Pre-1980 papers are kept, with the note `pre-1980` (by publication year), `count rounded`, `lifetime recall`.
+- Reviews: no rows. Set `outcome` to `exclude` with reason `review: citation chasing only` and list any primary studies with usable numbers in `rejected`.
+
+## Steps
+
+Work on ONE paper per session. Do not carry rows or judgements over from another paper.
+
+1. Confirm the PDF holds the target paper. Some PDFs open with the end of another article. Note the page range of the target.
+2. Read the whole paper, including tables, figure captions and footnotes. For every page with a table you use, look at the page image as well as the text, because scanned tables lose alignment.
+3. Read every table footnote and the methods paragraph on how rates were computed before you code `aggregation` (for example "mean success rates", "observations were not independent").
+4. List every observed number that describes predators detecting, approaching, attacking, killing, wounding or losing prey, or hunting effort. For each, write a row or put it in `rejected` with a reason.
+5. Fill in the record (format below). Copy quotes exactly as printed, OCR errors included.
+6. In 3 to 6 lines, summarise rows by family, anything uncertain, and any rule that didn't fit.
+
+Pass B variant: in place of steps 2 and 3, work through the paper in order (abstract, methods, each results subsection, each table using its page image, each figure caption, discussion). List every count, rate or percentage in each part, then sort each one into a row or `rejected`.
+
+## Rules for rows
+
+0. **Completeness.** Extract every row at the finest grain the paper prints: each year, site, species, subgroup and arm, AND every printed total or mean across them. Never pick a sample of years or keep only totals. Rows that are parts or totals of other rows list them in `overlaps` (e.g. `["r1-r9"]`) so the analysis never counts the same hunts twice. A 9-year table with 3 land types gives 27 rows, not 3.
+
+1. Extract only the study's own data. Numbers cited from other studies or unpublished data go in `rejected`.
+2. Exception: other agencies' data printed in the paper's own tables are extracted with the flag `pers. commun.`.
+3. Experiments: extract every arm, and set `arm_normal_practice` to true only for ordinary practice (standard gear, no treatment).
+4. Samples of successful hunters only: no success rows. Encounter and effort rates are extracted with the flag `successful hunters only`.
+5. **Numbers as printed.** `value_reported` is the number exactly as printed (null if none is printed). `value_type` says what it measures, including its direction ("% of hunters with zero kills", "% of trials in which the gobbler came within range"). Never convert a printed value (no 100 - 30 = 70). Success percentages are computed later by code from `n_success` / `n_tries`.
+5b. **Derived numbers.** When a count is not printed, compute it only through `derive`: a dict whose keys are `n_tries`, `n_success`, `n_units` or `value_derived`, and whose values are plain arithmetic on printed numbers, e.g. `{"n_tries": "0.5 * 1413", "n_success": "11% * 1413"}` or `{"n_success": "115 - 30% * 115"}`. Write the result in the field too; the checker recomputes it (counts rounded half up: 706.5 -> 707). Set `derived` to true. If the % is a mean of individual rates, set `aggregation` to `mean of unit rates`.
+5c. **Chains of means.** When a paper gives per-hunter means for successive stages (deer seen, shots, % successful or kills), make a P row for every adjacent pair (seen -> shot, shot -> kill) and for first -> last (seen -> kill), each with `derive`, `n_units` = number of hunters, and flags `derived from means` plus `assumes 1 kill per successful hunter` where that applies. Also give each mean as an R row. Do not mix a subset in one stage with all animals in another (legal bucks seen vs all shots).
+5d. `n_units`: number of independent hunters, anglers, predators or observers behind a row, when the paper gives it. If that number is printed elsewhere (e.g. "115 questionnaires were returned" in the methods), add that sentence to `quotes_extra`, a list of further exact quotes that the checker also verifies. Use `quotes_extra` for any second source of a row (a second table row, the N in a footnote).
+5e. Never derive an R row. Rates are extracted as printed (days per kill stays days per kill). The only derived rows are P rows (rule 5c and "sightings and kills per effort") and counts inside P, W or S rows.
+5f. When a % and its N are printed but the count is not, always derive the count through `derive` (e.g. `{"n_success": "11% * 1413"}`), even if % x N is not whole (155.43 -> 155); the checker rounds half up. Add the flag `count rounded` when the product is not whole. This applies to P, W and S rows alike, also when the % is a mean of unit rates (then the count is approximate and `aggregation` says so).
+5g. `value_reported`, `n_tries`, `n_success`, `n_units` are numbers (or null), never strings. Write "1,076" as 1076.
+5h. Effort-only numbers (days hunted, trips, hours per hunter) with no kills, shots or sightings attached go in `rejected` with `effort only`.
+6. S rows use the % of hunters who succeeded, not animals ÷ hunters. With a bag limit above one, these differ.
+7. Percent-of-total figures (where effort or sightings fell) are not success rates. Put them in `rejected`. If the paper collected raw counts but didn't print them, add `author request`.
+8. Table values: quote the whole table row as printed (or, for a row you rebuilt from a misaligned table, quote the column values in printed order and add the flag; the checker then verifies the numbers only), and give table number and row in `location`. If a column has fewer values than the table has rows, or values sit between rows, try to fix the alignment from other numbers in the paper: values in another table, text that names a year, totals that must recombine, or counts (n x %) that must come out whole. If exactly one alignment fits, extract with the flag `alignment reconstructed` and explain the check in `notes`. If none or several fit, reject with `alignment unclear` and `author request`. A sharper page image does not settle it.
+9. Figures: only when the number appears nowhere else. Set `source` to `figure` and add the flag `figure-read`.
+10. Mixed-method papers: extract only in-scope methods.
+11. Flags: `self-report`, `successful hunters only`, `pers. commun.`, `treatment arm`, `survey group`, `party`, `n<10`, `figure-read`, `per year not season`, `aural encounter`, `group n not reported`, `derived from means`, `assumes 1 kill per successful hunter`, `alignment reconstructed`, `sightings only`, `conditional on success`, `cull`, `bushmeat`, `legality`, `pre-1980` (by publication year), `count rounded`, `lifetime recall`. Add a short new flag if none fits.
+12. Papers sharing a dataset get the same `study_cluster`.
+13. Party or group success (% of hunting parties that killed) is an S row with `unit` "hunting party" and flag `party`. Keep it apart from hunter success.
+14. Groups that differ only in how data were collected (mailed a harvest card or not, kept a diary or not) are groups, not treatment arms: `arm_normal_practice` true for both, flag `survey group`. `treatment arm` is only for changes to the hunt itself (gear, clothing, calling method).
+15. Calling or luring (turkeys, waterfowl, predator calls): prey that responds = encounter (flag `aural encounter` if only heard); prey brought within shooting range = approach success. A shot is the attack stage. (Provisional ruling, 22 Dec.)
+16. Model outputs are never rows: fitted parameters, zero-inflation probabilities, effect sizes, test statistics, p-values and predicted values go in `rejected` with `model output`, even when they sound like observed rates.
+17. R rows: `stage_to` is the stage counted (encounter for sightings or calls heard, attack for shots or strikes, kill for kills). `stage_from` stays empty.
+17b. `aggregation` has exactly four values. `pooled counts`: one total divided by another (% of all permit holders who killed a turkey; 34 of 48 pups). `mean of unit rates`: the average of each hunter's, observer's or predator's own rate or count (mean deer seen per hunter, mean % success per observer). `ratio of means`: a P row you built by dividing one mean by another (rule 5c). `not stated`: the paper does not say and you cannot tell. There is no "single value".
+17c. `n_success` always counts successes, whatever the printed % describes. For a failure share (30% killed nothing) write `{"n_success": "115 - 30% * 115"}` and keep `value_reported` 30 with `value_type` "% of hunters with zero kills". For a distribution (0 / 1-2 / 3+ kills) extract each share as an S row, with `n_success` null on all but the "at least one" row, if one can be formed from printed numbers.
+17d. W rows need a denominator (animals examined). Wound counts with no number examined go in `rejected` with `no denominator`. W rows have `stage_to` "loss" and empty `stage_from`.
+18a. Lifetime or career figures (deer killed in a hunting career, % who ever tagged a deer) are extracted with the flag `lifetime recall`; `time_basis` "lifetime".
+18b. Party success reported per hunter ("30% of hunters said their party took a deer") is an S row with `unit` "hunter (party outcome)" and flag `party`.
+18. The authors' own unpublished data mentioned in passing ("K. W. Fraser unpubl. data") go in `rejected` with `author request`.
+19. Shares conditional on an earlier success (% of successful hunters who took a second bird) are S rows with the flag `conditional on success`.
+
+## Record format (JSON)
+
+```json
+{
+  "record_id": "HT_0123",
+  "extractor": {"model": "<exact model name>", "date": "<YYYY-MM-DD>", "pass": "A", "brief_version": "0.7"},
+  "title": "<title exactly as printed>",
+  "citation": "Authors Year", "doi": null,
+  "module": "HT | HA | NT | NA",
+  "predator_type": "human | natural",
+  "predator": "", "prey": "", "realm": "terrestrial | aquatic | wetland",
+  "method": "", "setting": "wild | fenced reserve | stocked natural water",
+  "data_source": "", "location": "", "years": "",
+  "study_cluster": null, "notes": [],
+  "outcome": "main | rates | context | exclude",
+  "exclusion_reason": null,
+  "rows": [
+    {"row_id": "r1", "family": "P", "group": "", "arm": "normal practice", "arm_normal_practice": true,
+     "stage_from": "attack", "stage_to": "kill", "n_tries": 0, "n_success": 0,
+     "value_reported": null, "value_type": "", "unit": "shot", "time_basis": null,
+     "aggregation": "pooled counts | mean of unit rates | ratio of means | not stated",
+     "n_units": null, "overlaps": [], "quotes_extra": [],
+     "derived": false, "derive": {},
+     "source": "text | table | figure", "location": "p.3, Table 1, row 'X'",
+     "quote": "", "flags": []}
+  ],
+  "rejected": [{"quote": "", "reason": ""}],
+  "summary": ""
+}
+```
+
+For an excluded paper with no predator (e.g. a hatchery study), set `module`, `predator_type` and `setting` to "n/a".
+
+Exclusion reasons: use a short standard phrase where one fits: `review: citation chasing only`, `per-effort only (rule 41)`, `model outputs only`, `no predation data`, `successful hunters only`, `out of scope: <which rule>`.
+
+`outcome`: `main` if there is any P or W row, `rates` if R rows and no P/W (with or without S), `context` if only S rows, `exclude` otherwise. Code re-derives this from the rows and module rules; yours is a cross-check. Stage names must be exactly encounter, approach, attack, kill or loss. Leave `stage_from` empty for R and S rows.
