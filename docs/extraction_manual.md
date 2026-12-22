@@ -1,6 +1,6 @@
 # Data Extraction Manual
 
-Version 0.2 (draft), 20 December 2026. This manual explains how to extract data from the full texts of papers that pass screening. It follows on from the [screening manual](screening_manual.md): the stages, the three kinds of success measure and the scope rules are defined there and are not repeated here.
+Version 0.3 (draft), 22 December 2026. This manual explains how to extract data from the full texts of papers that pass screening. It follows on from the [screening manual](screening_manual.md): the stages, the three kinds of success measure and the scope rules are defined there and are not repeated here.
 
 The design follows current guidance and evidence on AI-assisted extraction (section 12). Claude takes the place of the first human extractor, and a human reviewer takes the place of the second. Claude extracts each paper in two passes that use different methods, and automatic checks run on every pass. A human reviewer then verifies every number that enters the main analysis against the paper, plus anything flagged and a random sample of the rest. Before the main run, the approach is validated on papers that a human reviewer has extracted independently (section 10).
 
@@ -19,6 +19,7 @@ Contents
 11. Reporting
 12. Basis in current methods
 13. Pilot test, 20 December 2026
+14. Test of the full pipeline, 22 December 2026
 
 ## 1. What is extracted
 
@@ -38,8 +39,8 @@ A paper with no row of any family is excluded at full text, with a reason (secti
 ## 2. Workflow
 
 1. **Get the full text.** Save it as `data/raw/fulltext/<record_id>.pdf`.
-2. **Pass A (whole paper).** A Claude session reads the whole PDF and writes `data/interim/extraction/<record_id>.passA.json` following section 9. Claude looks at the page image of every table it extracts from.
-3. **Pass B (number sweep).** A separate Claude session that has not seen pass A works through the paper one section and one table at a time, and lists every count, rate or percentage that could become a row. It writes `<record_id>.passB.json`. The method differs from pass A on purpose. Two runs of the same model with the same method tend to miss the same numbers, and missed numbers are the commonest LLM extraction error (section 12).
+2. **Pass A (whole paper).** A fresh Claude session, given only the [extraction brief](extraction_brief.md) and the PDF, reads the whole paper and writes `data/interim/extraction/<record_id>.passA.json`. Claude looks at the page image of every table it extracts from. **One paper per session**: in the 22 December test, a long session that handled 13 papers found only 21% of the rows that fresh one-paper sessions found (section 14).
+3. **Pass B (number sweep).** A separate fresh Claude session that has not seen pass A works through the paper one section and one table at a time, and lists every count, rate or percentage that could become a row. It writes `<record_id>.passB.json`. The method differs from pass A on purpose. Two runs of the same model with the same method tend to miss the same numbers, and missed numbers are the commonest LLM extraction error (section 12).
 4. **Automatic checks.** Run `src/extraction/check_rows.py` on both passes (section 7).
 5. **Compare.** Run `src/extraction/compare_passes.py` on the two passes (section 8).
 6. **Review queue.** Run `src/extraction/review_queue.py`. It lists the rows the human reviewer must verify, and why (section 8).
@@ -89,37 +90,46 @@ The PDFs and extraction files stay in `data/`, which git ignores. The code and t
 | `group` | Plain label for the subset: area, year, species, method, habitat |
 | `arm`, `arm_normal_practice` | For experiments: the treatment (e.g. `without orange`) and `true` if it is the way people or predators normally hunt. For observational data: `normal practice`, `true`. |
 | `stage_from`, `stage_to` | encounter, approach, attack, kill or loss. P rows need both. R and S rows need `stage_to` only. |
-| `n_tries`, `n_success` | Counts as reported, or derived (rule 6). P rows need `n_tries`. |
-| `value_reported` | The rate, percentage or ratio as the paper gives it |
+| `n_tries`, `n_success` | Counts as reported, or derived through `derive`. `n_success` always counts successes. P and W rows need `n_tries`. |
+| `n_units` | Number of independent hunters, anglers, predators or observers behind the row. Needed because rows built from means (deer seen per hunter × hunters) have far more "tries" than independent units. |
+| `value_reported` | The number exactly as printed, never converted (a printed 30% zero-kill share stays 30). Null if none is printed. Success proportions are computed by code from the counts. |
 | `value_type` | What the value is, in words, e.g. `% success`, `days per kill`, `ducks per hunter-day` |
 | `unit` | Unit of the denominator: shot, chase, attack, calling trial, hunter-day, hunter-trip, hunter-season, permit-season, predator-day, active hour, dive |
 | `time_basis` | R rows only: `active hour`, `hunter-day`, `predator-day`, `trip` or `season` |
-| `aggregation` | `pooled counts` (total successes ÷ total tries), `mean of unit rates` (mean of each hunter's or observer's rate), `ratio of means` (mean kills ÷ mean days) or `single value` |
-| `derived`, `derived_formula` | `true` with the formula if any number was calculated rather than printed (e.g. `round(26 x 81%)`) |
+| `aggregation` | `pooled counts` (total successes ÷ total tries), `mean of unit rates` (mean of each hunter's or observer's rate or count), `ratio of means` (a P row built from two means) or `not stated` |
+| `derived`, `derive` | `derived` is `true` if any number was calculated rather than printed. `derive` gives each calculated field as plain arithmetic on printed numbers, e.g. `{"n_tries": "0.5 * 1413", "n_success": "11% * 1413"}`. The checker recomputes it and rounds counts half up, so two passes can't disagree by rounding (706.5 gave 706 in one pass and 707 in another). |
+| `overlaps` | Row ids this row is a part or total of, so the analysis never counts the same hunts twice |
+| `quotes_extra` | Further exact quotes when a row draws on more than one place (a table row plus the sentence giving N) |
 | `source` | `text`, `table` or `figure` |
 | `location` | Page, plus table or figure number |
-| `quote` | The sentence, or the whole table row, that the numbers come from, copied as printed, OCR errors included |
+| `quote` | The sentence, or the whole table row, that the numbers come from, copied as printed, OCR errors included. For a row rebuilt from a misaligned table (flag `alignment reconstructed`), the column values in printed order; the checker then checks the numbers only. |
 | `flags` | Any of the flags in rule 14 |
 
 ## 6. Extraction rules
 
-| # | Rule | Why |
+The rules the extractor follows are in the [extraction brief](extraction_brief.md), which is the single source for them. The table below gives the reasons for the rules that matter most, with the test paper that showed the need.
+
+| Rule (brief) | Rule | Why |
 | :-- | :-- | :-- |
-| 1 | If a paper has no P, R, S or W number, set `outcome` to `exclude` and give the reason. Don't force a row. | Zero-row papers give the PRISMA full-text exclusion counts. |
-| 2 | Extract only the study's own data. Numbers cited from other papers, unpublished data or personal communication from the authors' colleagues go in `rejected`. Cited primary studies are added to the citation-chasing list. | The Discussion often quotes other studies' success rates in the same words as the results. In the pilot, a Discussion line gave "c. 6 days hunted per deer killed" from unpublished data. |
-| 3 | Exception to rule 2: data from other agencies printed in the paper's own tables ("pers. commun." footnotes) are extracted as separate groups with the flag `pers. commun.` | They are real observed data. The flag allows a sensitivity check without them. |
-| 4 | Experiments: extract every arm. Set `arm_normal_practice` to `true` only for the arm that matches ordinary hunting or fishing (no blaze orange, standard hook). The main analysis uses that arm; the others stay in the data. For gear trials, also follow screening rule 34. | Treatment arms are real hunts, but not typical ones. |
-| 5 | Samples of successful hunters only: never extract a success rate from them (it is 100% by design). Encounter, sighting and effort rates from them are extracted with the flag `successful hunters only` and kept out of the main estimate. | Successful hunters probably saw more animals than average, so their rates lean high. |
-| 6 | When a paper gives a percentage and a sample size but no count, derive the count (`round(n x %)`), set `derived` and give the formula. If the percentage is a mean of individual rates, set `aggregation` to `mean of unit rates`: the derived count is then approximate. | Meta-analysis of proportions needs counts. The aggregation tells the analysis how much to trust them. |
-| 7 | When a paper reports an encounter count and a kill count for the same hunts, calculate kills per encounter as a P row (`derived`), and keep the original R rows too (screening manual section 10, step 5). | Turns rates into a stage proportion. |
-| 8 | S rows come from the % of hunters who succeeded, not from animals killed ÷ hunters. With a bag limit above one, those differ. Note the bag limit in `group` if the paper gives it. | In the pilot paper, birds ÷ permits gave 19.1% in a 2-bird-bag year, while 15.7% of hunters succeeded. |
-| 9 | Percentages of a total ("% of all deer seen were seen on ridges") are not success rates. Put them in `rejected`. If the paper says the raw counts were collected but doesn't print them, add `author request` to `rejected`. | They describe where effort went, not how often it succeeded. |
-| 10 | Table values: quote the whole table row as printed, and give the table number and row label in `location`. Always look at the page image of the table before extracting. If rows and values can't be matched with certainty, put the table in `rejected` with the reason `alignment unclear` for the reviewer. | Scanned tables lose their alignment in text, and some printed tables are misaligned themselves. |
-| 11 | Figures: extract from a figure only when the number appears nowhere in the text or tables. Read the value off the image, set `source` to `figure` and add the flag `figure-read`. The reviewer confirms it with WebPlotDigitizer. | Values read off a figure are approximate. |
-| 12 | Mixed-method papers: keep only rows for in-scope methods (screening rule 40). Gill-net and other passive-net data are not extracted (rule 39). | Scope. |
-| 13 | Observed data only. Model predictions, estimated totals and fitted values go in `rejected` (screening rule 23). | Scope. |
-| 14 | Flags: `self-report` (hunter recall surveys), `successful hunters only`, `pers. commun.`, `treatment arm`, `n<10`, `figure-read`, `per year not season`, `aural encounter`, `group n not reported`. Add a short new flag when none fits, and list it in your summary. | Flags drive sensitivity analyses. |
-| 15 | When two papers share a dataset, give both the same `study_cluster` and extract both. Duplicates are resolved when the data are loaded. | Avoids counting the same hunts twice. |
+| 0 | Extract every row at the finest grain printed (each year, site, species, subgroup, arm) plus every printed total, linked by `overlaps`. Never sample. | A long session kept 4 of 107 rows in a 9-year turkey table and 2 of 16 in a duck table. Fresh one-paper sessions kept all of them. |
+| 1–2 | Only the study's own data. Other agencies' data printed in the paper's own tables are kept, flagged `pers. commun.` | Discussions quote other studies' rates in the same words as results. |
+| 3, 14 | Every experimental arm is kept; only changes to the hunt itself are treatment arms. Groups that differ only in how data were collected (mailed a harvest card or not) are `survey group`. | Survey method is not hunting practice. |
+| 4 | Successful-hunter-only samples give no success rows. | Success is 100% by design. |
+| 5, 5g | Numbers as printed, as numbers. | A pass converted a printed 30% zero-kill share to 70%; another stored 30% next to a success count. Code, not the model, converts. |
+| 5b, 5f | Counts not printed are derived through `derive`, always, rounded half up by the checker. | Removes rounding disagreements and makes every derived number auditable. |
+| 5c | A chain of per-hunter means (deer seen, shots, % successful) gives a P row for every adjacent stage pair and first to last, flagged `derived from means`, with `n_units`. | Three passes built three different subsets of rows from the same three means. With the rule, three separate runs built the same six P rows. |
+| 5e | R rows are never derived. | One pass invented kills per hunter-day from % successful ÷ days hunted. |
+| 6 | S rows use the % of hunters who succeeded, not animals ÷ hunters. | With a 2-bird bag, birds ÷ permits gave 19.1% where 15.7% of hunters succeeded. |
+| 7 | Percent-of-total figures are not success rates; `author request` if raw counts exist. | They describe where effort went. |
+| 8 | Misaligned tables: fix alignment only by arithmetic with other numbers in the paper (totals that recombine, n × % giving whole counts); flag `alignment reconstructed`. If no single alignment fits, reject. | A 220-dpi page image did not settle a turkey table with 8 values for 9 years; recombining private and state land into the statewide table did, and three passes reached the same answer independently. |
+| 9 | Figures only when the number is nowhere else; `figure-read`. | Figure readings are approximate. |
+| 13, 18b | Party success is kept apart from hunter success (flag `party`). | 30% of parties vs 11% of hunters in the same paper. |
+| 15 | Calling or luring: prey answering = encounter, prey brought within range = approach. Provisional. | Passes split between approach and attack for turkeys called within 36.5 m with no shot fired. |
+| 16 | Model outputs, test statistics and p-values are never rows. | A zero-inflation parameter looks like "% zero-catch trips" but isn't. |
+| 17b | Four aggregation values only; no "single value". | "Single value" was used for both pooled percentages and means, and caused most remaining disagreements. |
+| 17c | `n_success` always counts successes. | Two passes stored 35 (failures) and 81 (successes) for the same printed 30%. |
+| 17d | W rows need the number of animals examined. | Wound counts without a denominator are not prevalence. |
+| — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 
 ## 7. Automatic checks
 
@@ -130,7 +140,12 @@ The PDFs and extraction files stay in `data/`, which git ignores. The code and t
 - **Quote.** The quote is in the text, or matches it closely enough to suggest an OCR error.
 - **Numbers.** Every number in the quote is found in both text layers (PyMuPDF raw text and pymupdf4llm markdown). A number found in one layer only is a conversion error. In the pilot this caught decimal points dropped from a scanned table (167.6 read as 1676).
 - **Arithmetic.** For pooled counts, n_success ÷ n_tries matches the reported %, and n_success ≤ n_tries.
-- **Required fields.** Family, stages, unit, aggregation and source take allowed values. P rows have n_tries. Derived values have a formula. Excluded papers have a reason.
+- **Required fields.** Family, stages, unit, aggregation and source take allowed values. P and W rows have n_tries. Count and value fields are numbers. Derived values have a `derive` formula. Excluded papers have a reason.
+- **Field numbers.** Every `n_tries`, `n_success`, `value_reported` and `n_units` is in a quote, or is computed by `derive`. The checker says whether a missing number is elsewhere in the PDF or nowhere in it.
+- **Derivations.** Each `derive` expression is evaluated and compared with the field (counts rounded half up), and every input number in it must be in the PDF.
+- **Direction.** If a % matches the failure share of the counts, the checker says so, so that a zero-catch share is not read as success.
+- **OCR digits.** Letter-for-digit swaps (l0.4 for 10.4) are recognised and reported rather than failing.
+- **Duplicates, cited values and model outputs.** Identical rows in one paper; quotes that look cited (et al., a year in brackets, pers. comm.) or model-based (predicted, model, coefficient, zero-inflated).
 
 ```
 python src/extraction/check_rows.py --pdf-dir data/raw/fulltext --json-dir data/interim/extraction
@@ -140,11 +155,14 @@ Requires `pymupdf` and `pymupdf4llm`.
 
 ## 8. Two passes and human verification
 
-`src/extraction/compare_passes.py` matches the rows of the two passes on their numbers (family, n_tries, n_success, value), not their wording. It reports:
+`src/extraction/compare_passes.py` matches the rows of the two passes on their numbers (family, n_tries, n_success, value), not their wording. Counts that differ by 1 (rounding) still match, and rows that list years in `group` are paired year to year. It reports:
 
 - rows found by only one pass
-- matched rows that differ in stage, unit, aggregation, arm or flags
-- paper fields that differ (outcome, module, predator type, realm, study cluster)
+- matched rows that differ in stage, aggregation or arm, or in flags that change the analysis (derived, approximate, treatment, cited, pers. commun., figure, successful hunters only, n<10, bag limit, party). Wording differences in units, value types and other flags are ignored.
+- matched numbers assigned to different years, and `n_success` counting different things
+- paper fields that differ (outcome, module, predator type, study cluster)
+
+`--dirs <passA folder> <passB folder>` compares every paper and prints totals.
 
 ```
 python src/extraction/compare_passes.py data/interim/extraction/HT_0123.passA.json data/interim/extraction/HT_0123.passB.json
@@ -164,6 +182,9 @@ Agreement between the two passes is **not** treated as verification. Both passes
 - If that error rate is 2% or lower (with at least 100 clean agreed rows checked), switch to reduced checking. From then on, the reviewer checks every P and W row that was flagged, disputed, derived (rule 6), read from a figure or taken from a scanned PDF, plus a random 20% of clean agreed rows.
 - Keep logging errors in the 20% sample. If the error rate in a batch rises above 2%, check that batch in full and return to full tier 1 checking.
 
+- **Sum-confirmed rows.** When a total and its parts are printed separately (five cheetahs' hunts and kills, plus the total), and the extracted parts add up exactly to the extracted total, a misreading would have to happen twice in a way that still adds up. `check_rows.py` finds these groups (and flags groups that don't add up). In reduced checking (`review_queue.py --reduced`), the reviewer checks 25% of sum-confirmed rows, at least one per paper, instead of all. In the 22 December test, sums confirmed about half of all P/W rows and cut the tier 1 queue by about a third.
+- **Check by table, not by row.** The queue is sorted by paper and location, so all rows from one table come together and are checked in one look at the page.
+
 This is acceptance sampling: the share of rows checked depends on the measured error rate, and both are reported (section 11). Recent studies support it. Rows where independent extractions agree are rarely wrong, and disagreement picks out most errors (Wittlinger et al. 2026, medRxiv; Macháček et al. 2026, Research Square). Those studies compared different models, or a model with a human. Both of our passes use the same model, which is why the reduction has to be earned on this review's own data first.
 
 Verifying means confirming a number on the page, using the quote and location. It does not mean extracting the paper again. Any error found in the random 10% of tier 2 is logged. If more than 5% of those sampled rows are wrong, tier 2 is checked in full for that batch.
@@ -175,6 +196,8 @@ python src/extraction/review_queue.py --json-dir data/interim/extraction --out d
 The queue is a spreadsheet with one line per row to check. It has columns to mark the row correct or give the corrected value, and these feed the error rates reported in section 11.
 
 ## 9. Instructions for the Claude extractor
+
+**Superseded in v0.3:** give each pass only [extraction_brief.md](extraction_brief.md) and the PDF, in a fresh session per paper. The brief below is kept for the record.
 
 Give each pass this brief, the screening manual, this manual and the PDF. Pass B must run in a different session from pass A and must not see pass A's output. The model should read the PDF itself (text and page images), not text pasted from a converter.
 
@@ -233,6 +256,7 @@ Duplicate extraction by two people working independently has long been the stand
 How this manual applies it: Claude replaces the first extractor (passes A and B). Every number that enters the main analysis is checked by a human (tier 1). Pass B uses a different method to catch omissions. The approach is validated on independently extracted papers before the main run, and the reporting covers everything the position statement lists.
 
 ## 13. Pilot test, 20 December 2026
+14. Test of the full pipeline, 22 December 2026
 
 Eight PDFs were extracted by hand in a Claude session and checked with the scripts. They cover scanned JSTOR files, born-digital files, a conference proceedings paper and a PDF that opens with part of another article. Five papers gave 20 rows (6 P, 9 R, 5 S); three were excluded (successful hunters only, harvest totals only, a synthesis paper).
 
@@ -242,5 +266,28 @@ What the pilot showed:
 - pymupdf4llm skips the invisible OCR layer of scanned JSTOR PDFs, leaving only the cover page. The checks then use the raw OCR text (section 7).
 - In a scanned table, pymupdf4llm dropped decimal points without warning. The two-layer number check caught all three cases.
 - OCR errors ("bunted" for "hunted", "l0.4" for "10.4") mean quotes match only fuzzily. Those rows need a look at the page image.
-- One printed table was misaligned in the original (9 years, 8 values). Only a human can settle it.
+- One printed table was misaligned in the original (9 years, 8 values). Only a human can settle it. (Corrected on 22 December: arithmetic with the paper's other tables settles it; section 14.)
 - Injected errors (wrong arithmetic, n_success > n_tries, a dropped decimal, the wrong PDF) were all caught, and the pass comparison found an altered stage, a missing row and an extra row.
+
+## 14. Test of the full pipeline, 22 December 2026
+
+All 13 unique PDFs uploaded to the project (14 files: one duplicate; one upload was a screenshot) were extracted several times. Six include data (one natural predator, five human); seven are excludes (review, synthesis, hatchery study, model-only fishing paper, genetics paper, successful-hunter-only sample). Rows found by three passes were pooled and checked against the papers to make a reference of 161 rows (13 P or W). Every pass file, comparison and note is in the project files under `extraction-tests/2026-12-22/`.
+
+| Run | Brief | Rows found (of 161) | P/W rows (of 13) | Wrong rows |
+| :-- | :-- | :-- | :-- | :-- |
+| One long session, all 13 papers | v0.3 | 34 (21%) | 12 | 2 |
+| Fresh session, pass A, one paper each | v0.3 | 159 (99%) | 12 | 0 |
+| Fresh session, pass B, one paper each | v0.3 | 152 (94%) | 10 | 0 |
+| Passes A and B together | v0.3 | 161 (100%) | 13 | 0 |
+| Fresh sessions, pass A, final brief | v0.6 | all 161 except rows now barred by design* | 13 | 0 |
+| Fresh sessions, pass B, final brief | v0.6 | same | 13 (+2 W rows without a denominator, now barred) | 0 |
+
+\* Derived R rows (rule 5e) and a converted percentage (rule 5).
+
+Final-brief passes A and B agreed exactly on 166 of 168 rows, on every P and W row and on include or exclude for all 13 papers. The leftover disagreements were wording of `aggregation` and which count goes in `n_success`, both fixed in brief v0.7. Each pass took 1 to 4 minutes and about 60,000 to 100,000 tokens per paper.
+
+**Known-answer test.** Two synthetic papers were written with known correct rows and traps: a wolf–elk paper (text PDF; 17 rows including per-winter stage counts, a W row and an R row; traps: a percent-of-total, a model prediction, two cited values, a footnote that looks like loss) and an osprey paper saved as an image-only PDF with no text layer (5 rows; traps: a cited value and a regression slope). Passes A and B found all 22 of 22 rows and rejected every trap. Extra rows were valid longer stage spans, except a count derived from a per-bird mean that double-counted the pooled dives (now barred, brief rule 5f). The checker now reports image-only PDFs and numbers printed as words.
+
+**Unseen papers.** After the brief was fixed, five more synthetic papers were written that no brief revision had seen: cheetah hunts in two columns with a figure-only value and kleptoparasitism, penguin accelerometer attempts with a video-validated subset, a barbed versus barbless hook trial, a struck-and-lost whale hunt, and a Spanish-language bushmeat paper with decimal commas. Passes A and B found 69 of 72 rows and rejected every trap. The 3 misses and 2 wrong rows (deep hooking of landed bass coded as wounding, by both passes) came from two gaps in the brief: no stage for a hit, strike or hooked fish, and no rule on injuries of captured animals. Rules 17e and 17f (brief v0.8) close them, and a re-run found every row with no wrong rows. Both passes making the same wrong row is a reminder that agreement between passes is not verification.
+
+Limits: the reference is built from Claude passes, so rows every pass missed are invisible to it. This is why the human-extracted validation set (section 10) is still needed. Most test papers are human-predator papers. Some early passes had seen notes about the 20 December pilot, but the final-brief runs saw only the brief and the PDF.
