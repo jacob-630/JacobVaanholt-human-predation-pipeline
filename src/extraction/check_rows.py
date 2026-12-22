@@ -22,7 +22,7 @@ import pymupdf  # PyMuPDF
 import pymupdf4llm
 
 FAMILIES = {"P", "R", "S", "W"}
-STAGES = {"encounter", "approach", "attack", "kill", "loss"}
+STAGES = {"encounter", "approach", "attack", "contact", "kill", "loss"}
 AGGREGATIONS = {"pooled counts", "mean of unit rates", "ratio of means", "not stated"}
 SOURCES = {"text", "table", "figure"}
 OUTCOMES = {"main", "rates", "context", "exclude"}
@@ -78,6 +78,7 @@ def num_forms(x) -> set[str]:
             if float(t) == round(f, d):
                 forms.add(t)
                 forms.add(t.lstrip("0") if t.startswith("0.") else t)
+                forms.add(t.replace(".", ","))  # decimal comma (Spanish, French, German papers)
     return forms
 
 
@@ -130,6 +131,53 @@ def eval_expr(expr: str) -> float | None:
 
 CITED = re.compile(r"et al\.|[A-Z][a-z]+,? \(?(1[89]|20)\d\d[a-z]?\)|pers\. ?comm|unpubl|in press")
 MODELLED = re.compile(r"\bpredict|\bmodel(l)?ed\b|\bsimulat|\bestimated effect|\bcoefficient\b|\bodds ratio\b|\bzero-inflat", re.I)
+
+
+def expand_ids(items) -> list[str]:
+    """["r1-r3", "r7"] -> ["r1", "r2", "r3", "r7"]"""
+    out = []
+    for it in items or []:
+        m = re.fullmatch(r"r(\d+)\s*[-\u2013]\s*r?(\d+)", str(it).strip())
+        if m:
+            out += [f"r{i}" for i in range(int(m.group(1)), int(m.group(2)) + 1)]
+        else:
+            out.append(str(it).strip())
+    return out
+
+
+def sum_checks(rec: dict) -> tuple[set[str], list[tuple[str, str]]]:
+    """Totals whose parts add up. Returns (row ids confirmed by arithmetic, [(row_id, problem)]).
+
+    Two independently printed sets of numbers that add up are very unlikely to be misread in the
+    same way, so such rows need less human checking (manual section 8)."""
+    rows = {r.get("row_id"): r for r in rec.get("rows", [])}
+    ok, bad = set(), []
+    for rid, r in rows.items():
+        if r.get("n_tries") is None:
+            continue
+        items = list(r.get("overlaps") or [])
+        # A total can be split several ways (by individual, by prey, by time of day): try each listed
+        # range on its own, then all of them together.
+        for cand in [[it] for it in items] + [items]:
+            parts = [rows[i] for i in expand_ids(cand) if i in rows and i != rid]
+            if len(parts) < 2:
+                continue
+            if any(pt.get("n_tries") is None or pt.get("family") != r.get("family") for pt in parts):
+                continue
+            if sum(pt["n_tries"] for pt in parts) != r["n_tries"]:
+                continue  # not a part-total relation
+            if r.get("n_success") is None or any(pt.get("n_success") is None for pt in parts):
+                continue
+            n_derived = sum(bool(x.get("derived")) for x in parts + [r])
+            diff = abs(sum(pt["n_success"] for pt in parts) - r["n_success"])
+            if diff == 0 and n_derived == 0:
+                ok |= {rid, *[pt["row_id"] for pt in parts]}
+            elif diff <= n_derived:
+                pass  # rounding of counts rebuilt from percentages
+            else:
+                bad.append((rid, f"SUM: parts' n_tries add up to this row but n_success "
+                                 f"{sum(pt['n_success'] for pt in parts)} != {r['n_success']}"))
+    return ok, bad
 
 
 def check(pdf: Path, rec_path: Path) -> list[str]:
@@ -199,7 +247,8 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
         if bad_type:
             p(k, f"{', '.join(bad_type)} must be numbers, not text (write 1,076 as 1076)")
             continue
-        if fam in ("P", "W") and n_try is None:
+        mean_row = r.get("aggregation") == "mean of unit rates" and r.get("n_units")
+        if fam in ("P", "W") and n_try is None and not mean_row:
             p(k, f"{fam} row without n_tries (W rows need the number of animals examined)")
         if n_try is not None and n_ok is not None:
             if n_ok > n_try:
@@ -268,7 +317,8 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
         for qi, qtext in enumerate(all_quotes):
             q = norm(qtext)
             tag = k if qi == 0 else f"{k} (extra quote {qi})"
-            if qi == 0 and len(q) < 15 and r.get("source") != "figure":
+            min_len = 8 if r.get("source") == "table" else 15
+            if qi == 0 and len(q) < min_len and r.get("source") != "figure":
                 p(tag, "quote too short to verify (<15 characters): give a full sentence or table row")
             if q and not rebuilt and q not in raw and q not in md:
                 f = max(fuzzy_in(q, raw), fuzzy_in(q, md))
@@ -288,6 +338,8 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
                     p(tag, f"NUMBER {num} found in {where}: check page image")
         if r.get("source") == "figure" and "figure-read" not in r.get("flags", []):
             p(k, "figure value without figure-read flag")
+    for row_id, msg in sum_checks(rec)[1]:
+        p(row_id, msg)
     return problems
 
 

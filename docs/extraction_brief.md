@@ -1,6 +1,6 @@
 # Extraction brief
 
-Version 0.7, 22 December 2026. This is the complete brief given to each Claude extraction session, together with one PDF. It is self-contained: the extractor does not need the screening or extraction manuals, and should not be given them (they describe earlier test papers, which would anchor the extractor). The reasons behind the rules are in [extraction_manual.md](extraction_manual.md). Rules were tested on 13 papers on 22 December 2026 (manual section 14).
+Version 0.8, 22 December 2026. This is the complete brief given to each Claude extraction session, together with one PDF. It is self-contained: the extractor does not need the screening or extraction manuals, and should not be given them (they describe earlier test papers, which would anchor the extractor). The reasons behind the rules are in [extraction_manual.md](extraction_manual.md). Rules were tested on 13 papers on 22 December 2026 (manual section 14).
 
 Run one session per paper and per pass. Pass A follows the steps below; pass B follows the "Pass B variant". Output goes to `data/interim/extraction/<record_id>.passA.json` or `.passB.json`. After writing, run `python src/extraction/check_rows.py <pdf> <json>` and fix what it rightly flags.
 
@@ -13,6 +13,7 @@ The stages of a hunt are the same for every predator:
 | encounter | prey detected | deer seen | fish encounters gear | wolf detects elk |
 | approach | pursuit begun | stalk started | fish follows lure | stalk begun |
 | attack | final attempt | shot fired | bite or strike | final rush, strike, lunge |
+| contact (optional) | prey hit or held, not yet secured | animal hit; whale struck | fish hooked | prey grabbed |
 | kill | prey killed or captured | deer killed | fish hooked and landed | prey captured |
 | loss | hit or caught but not obtained | wounded, not recovered; struck and lost | bite-off, escape | kill stolen, prey escapes injured |
 
@@ -90,6 +91,8 @@ Pass B variant: in place of steps 2 and 3, work through the paper in order (abst
 17b. `aggregation` has exactly four values. `pooled counts`: one total divided by another (% of all permit holders who killed a turkey; 34 of 48 pups). `mean of unit rates`: the average of each hunter's, observer's or predator's own rate or count (mean deer seen per hunter, mean % success per observer). `ratio of means`: a P row you built by dividing one mean by another (rule 5c). `not stated`: the paper does not say and you cannot tell. There is no "single value".
 17c. `n_success` always counts successes, whatever the printed % describes. For a failure share (30% killed nothing) write `{"n_success": "115 - 30% * 115"}` and keep `value_reported` 30 with `value_type` "% of hunters with zero kills". For a distribution (0 / 1-2 / 3+ kills) extract each share as an S row, with `n_success` null on all but the "at least one" row, if one can be formed from printed numbers.
 17d. W rows need a denominator (animals examined). Wound counts with no number examined go in `rejected` with `no denominator`. W rows have `stage_to` "loss" and empty `stage_from`.
+17e. Use the `contact` stage only when the paper counts hits, strikes or hooked fish separately from kills (96 shots, 62 hits, 57 recovered). Then make attack -> contact, contact -> kill and contact -> loss rows, plus attack -> kill. Throws or casts that came before a strike are attack -> contact. (Provisional, 22 Dec.)
+17f. W rows are wounds on free-living animals (live prey carrying pellets, scars or hook wounds). Injuries of animals that were captured or landed (deep hooking, time to death of landed whales) are not W rows: put them in `rejected` with `injury of captured animal`.
 18a. Lifetime or career figures (deer killed in a hunting career, % who ever tagged a deer) are extracted with the flag `lifetime recall`; `time_basis` "lifetime".
 18b. Party success reported per hunter ("30% of hunters said their party took a deer") is an S row with `unit` "hunter (party outcome)" and flag `party`.
 18. The authors' own unpublished data mentioned in passing ("K. W. Fraser unpubl. data") go in `rejected` with `author request`.
@@ -100,7 +103,7 @@ Pass B variant: in place of steps 2 and 3, work through the paper in order (abst
 ```json
 {
   "record_id": "HT_0123",
-  "extractor": {"model": "<exact model name>", "date": "<YYYY-MM-DD>", "pass": "A", "brief_version": "0.7"},
+  "extractor": {"model": "<exact model name>", "date": "<YYYY-MM-DD>", "pass": "A", "brief_version": "0.8"},
   "title": "<title exactly as printed>",
   "citation": "Authors Year", "doi": null,
   "module": "HT | HA | NT | NA",
@@ -130,4 +133,4 @@ For an excluded paper with no predator (e.g. a hatchery study), set `module`, `p
 
 Exclusion reasons: use a short standard phrase where one fits: `review: citation chasing only`, `per-effort only (rule 41)`, `model outputs only`, `no predation data`, `successful hunters only`, `out of scope: <which rule>`.
 
-`outcome`: `main` if there is any P or W row, `rates` if R rows and no P/W (with or without S), `context` if only S rows, `exclude` otherwise. Code re-derives this from the rows and module rules; yours is a cross-check. Stage names must be exactly encounter, approach, attack, kill or loss. Leave `stage_from` empty for R and S rows.
+`outcome`: `main` if there is any P or W row, `rates` if R rows and no P/W (with or without S), `context` if only S rows, `exclude` otherwise. Code re-derives this from the rows and module rules; yours is a cross-check. Stage names must be exactly encounter, approach, attack, contact, kill or loss. Leave `stage_from` empty for R and S rows.

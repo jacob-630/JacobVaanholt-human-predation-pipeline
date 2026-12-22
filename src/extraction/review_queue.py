@@ -19,12 +19,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_rows import sum_checks  # noqa: E402
 from compare_passes import exact_key, loose_match  # noqa: E402
 
 
 def matched(row: dict, others: list[dict]) -> bool:
     return any(exact_key(o) == exact_key(row) or loose_match(row, o) for o in others)
 
+SUM_SHARE = 0.25
 SAMPLE_SHARE = 0.10
 
 
@@ -34,6 +36,9 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--pdf-dir")
     ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--reduced", action="store_true",
+                    help="reduced checking (manual section 8): only after accuracy has been shown. "
+                         "P/W rows confirmed by sums are spot-checked instead of all checked")
     a = ap.parse_args()
 
     flagged: dict[tuple[str, str], list[str]] = {}
@@ -53,11 +58,12 @@ def main() -> int:
                 flagged.setdefault((rid, row_id), []).append(msg)
 
     rng = random.Random(a.seed)
-    queue, tier2_pool = [], []
+    queue, tier2_pool, sum_pool = [], [], {}
     for j in sorted(Path(a.json_dir).glob("*.passA.json")):
         rec = json.loads(j.read_text())
         rid = rec.get("record_id", j.name.split(".")[0])
         b_path = j.with_name(j.name.replace(".passA.", ".passB."))
+        sum_ok = sum_checks(rec)[0]
         b_rows = None
         if b_path.exists():
             b_rows = json.loads(b_path.read_text()).get("rows", [])
@@ -80,7 +86,10 @@ def main() -> int:
         for row in rec.get("rows", []):
             reasons = []
             if row.get("family") in ("P", "W"):
-                add(row, 1, "main-analysis number")
+                if a.reduced and row.get("row_id") in sum_ok and (rid, row.get("row_id")) not in flagged and not row.get("derived"):
+                    sum_pool.setdefault(rid, []).append(row)
+                else:
+                    add(row, 1, "main-analysis number")
                 continue
             if (rid, row.get("row_id")) in flagged:
                 reasons.append("check: " + "; ".join(flagged[(rid, row.get("row_id"))]))
@@ -97,6 +106,18 @@ def main() -> int:
                 if not matched(rb, rec.get("rows", [])):
                     add(rb, 1 if rb.get("family") in ("P", "W") else 2, "found only in pass B (possible omission in A)")
 
+    # P/W rows confirmed by arithmetic (parts add up to a separately printed total): the reviewer checks
+    # SUM_SHARE of them, at least one per paper, instead of all (manual section 8).
+    for rid, rows in sum_pool.items():
+        k = max(1, round(SUM_SHARE * len(rows)))
+        for row in rng.sample(rows, k):
+            queue.append(dict(record_id=rid, row_id=row.get("row_id"), tier=1, reason=f"sum-confirmed: spot check ({k} of {len(rows)})",
+                              family=row.get("family"), group=row.get("group"),
+                              stage=f"{row.get('stage_from') or ''}->{row.get('stage_to') or ''}",
+                              n_tries=row.get("n_tries"), n_success=row.get("n_success"), value=row.get("value_reported"),
+                              location=row.get("location", ""), quote=row.get("quote", ""),
+                              derive=json.dumps(row.get("derive") or {}), verdict="", corrected_value=""))
+
     n_sample = round(SAMPLE_SHARE * len(tier2_pool)) if tier2_pool else 0
     if tier2_pool and n_sample == 0:
         n_sample = 1
@@ -108,7 +129,8 @@ def main() -> int:
                           location=row.get("location", ""), quote=row.get("quote", ""),
                           derive=json.dumps(row.get("derive") or {}), verdict="", corrected_value=""))
 
-    queue.sort(key=lambda r: (r["record_id"], r["tier"], str(r["row_id"])))
+    # Sorted so rows from the same table come together: one look at the page checks several rows.
+    queue.sort(key=lambda r: (r["record_id"], r["tier"], str(r.get("location", "")), str(r["row_id"])))
     with open(a.out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(queue[0].keys()) if queue else ["record_id"])
         w.writeheader()
