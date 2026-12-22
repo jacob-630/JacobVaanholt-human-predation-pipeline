@@ -340,20 +340,31 @@ Dated changes to the rules after screening began, with their effect on labels al
 
 **Final counts.** All four modules reached the stopping rule.
 
-| Module | Screened in the queue | Relevant | Share of all records labelled |
-| :-- | --: | --: | --: |
-| HT | 1,443 | 319 | 72% |
-| HA | 1,279 | 151 | 90% |
-| NT | 924 | 231 | 77% |
-| NA | 720 | 105 | 66% |
+| Module | Screened in the queue | Relevant when it stopped | Share of all records labelled | Relevant after the checks, starting labels included |
+| :-- | --: | --: | --: | --: |
+| HT | 1,443 | 319 | 72% | 353 |
+| HA | 1,279 | 151 | 90% | 160 |
+| NT | 924 | 231 | 77% | 267 |
+| NA | 720 | 105 | 66% | 132 |
 
-"Screened in the queue" leaves out the starting labels. The share column includes them. No minimum share was fixed in advance, so this check is descriptive only.
+"Screened in the queue" and the next column leave out the starting labels. The last two columns include them. The last column totals 912. No minimum share was fixed in advance, so this check is descriptive only.
 
 **Checks after stopping.**
 
 - **Held-back known studies.** 13 were held back. The searches had retrieved 6 of them, and screening reached all 6 (5 relevant, 1 excluded as rate-only under rule 41). The other 7 were never in the search results (6 on natural predators, 1 on human hunting), which is a gap in the searches and not in the screening.
-- **Second model.** Extra trees plus naive Bayes, instead of the support vector machine ASReview used, ranked the unscreened records. Three were added after human review (HT 695, NT 21, NA 1070). They are stored in ASReview outside the queue and are not in the table above.
+- **Second model.** Extra trees plus naive Bayes, instead of the support vector machine ASReview used, ranked the unscreened records. Three were added after human review (HT 695, NT 21, NA 1070). They are stored in ASReview outside the queue and count only in the last column.
 - **Replay with the second model.** The whole screening was simulated again with the second model, the same starting labels and the same stopping rule. By its own stopping point it had found 98.4% of the relevant records in HT, 88.7% in HA, 99.6% in NT and 99.0% in NA. The support vector machine did about the same in this replay (99.1%, 90.7%, 100% and 100%). HA was screened well past the point where either model would have stopped. Unscreened records count as irrelevant here, so the replay shows how the two models compare and not the true recall.
 - **Random 10% of unscreened records.** 145 were read and none was a clear miss. The upper 95% limit on the miss rate is about 2%, or roughly 30 of the 1,419 unscreened records.
-- **Random 10% of excluded records.** 371 were rechecked: every title, and the relevant abstract text. Three are being reconsidered (0.8%, 95% interval 0.2% to 2.3%).
-- **Exclusions older than a rule change.** Records excluded early on were compared with later rules, as rule 33 requires. The candidates are with human review. Any label changes will be added here.
+- **Random 10% of excluded records.** 371 were rechecked: every title, and the relevant abstract text. Three were changed to relevant (0.8%, 95% interval 0.2% to 2.3%): HT 1060, HT 1201 and NT 320.
+- **Exclusions older than a rule change.** Records excluded early on were compared with later rules, as rule 33 requires. Human review changed 18 to relevant, including the three from the random sample.
+
+| Records changed to relevant | Why |
+| :-- | :-- |
+| NT 136 | Lynx kill rates on free-ranging semi-domestic reindeer (rule 3) |
+| NA 45, 194, 302, 589, 592, 926, 961, 965 | Capture attempts or captures detected by sensors (rule 45) |
+| NA 1016 | Gulls stealing fish from puffins, with attacks and success (rule 7) |
+| NA 960 | A single observed hunt (rule 47) |
+| NT 113, 205, 320 | Observed wolf and cougar kills or kill rates, no rate in the abstract (rules 22 and 28) |
+| HT 364, 1060, 1195, 1201 | Hunter success used but not given as a number (rule 52) |
+
+The stopping rule still holds in every module after these changes. Studies the searches missed are kept in a separate list outside ASReview, so they can be reported as coming from other sources.
