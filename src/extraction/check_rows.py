@@ -92,8 +92,15 @@ def ocr_digits(text: str) -> str:
     return text
 
 
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+
+
 def number_in_text(x, text: str) -> bool:
     text = ocr_digits(text)
+    if isinstance(x, (int, float)) and float(x).is_integer() and 0 <= x <= 20:
+        if re.search(rf"\b{WORDS[int(x)]}\b", text, re.I):
+            return True
     for form in num_forms(x):
         if re.search(rf"(?<![\d.]){re.escape(form)}(?![\d])", text):
             return True
@@ -121,7 +128,7 @@ def eval_expr(expr: str) -> float | None:
         return None
 
 
-CITED = re.compile(r"et al\.|\(\s*1[89]\d\d|\(\s*20\d\d|pers\. ?comm|unpubl|in press", re.I)
+CITED = re.compile(r"et al\.|[A-Z][a-z]+,? \(?(1[89]|20)\d\d[a-z]?\)|pers\. ?comm|unpubl|in press")
 MODELLED = re.compile(r"\bpredict|\bmodel(l)?ed\b|\bsimulat|\bestimated effect|\bcoefficient\b|\bodds ratio\b|\bzero-inflat", re.I)
 
 
@@ -137,6 +144,11 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
     # Scanned PDFs (e.g. JSTOR) carry an invisible OCR layer that pymupdf4llm skips. When the
     # markdown layer is much shorter than the raw text, only the raw layer can be checked, and
     # every number needs a look at the page image.
+    n_pages = len(pymupdf.open(pdf))
+    if len(raw) < 300 * n_pages:
+        p("-", "IMAGE-ONLY PDF: no usable text layer, so quotes and numbers cannot be checked. "
+               "Add an OCR layer first (e.g. `ocrmypdf in.pdf out.pdf`) and re-run, or check every row on the page images")
+        return problems
     scanned = len(md) < 0.5 * len(raw)
     if scanned:
         p("-", "SCANNED PDF: markdown layer empty, numbers checked against OCR text only; verify all rows on page images")
