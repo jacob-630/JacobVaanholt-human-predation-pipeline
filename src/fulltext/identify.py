@@ -11,7 +11,7 @@ import unicodedata
 
 import pymupdf
 
-RECORD_NAME = re.compile(r"((?:HT|HA|NT|NA)_(?:\d{4}|X\d{2}))(?:[ _-]?\(?\d{1,2}\)?)?", re.I)
+RECORD_NAME = re.compile(r"((?:HT|HA|NT|NA)_(?:\d{4}|X\d{2,3}))(?:[ _-]?\(?\d{1,2}\)?)?", re.I)
 # Documents that print another paper's title: supplements, replies, corrections.
 NOT_THE_PAPER = re.compile(r"supportinginfo|"
                            r"supplementary(material|info|data|file)(?!s?(forthisarticle|isavail|areavail))|"

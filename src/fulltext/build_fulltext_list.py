@@ -19,6 +19,9 @@ file>, e.g. NT_X05, so only ever add rows at the bottom of that file.
 In Zotero the record_id is the Call Number, so the file-renaming template {{ callNumber }} names
 each PDF <record_id>.pdf. Batches are tags ("batch 01"). Batch 00 is a small mixed test batch.
 If --out holds doi_additions.csv (from find_missing_dois.py), its accepted DOIs are filled in.
+
+Run it with --rebuild after find_missing_dois.py, but only until the first import into Zotero: it
+assigns the batches again. Papers added later go in with add_papers.py.
 """
 import argparse
 import csv
@@ -111,16 +114,21 @@ def screened_papers(args):
     return papers
 
 
-def added_papers(path, screened):
-    in_asreview = {norm(p["title"]): p["record_id"] for p in screened}
+def added_papers(path, listed):
+    """The included papers in the additions file that are not among the listed ones."""
+    ids = {p["record_id"] for p in listed}
+    known = {norm(p[field]): p["record_id"] for p in listed for field in ("title", "doi")
+             if p[field]}
     papers = []
     for i, row in enumerate(read_csv(path), start=1):
+        if f"{row['module']}_X{i:02d}" in ids:
+            continue
         if not row["screening_label"].startswith("include"):
             print(f"  not listed, label is '{row['screening_label']}': {row['title'][:70]}")
             continue
-        if norm(row["title"]) in in_asreview:
-            print(f"  not listed, already in ASReview as {in_asreview[norm(row['title'])]}: "
-                  f"{row['title'][:70]}")
+        same = known.get(norm(row["title"])) or known.get(norm(row["doi"]))
+        if same:
+            print(f"  not listed, already there as {same}: {row['title'][:70]}")
             continue
         papers.append({
             "record_id": f"{row['module']}_X{i:02d}", "module": row["module"],
@@ -128,7 +136,8 @@ def added_papers(path, screened):
             "journal": row["source"], "volume": "", "issue": "", "pages": "", "n_pages": "",
             "doi": row["doi"].strip(), "doi_source": "additions file" if row["doi"] else "",
             "link": row["link"], "language": "", "doc_type": row["doc_type"], "open_access": "",
-            "flags": "found outside the searches", "screening_note": row["notes"], "wos_id": ""})
+            "flags": "found outside the searches" + "; pre-1980" * (int(row["year"]) < 1980),
+            "screening_note": row["notes"], "wos_id": ""})
     return papers
 
 
@@ -196,14 +205,20 @@ def main():
     ap.add_argument("--out", default="data/interim/fulltext")
     ap.add_argument("--batch-size", type=int, default=75)
     ap.add_argument("--test-size", type=int, default=10)
+    ap.add_argument("--rebuild", action="store_true", help="overwrite an existing list")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if (out / "fulltext_list.csv").exists() and not args.rebuild:
+        raise SystemExit(f"{out / 'fulltext_list.csv'} exists, and a new one would move papers to "
+                         "other batches than their tags in Zotero. Use add_papers.py for papers added "
+                         "since, or --rebuild to start over.")
 
     papers = screened_papers(args)
+    fill_dois(papers, out / "doi_additions.csv")
     if args.additions:
         papers += added_papers(args.additions, papers)
-    fill_dois(papers, out / "doi_additions.csv")
+        fill_dois(papers, out / "doi_additions.csv")
 
     for field in ("doi", "title"):
         seen = defaultdict(list)
