@@ -1,48 +1,64 @@
-# Human Predation Pipeline
+# Human and natural predation success: a systematic review
 
-**Project Type:** Systematic Review Data Pipeline & Database  
-**Supervisor:** Prof. Chris Darimont (UVic)  
-**Student:** Jacob Vaanholt  
-**Date:** October 9, 2026
+How often do predators succeed when they hunt wild vertebrates, and how do humans compare with natural predators? This repository holds the protocol, search strings, screening rules, extraction method and scripts for a systematic review and planned meta-analysis.
 
-## 1. Scientific Context
-This project constructs a reproducible, code-based pipeline for a systematic review of human predation success on wild vertebrates. 
-The goal is to quantify capture efficiency across the entire predation sequence (detection -> harvest) and compare it with natural predation systems.
+Honours project, University of Victoria. Supervisor: Prof. Chris Darimont.
 
-**Core Research Question:** How does the probability of successful human predation change across hunting stages and how does it vary with species, method, geography, and environment?
+## Questions
 
-## 2. Methodology
-The pipeline follows a strict PRISMA-based protocol (V2) but utilizes **Active Learning (ASReview)** and **LLM-based extraction** to maximize efficiency.
+1. How do human and natural predators compare in how often a hunt ends in a kill?
+2. At which stages of a hunt (encounter, approach, attack, kill, loss) do they differ most?
+3. How often is prey hit or caught but then lost, and how does this compare between predators?
 
-### Search Strategy
-- **Concept:** Broad search using Process and Action terms; specific species terms are excluded to prevent discovery bias.
-- **Scope:** Global, 1980–2026.
-- **Taxa:** All wild vertebrates (Ungulates, Fish, Birds, Reptiles, Amphibians).
+## Status, 24 December 2026
 
-### Data Structure
-The project uses a hierarchical database schema:
-`Study` -> `Publication` -> `Observation` -> `Measurement`.
-Raw numerators and denominators are preserved in all data tiers.
+| Step | Status |
+| :-- | :-- |
+| Searches (Web of Science, four modules, plus later additions) | Done |
+| Title and abstract screening | Stopping rule reached in all four modules. Ten records and an outside check are outstanding |
+| Full texts | Under way. 1,168 papers on the list |
+| Data extraction | Tested. The main run has not started |
+| Analysis | [Draft proposal](docs/analysis_plan.md), not agreed yet |
 
-## 3. Repository Structure
-- `docs/`: Protocol, Search Strings, and Metadata.
-- `data/`: Raw PDFs, ASReview exports, and SQLite Database files.
-- `src/`: Python scripts for Agents, Scrapers, and Extraction.
-- `notebooks/`: Jupyter notebooks for data exploration and visualization.
+Claude, an AI model, labelled most records in screening, using written rules set by a human reviewer. What it did, how it was checked and what went wrong is in the [AI use log](docs/ai_use_log.md).
 
-## 4. Technical Stack
-- **Language:** Python 3.10
-- **Database:** SQLite (via SQLAlchemy)
-- **AI Agents:** LangChain (for extraction and screening logic)
-- **Environment:** Conda
-- **Version Control:** Git/GitHub Actions
+## Where to find things
 
-## 5. Installation
-To replicate this environment, install Conda and run:
+| Document | What it covers |
+| :-- | :-- |
+| [Protocol](docs/protocol.md) | The whole review in one place, and what changed from the first version. **Start here** |
+| [Analysis plan](docs/analysis_plan.md) | Proposed analysis, study quality checklist and open decisions |
+| [Search strings](docs/search_strings_final/README.md) | Final strings. The HT string is in [search_strings.md](docs/search_strings.md) |
+| [Search runs](docs/search_runs_2026-12-15.md) and [citation search](docs/citation_search_2026-12-24.md) | Dates, counts, duplicates and reference lists |
+| [Screening criteria](docs/screening_criteria.md) and [manual](docs/screening_manual.md) | One-page summary, and the full rules with reasons |
+| [Full-text guide](docs/fulltext_download_guide.md) | How the PDFs are collected |
+| [Extraction manual](docs/extraction_manual.md) and [brief](docs/extraction_brief.md) | How data are taken from papers, and the instructions Claude gets |
+| [AI use log](docs/ai_use_log.md) | Dated record of AI use, checks and flow diagram counts |
+
+`docs/search_candidates_2026-12/` holds earlier search strings that were replaced.
+
+## Code
+
+| Folder | Purpose |
+| :-- | :-- |
+| `src/ingestion/` | `split_wos_bundle.py` and `merge_wos_exports.py` split, merge and deduplicate the Web of Science exports |
+| `src/fulltext/` | Build the paper list, find DOIs and free copies, and match PDFs to papers |
+| `src/extraction/` | Check extracted rows against the PDF, compare the two passes, build the human review queue and measure accuracy |
+
+`src/phases/`, `src/utils/`, `src/ingestion/metadata_extractor.py`, `system_test.py` and `test_uvic_ai.py` are early prototypes. Some of them call a university AI service that the project no longer uses.
+
+**Data are not in this repository.** Web of Science exports, PDFs, ASReview projects and extracted records are kept locally in `data/`, which git ignores.
+
+## Setup
+
 ```bash
 conda create -n predation-ai python=3.10
 conda activate predation-ai
 pip install -r requirements.txt
+```
+
+Screening was done in ASReview LAB 3.0.8, installed in its own environment.
 
 ## Citation
-if you use this data or code, please cite the subsequent manuscript
+
+If you use this data or code, please cite the thesis or paper that comes from it, once it is available.

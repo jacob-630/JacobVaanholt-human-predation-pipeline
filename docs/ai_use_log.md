@@ -111,11 +111,11 @@ Limits: 62 is below the 100 or so the method's authors suggest, only 18 of the 6
 
 Claude read every title and about 250 abstracts. The other abstracts were only searched for key words, because the titles were plainly off topic.
 
-**Papers going to full text now: 1,171.** That is 921 from before, 210 from the reference lists and the known-papers list, 39 from the wider search, and 1 found earlier through a reference list and screened on 24 December. In the flow diagram, the wider search counts as a database search and the reference-list and known-papers additions count as other methods.
+**Papers going to full text: 1,171, then 1,168 after three duplicates were merged (section 9).** The 1,171 is 921 from before, 210 from the reference lists and the known-papers list, 39 from the wider search, and 1 found earlier through a reference list and screened on 24 December. In the flow diagram, the wider search counts as a database search and the reference-list and known-papers additions count as other methods.
 
 Limits: both steps were designed after seeing which known studies had been missed. The reference step alone would have found 47 of the 119, raising the share found from 49% to 69%, and the wider string returns 20 of the 34 missed human studies. Both figures are therefore optimistic. The test was not repeated on new studies. The natural-predator strings were not widened. The checks in section 3 cover the original searches only, so no independent check covers the exclusions made in these two steps.
 
-**Outside reader (planned, not done).** Someone who took no part in the screening reads the excluded records from the original searches that rank as most likely to be relevant, without seeing any decision. This follows phase 4 of the SAFE procedure (Boetje and van de Schoot 2024, PMC10908130), with some changes. The ranking, the sets and the stopping rule were fixed on 24 December, before anyone read a record. The full method stays outside this repository until the check is finished, so the reader stays blind. The fingerprint (SHA-256) of the answer key is `2074ff36d06fe6f706f0dbbd4ce050ab44575e1e982c120292b2eec86f88b0f7`.
+**Outside reader (planned, not done).** Someone who took no part in the screening reads the excluded records from the original searches that rank as most likely to be relevant, without seeing any decision. This follows phase 4 of the SAFE procedure (Boetje and van de Schoot 2024, PMC10908130), with some changes. The ranking, the sets and the stopping rule were fixed on 24 December, before anyone read a record. The full method stays outside this repository until the check is finished, so the reader stays blind. The fingerprint (SHA-256) of the answer key is `1f9f1dc278343b4d8280525c325ba5264905b3ef9a3e95ec2b7c97cf0919c627`. Two entries were replaced on 24 December, before anyone was sent a set, because they could be recognised from public project files. The fingerprint before that change was `2074ff36d06fe6f706f0dbbd4ce050ab44575e1e982c120292b2eec86f88b0f7`.
 
 **Disagreements (planned).** The reviewer judges what the outside reader marks, without knowing who gave which answer.
 
@@ -136,6 +136,9 @@ Limits: both steps were designed after seeing which known studies had been misse
 | 24 Dec | Reference lists of included papers screened, and the missed known studies added. 210 new papers |
 | 24 Dec | Wider human search run and screened. 39 papers kept. The reviewer confirmed 82 of its records one by one |
 | 24 Dec | Rulings on model-predicted kills, hunting dogs and fishing gear added to the manual (v1.6, section 14) |
+| 24 Dec | Full-text list checked by Claude for retractions, corrections and duplicates, from bibliographic details only. No retractions found, six papers with corrections, 107 papers could not be checked. Three papers listed twice were merged at the reviewer's request, leaving 1,168 |
+| 24 Dec | Protocol rewritten as version 2.0 and a first analysis plan drafted, both by Claude. This was after screening and before the main extraction. The analysis plan is a proposal for the reviewer and supervisor to settle |
+| 24 Dec | Outside check: two entries replaced before anyone was sent a set, and the key fingerprint updated (section 5) |
 
 ## 7. Where practice differed from the written plan
 
@@ -204,7 +207,9 @@ Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extr
 | Held-back known studies, missed by the searches, 22 December (other methods) | Added by human decision | – | 9 |
 | Found through one paper's reference list on 21 December (other methods) | A journal article and a book | 2 | 1 |
 
-**Papers going to full text: 1,171** = 912 + 39 + 92 + 118 + 9 + 1.
+**Papers going to full text: 1,171** = 912 + 39 + 92 + 118 + 9 + 1. **After duplicate reports were merged: 1,168.**
+
+- Three articles were on the list twice, once in a Russian journal and once in its English edition. The English editions were kept: NT 614 went into NT 626, NT 1161 into NT 1167, and NT 1172 into NT 225. All came from the original searches, so 909 of the 1,168 come from there and 259 from later additions. The duplicates were found after screening, so the screening counts above stay as they are. The flow diagram needs a line before full-text retrieval: "3 records removed as duplicate reports".
 
 - The reference-list step kept 76 and passed 19 to the reviewer, who sent them all to full text. That makes 95. One was already in the additions file, and two turned out to be HA 393 and HT 1955, which leaves 92.
 - The known-papers list is not a normal screening step. Its papers had already been judged to fit the rules, so all were kept.

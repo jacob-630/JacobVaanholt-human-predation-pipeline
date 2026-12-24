@@ -248,6 +248,8 @@ Go ahead with the main run only if, after human verification, no tier 1 errors r
 
 ## 11. Reporting
 
+The proposed analysis, and open decisions that affect extraction (contact stage, prey called into range, study quality), are in the draft [analysis plan](analysis_plan.md).
+
 The thesis methods should state:
 
 - that extraction was AI-assisted, the model name and version, the dates it was used, and that the brief (section 9) and model settings were kept fixed
