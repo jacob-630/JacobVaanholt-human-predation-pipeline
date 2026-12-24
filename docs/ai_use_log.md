@@ -104,7 +104,7 @@ Limits: 62 is below the 100 or so the method's authors suggest, only 18 of the 6
 ## 7. Where practice differed from the written plan
 
 - **Records without an abstract.** Rule 31 says AI never decides them. Claude labelled 10 on its own, all as irrelevant: nine from a source it found online, one because it was a correction notice. The methods must not say that every such record went to a person.
-- **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. No record shows this was done in full. Claude reported close calls in batch summaries, and those without a reply are not counted as human input.
+- **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. No record shows this was done in full. Claude reported its closest calls in batch summaries, and those without a reply are not counted as human input. No record was found of a person checking a random sample of the other exclusions. The planned outside check covers part of this gap, because it reads the exclusions most likely to be wrong.
 - **Calibration.** Manual section 12 asks for about 50 records screened independently by both reviewers, with kappa, before a second reviewer works alone. No record shows this was done before Claude began. The 25-record pilot was not independent.
 - **Rule changes during screening.** Rules were added as cases came up. Labels were rechecked for rule 41, and early exclusions were compared with later rules on 22 December. Changes are dated in manual section 14.
 
@@ -117,8 +117,8 @@ Limits: 62 is below the 100 or so the method's authors suggest, only 18 of the 6
 | HA, NT and NA search strings | 2 to 15 Dec | Opus 5.5 | Commit records |
 | Rules, pilot, starting labels | 15 Dec | Opus 5.5 | Commit and session records |
 | Screening, first part (2,531 queue labels, 69 of them the reviewer's) | to 21 Dec, 15:14 | Opus 5.5 | Session set to 5.5; commits to 21 Dec, 18:06 |
-| Screening, second part (1,839 queue labels) | 21 Dec, 18:10 to 22 Dec, 20:13 | **Opus 5.5 or 5.6, not known which** | The session was switched to 5.6 at some point before 22 Dec, 20:37 |
-| Checks after stopping | 22 Dec | Opus 5.5 or 5.6, not known which | As above |
+| Screening, second part (1,839 queue labels) | 21 Dec, 18:10 to 22 Dec, 20:13 | **Both, split not known** | The session was switched to 5.6 during this period. By 22 Dec, 20:28, Opus 5.6 had written 32% of the text the session had produced, so it made some of these labels. The exact time was not recovered |
+| Checks after stopping | 22 Dec | Opus 5.6 from 20:26 at the latest; earlier checks not known | Session usage records and commits |
 | Extraction tests | 20 to 22 Dec | Opus 5.5 and 5.6 | Model name saved in each 22 December output file; commits |
 | Full-text screening, known-papers test, outside check set-up, this log | 24 Dec | Opus 5.6 | Session records |
 
