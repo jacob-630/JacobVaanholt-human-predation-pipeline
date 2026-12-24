@@ -18,12 +18,19 @@ The OpenURL resolver setting does not affect "Find Full Text", so it can be left
 | :-- | :-- |
 | `fulltext_list.csv` | One row per paper: record id, citation, DOI, open-access status, batch, flags |
 | `zotero_import.ris` | The same papers, for Zotero |
+| `zotero_import_batch_<first>-<last>.ris` | Only the papers added later (`add_papers.py`) |
 | `free_copies.csv` | Free copies of missing papers (`find_free_copies.py`) |
 | `doi_additions.csv` | DOIs found for papers that had none (`find_missing_dois.py`) |
 
 `record_id` is the module and the ASReview record id (`HT_0123`). Papers found outside the searches have no ASReview id and get an X number from their row in the additions file (`NT_X07`).
 
 Each paper has a batch. Batch 00 is a test of 10 papers, half open access and half subscription. The next batches are open access, then subscription papers, at most 75 each, with publishers spread evenly so that no single one gets many requests in a row. Papers without a DOI are tagged `no DOI` and are found by hand.
+
+Papers found after the list was made (reference lists, known studies) go in with `add_papers.py`. It skips papers that are listed already, gives the new ones the next batch numbers, those with a free copy first, and leaves the old batches as they are. In Zotero, import only the new `zotero_import_batch_...` file. Importing `zotero_import.ris` again would duplicate the library.
+
+```
+python src/fulltext/add_papers.py --additions path/to/reference_list_additions.csv
+```
 
 ## 3. Set up Zotero (once)
 

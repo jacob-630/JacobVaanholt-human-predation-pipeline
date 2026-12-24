@@ -7,7 +7,7 @@ Look up DOIs for the papers in fulltext_list.csv that have none, by title in Cro
 Only titles are sent. Writes doi_additions.csv next to the list. A DOI is accepted when the title
 nearly matches, the year is within one, and the first author's surname matches. A near-identical
 title that fails the year or author test is written with accepted = "check": look at it and change
-it to "yes" or "no". Then run build_fulltext_list.py again to fill in the accepted DOIs.
+it to "yes" or "no". Then run build_fulltext_list.py --rebuild to fill in the accepted DOIs.
 
 Crossref turns requests away when it is busy. Those papers get accepted = "search failed". Running
 the script again retries only them and leaves every other row, and your edits, as they are.
@@ -65,7 +65,8 @@ def openalex(title):
 
 def best_match(paper, candidates):
     best = None
-    surname = norm(re.split(r"[,;]| et al", paper["authors"])[0])
+    first_author = re.split(r";| et al", paper["authors"])[0].strip()
+    surname = norm(first_author.split(",")[0] if "," in first_author else first_author.split()[-1])
     for c in candidates:
         ratio = SequenceMatcher(None, norm(paper["title"]), norm(c["found_title"])).ratio()
         if ratio < 0.9:
@@ -87,15 +88,8 @@ def save(path, rows):
         w.writerows(rows)
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--list", default="data/interim/fulltext/fulltext_list.csv")
-    args = ap.parse_args()
-    with open(args.list, encoding="utf-8-sig", newline="") as f:
-        papers = [p for p in csv.DictReader(f) if p["doi_source"] in ("", "Crossref", "OpenAlex")]
-
-    out = Path(args.list).with_name("doi_additions.csv")
+def look_up(papers, out):
+    """Search for each paper's DOI, save as it goes, and return {record_id: row}."""
     done = {}
     if out.exists():
         with open(out, encoding="utf-8-sig", newline="") as f:
@@ -103,7 +97,7 @@ def main():
 
     rows = {p["record_id"]: {"accepted": "search failed", **{k: p[k] for k in
             ("record_id", "title", "year", "authors")}} for p in papers}
-    rows.update({rid: r for rid, r in done.items() if rid in rows})
+    rows = {**done, **{rid: r for rid, r in rows.items() if rid not in done}}
     for paper in papers:
         if paper["record_id"] in done:
             continue
@@ -124,6 +118,18 @@ def main():
             found = {"accepted": "search failed"}
         rows[paper["record_id"]].update(found or {"accepted": "none found"})
         save(out, rows.values())
+    return {p["record_id"]: rows[p["record_id"]] for p in papers}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--list", default="data/interim/fulltext/fulltext_list.csv")
+    args = ap.parse_args()
+    with open(args.list, encoding="utf-8-sig", newline="") as f:
+        papers = [p for p in csv.DictReader(f) if p["doi_source"] in ("", "Crossref", "OpenAlex")]
+
+    rows = look_up(papers, Path(args.list).with_name("doi_additions.csv"))
     print(f"{len(papers)} papers without a DOI:", dict(Counter(r["accepted"] for r in rows.values())))
 
 
