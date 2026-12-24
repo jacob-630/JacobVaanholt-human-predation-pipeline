@@ -49,6 +49,9 @@ PUBLISHERS = {"10.1002": "Wiley", "10.1111": "Wiley", "10.1046": "Wiley", "10.21
               "10.1017": "Cambridge", "10.1098": "Royal Society", "10.1371": "PLOS",
               "10.3354": "Inter-Research"}
 
+NO_DOI = "No DOI"
+NO_DOI_NO_COPY = "No DOI and no free copy found, these can wait for the library"
+
 
 def read_csv(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
@@ -96,22 +99,29 @@ def write_links(path, missing):
     groups = defaultdict(list)
     for p in missing:
         prefix = p["doi"].split("/")[0]
-        groups[PUBLISHERS.get(prefix, "Other publishers") if prefix else "No DOI"].append(p)
+        no_doi = NO_DOI if p["free_copy"] else NO_DOI_NO_COPY
+        groups[PUBLISHERS.get(prefix, "Other publishers") if prefix else no_doi].append(p)
     parts = ["<!DOCTYPE html><meta charset='utf-8'><title>PDFs still to get</title>",
              "<style>body{font:16px/1.5 system-ui;max-width:52rem;margin:2rem auto;padding:0 1rem}"
              "li{margin:.6rem 0}small{color:#666}a:visited{color:#999}</style>",
              f"<h1>PDFs still to get: {len(missing)}</h1>",
              "<p>Save each PDF into <b>data/raw/fulltext_inbox</b> with whatever name it has. "
              "Links you have opened turn grey.</p>"]
-    for name, papers in sorted(groups.items(), key=lambda g: (g[0] == "No DOI", -len(g[1]))):
+    for name, papers in sorted(groups.items(), key=lambda g: ((NO_DOI, NO_DOI_NO_COPY).index(g[0]) + 1
+                                                                 if g[0].startswith(NO_DOI) else 0,
+                                                                 -len(g[1]))):
         parts.append(f"<h2>{html.escape(name)} ({len(papers)})</h2><ul>")
         for p in papers:
             links = [("free copy", p["free_copy"]), ("publisher", p["link"]),
                      ("Google Scholar", p["google_scholar"])]
             links = " · ".join(f"<a target='_blank' href='{html.escape(url, quote=True)}'>{label}</a>"
                                for label, url in links if url)
+            notes = [p["manual_note"]] if p["manual_note"] else []
+            if p["free_version"] in ("submittedVersion", "acceptedVersion"):
+                notes.append("The free copy may be the authors' manuscript: try the publisher first.")
+            note = f"<br><small>{html.escape(' '.join(notes))}</small>" if notes else ""
             parts.append(f"<li>{html.escape(p['title'])} <small>{p['year']}, {p['record_id']}"
-                         f"</small><br>{links}</li>")
+                         f"</small><br>{links}{note}</li>")
         parts.append("</ul>")
     path.write_text("\n".join(parts), encoding="utf-8")
 
@@ -178,11 +188,12 @@ def main():
             by_hash[hashlib.sha256(path.read_bytes()).digest()].append(p["record_id"])
     twins = {rid: [i for i in ids if i != rid] for ids in by_hash.values() for rid in ids}
 
-    free = {r["record_id"]: r["url"] for r in read_csv(out / "free_copies.csv")} \
+    free = {r["record_id"]: r for r in read_csv(out / "free_copies.csv")} \
         if (out / "free_copies.csv").exists() else {}
     for p in papers:
         rid = p["record_id"]
-        p["free_copy"] = free.get(rid, "")
+        p["free_copy"] = free.get(rid, {}).get("url", "")
+        p["free_version"] = free.get(rid, {}).get("version", "")
         p["manual_status"] = old.get(rid, {}).get("manual_status", "").strip().lower()
         p["manual_note"] = old.get(rid, {}).get("manual_note", "")
         p["expected_pages"] = p["n_pages"]
