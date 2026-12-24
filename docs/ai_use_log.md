@@ -1,0 +1,211 @@
+# How AI was used and checked
+
+Started 24 December 2026. This is the dated record of what Claude (an AI model made by Anthropic) did in this review, how its work was checked, and what a reader needs to repeat it. Add new entries at the end of section 6. Do not rewrite old ones.
+
+**Counts here are as of 24 December 2026.** They can still change: ten records without an abstract from the original searches are waiting for a human decision, and the outside check may bring papers back.
+
+"The reviewer" is the one human reviewer on the project.
+
+## 1. Who did what
+
+| Stage | Claude | The reviewer |
+| :-- | :-- | :-- |
+| Searches | Drafted and tested the HA, NT and NA strings and the wider human string of 24 December | Wrote the HT search, set the scope, approved the final strings |
+| Rules and flowchart | Drafted them | Decided the rules, item by item, and later rulings as cases came up |
+| Title and abstract screening | Labelled most records in ASReview using the [screening manual](screening_manual.md). Screened the wider search and the reference lists outside ASReview | See section 2 |
+| Checks after screening | Ran them | Decided every label change that followed |
+| Full-text screening | Started 24 December | Planned: a random 25% judged blind, plus every unclear paper |
+| Data extraction | Tested only. The main run has not started | Planned: checks every number in the main analysis ([extraction manual](extraction_manual.md)) |
+
+## 2. How many screening decisions had human input
+
+| | Records screened | Individually seen by the reviewer | Kept | Kept, seen by the reviewer |
+| :-- | --: | --: | --: | --: |
+| Original searches (four ASReview sets) | 4,598 | **603 (13.1%)** | 912 | 253 (27.7%) |
+| Wider human search, 24 Dec | 776 | 82 (10.6%) | 39 | 10 (25.6%) |
+| **All database searches** | **5,374** | **685 (12.7%)** | **951** | **263 (27.7%)** |
+
+**The last 82 are confirmation, not a blind check.** They are the 78 records with no abstract and the 4 unclear ones. The reviewer approved Claude's suggested split as a group, then answered each title, and every answer matched the split. The answers were saved within about two minutes, mostly on titles that were plainly off topic. They say nothing about Claude's accuracy. Claude alone decided the other 694.
+
+Papers from reference lists and from the known-papers list are not in this table (section 5).
+
+**Original searches in detail.** Each labelled record is counted once, in the strongest category that applies.
+
+| How the decision was made | Records | % of 4,598 | Included | % of 912 |
+| :-- | --: | --: | --: | --: |
+| Labelled by the reviewer | 69 | 1.5% | 41 | 4.5% |
+| Starting labels drafted by Claude and approved by the reviewer | 225 | 4.9% | 86 | 9.4% |
+| Reviewer answered a question about that paper | 139 | 3.0% | 60 | 6.6% |
+| Paper was in a list the reviewer went through | 112 | 2.4% | 51 | 5.6% |
+| Judged blind by the reviewer in a practice set | 30 | 0.7% | 4 | 0.4% |
+| Covered by a group question without titles, looked up by the reviewer | 28 | 0.6% | 11 | 1.2% |
+| **Individually seen by the reviewer** | **603** | **13.1%** | **253** | **27.7%** |
+| Changed or confirmed only through a rule the reviewer approved | 478 | 10.4% | 112 | 12.3% |
+| Claude alone, applying the written rules | 3,516 | 76.5% | 547 | 60.0% |
+| Source not recorded | 1 | 0.0% | 0 | 0.0% |
+
+The list and group-question rows rest on the reviewer's own account that each paper in those batches was looked at. The reviewer answered about 180 questions during screening. Another 1,415 records were never screened because the stopping rule was met, and 4 were hidden by ASReview as duplicates (section 9).
+
+The reviewer also spot-checked Claude's decisions during screening. Those checks were not logged, so they are not in these tables (section 7).
+
+**So most screening decisions, and most inclusions, were made by Claude with no logged human look at that record.** The checks below exist because of this.
+
+## 3. Checks
+
+| Check | Date | Result | Independent of Claude? |
+| :-- | :-- | :-- | :-- |
+| 25-record pilot (NT) | 15 Dec | Labels approved by the reviewer | No. The reviewer saw Claude's labels first |
+| Held-back known studies | 22 Dec | Searches found 6 of 13. Screening kept 5 of the 6; the other was rate-only (rule 41) | Partly |
+| Second ranking model and replay | 22 Dec | 3 papers added. Details in the [manual](screening_manual.md), section 14 | Partly. The model learned from the same labels |
+| 145 random unscreened records | 22 Dec | No clear miss | No. Read by Claude |
+| 371 random exclusions | 22 Dec | 3 changed (0.8%) | No. Read by Claude |
+| Spot checks by the reviewer | 18 to 22 Dec | Borderline exclusions confirmed, plus roughly 3% of other abstracts, by the reviewer's own conservative estimate. Not logged (section 7) | Partly. The reviewer could see Claude's labels |
+| Two blind practice sets | 24 Dec | 22 of 30 matched (section 4) | Yes, but small and not a counted check |
+| Known-papers test | 24 Dec | 59 of 62 kept (section 5) | Partly. Reviews chose the studies, but Claude built the list |
+| Outside reader | Planned | **Not done.** No reader found yet (section 5) | Yes |
+| Blind full-text check | Under way | No result yet | Yes |
+
+## 4. The blind check that was stopped
+
+**Plan.** On 24 December a random sample of 300 exclusions and 100 inclusions was drawn from records Claude had decided alone. The reviewer was to judge them blind.
+
+**What happened.** The reviewer answered the first 20, then asked for the score before going on. That set became practice, and a second set of 10 was drawn outside the 400. The other 380 records were never opened.
+
+| Practice set | Records | Matched | Did not match | Unsure | Of the papers Claude kept, also kept blind |
+| :-- | --: | --: | --: | --: | --: |
+| 1 | 20 | 14 | 4 | 2 | 0 of 3 |
+| 2 | 10 | 8 | 1 | 1 | 1 of 1 |
+| Both | 30 | 22 (73%) | 5 | 3 | 1 of 4 |
+
+All 8 that did not match were then discussed with Claude's decision visible, and all 8 ended the way Claude had labelled them. No rule or label changed. **Report the blind score of 22 of 30. The later agreement is not evidence of accuracy**, because the reviewer had seen Claude's answers and reasons.
+
+**Why it was dropped.** The reviewer put several mismatches down to reading too fast. In a larger sample those slips would have been hard to tell apart from Claude's errors, and finding no misses would have shown little. The decision was made after seeing the practice scores, so it has to be reported as a change of plan. The checks in section 5 replace it.
+
+## 5. The checks that replaced it
+
+**Known-papers test (done).** It asks what share of the studies used in published reviews our screening kept. This adapts relative recall (Sampson et al. 2006, PMC1557524), which was designed to test searches. The list of 233 clearly eligible studies from 50 reviews was locked before any screening decision was looked up.
+
+| | Result | 95% interval |
+| :-- | --: | --: |
+| Kept, of the found studies Claude decided alone | 59 of 62 (95%) | 87% to 98% |
+| Found by our searches | 114 of 233 (49%) | 43% to 55% |
+
+The three exclusions appear to follow the written rules, but the score was not adjusted for that. No found study was lost to the stopping rule. By module the searches found NT 74 of 133, NA 14 of 40, HT 11 of 36 and HA 15 of 24. **The searches are the weaker step.** Web of Science holds at least 102 of the 119 missed studies (86%), so the gap comes mostly from the search wording and scope. The next two steps were run to close it.
+
+Limits: 62 is below the 100 or so the method's authors suggest, only 18 of the 62 are on human hunting or fishing, 48 unclear studies were set aside, 53 were judged from the title alone, and Claude built the list as well as doing the screening.
+
+**Reference lists of included papers (done, 24 December).** This is backward citation searching. The references of the 921 papers then going to full text were pooled. A work was screened if at least two of those papers cite it and it matches a fixed wording filter ([citation_search_2026-12-24.md](citation_search_2026-12-24.md)). Claude screened 237 new records under manual v1.5: 76 kept, 133 excluded, 19 passed to the reviewer and 9 theses set aside. The 119 missed known studies were added at the same time. The reviewer sent all 48 undecided papers from both groups to full text as a group, not one by one. After duplicates, 210 new papers were added.
+
+**Wider human search (done, 24 December).** A second Web of Science string targets wording the first human searches lacked, such as embedded shot, culling, foragers and baited hooks ([string](search_strings_final/human_wider_2026-12-24_wos.txt)).
+
+| Step | Records |
+| :-- | --: |
+| Returned by the string | 1,042 |
+| Left after removing earlier results inside Web of Science, all exported | 804 |
+| Duplicates found after export | 28 |
+| Screened | 776 |
+| Kept by Claude | 29 |
+| Sent to full text by the reviewer | 10 |
+| Excluded by Claude | 665 |
+| Left out by the reviewer | 72 |
+
+Claude read every title and about 250 abstracts. The other abstracts were only searched for key words, because the titles were plainly off topic.
+
+**Papers going to full text now: 1,171.** That is 921 from before, 210 from the reference lists and the known-papers list, 39 from the wider search, and 1 found earlier through a reference list and screened on 24 December. In the flow diagram, the wider search counts as a database search and the reference-list and known-papers additions count as other methods.
+
+Limits: both steps were designed after seeing which known studies had been missed. The reference step alone would have found 47 of the 119, raising the share found from 49% to 69%, and the wider string returns 20 of the 34 missed human studies. Both figures are therefore optimistic. The test was not repeated on new studies. The natural-predator strings were not widened. The checks in section 3 cover the original searches only, so no independent check covers the exclusions made in these two steps.
+
+**Outside reader (planned, not done).** Someone who took no part in the screening reads the excluded records from the original searches that rank as most likely to be relevant, without seeing any decision. This follows phase 4 of the SAFE procedure (Boetje and van de Schoot 2024, PMC10908130), with some changes. The ranking, the sets and the stopping rule were fixed on 24 December, before anyone read a record. The full method stays outside this repository until the check is finished, so the reader stays blind. The fingerprint (SHA-256) of the answer key is `2074ff36d06fe6f706f0dbbd4ce050ab44575e1e982c120292b2eec86f88b0f7`.
+
+**Disagreements (planned).** The reviewer judges what the outside reader marks, without knowing who gave which answer.
+
+## 6. Dated log
+
+| Date (2026) | Entry |
+| :-- | :-- |
+| 25 to 30 Nov | The reviewer labels the first 63 HT records |
+| 15 Dec | Manual v1.0 and v1.1. 63 HT labels rechecked against it, 18 changed with the reviewer's approval. Starting labels approved in all four modules |
+| 18 Dec | Claude starts labelling in ASReview, on the reviewer's decision |
+| 19 Dec | Claude must stop and ask when unsure, instead of including the record. Stopping rule set to 100 irrelevant in a row |
+| 21 Dec | Rule 41 (success-or-failure rule) applied to HT and HA. NA and NT reach the stopping rule |
+| 22 Dec | HA and HT reach the stopping rule. Checks run, 21 papers brought back. Manual v1.5 |
+| 24 Dec | Full-text screening starts, with a blind sample drawn first |
+| 24 Dec | Blind check of 400 drawn, two practice sets answered, check dropped |
+| 24 Dec | Known-papers test run. Outside check written and prepared |
+| 24 Dec | Human input counted. 10 records without an abstract found to have been labelled by Claude alone, and given to the reviewer |
+| 24 Dec | Reference lists of included papers screened, and the missed known studies added. 210 new papers |
+| 24 Dec | Wider human search run and screened. 39 papers kept. The reviewer confirmed 82 of its records one by one |
+| 24 Dec | Rulings on model-predicted kills, hunting dogs and fishing gear added to the manual (v1.6, section 14) |
+
+## 7. Where practice differed from the written plan
+
+- **Records without an abstract.** Rule 31 says AI never decides them. Claude labelled 10 on its own, all as irrelevant: nine from a source it found online, one because it was a correction notice. The methods must not say that every such record went to a person.
+- **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. The reviewer's account, given on 24 December after screening had ended, is that every borderline exclusion Claude listed in its batch summaries was inspected and confirmed, and that roughly another 3% of the other abstracts were checked at random (the reviewer's own conservative estimate). These checks were not logged when they were made, so the records, the exact number and any disagreements are not known. The reviewer could see Claude's decisions, so they were not blind. They are not included in the counts in section 2.
+- **Calibration.** Manual section 12 asks for about 50 records screened independently by both reviewers, with kappa, before a second reviewer works alone. No record shows this was done before Claude began. The 25-record pilot was not independent.
+- **Rule changes during screening.** Rules were added as cases came up. Labels were rechecked for rule 41, and early exclusions were compared with later rules on 22 December. Changes are dated in manual section 14.
+
+## 8. What a reader needs to repeat it
+
+**Claude version by stage.** All were Claude Opus models, used through Claude Code sessions with web and file access, at medium effort where the setting was recorded. Times are UTC.
+
+| Stage | Dates | Version | Evidence |
+| :-- | :-- | :-- | :-- |
+| HA, NT and NA search strings | 2 to 15 Dec | Opus 5.5 | Commit records |
+| Rules, pilot, starting labels | 15 Dec | Opus 5.5 | Commit and session records |
+| Screening, first part (2,531 queue labels, 69 of them the reviewer's) | to 21 Dec, 15:14 | Opus 5.5 | Session set to 5.5; commits to 21 Dec, 18:06 |
+| Screening, second part (1,839 queue labels) | 21 Dec, 18:10 to 22 Dec, 20:13 | **Both, split not known** | The session was switched to 5.6 during this period. By 22 Dec, 20:28, Opus 5.6 had written 32% of the text the session had produced, so it made some of these labels. The exact time was not recovered |
+| Checks after stopping | 22 Dec | Opus 5.6 from 20:26 at the latest; earlier checks not known | Session usage records and commits |
+| Extraction tests | 20 to 22 Dec | Opus 5.5 and 5.6 | Model name saved in each 22 December output file; commits |
+| Full-text screening, known-papers test, reference-list step, wider search, outside check set-up, this log | 24 Dec | Opus 5.6 | Session records |
+
+Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extraction run, the exact name is saved with every pass.
+
+**Rules given.** [screening_manual.md](screening_manual.md) and [screening_criteria.md](screening_criteria.md). Every version is in this repository's history: v1.0 and 1.1 on 15 December, 1.2 on 19 December, 1.3 on 20 December, 1.4 on 21 December, 1.5 on 22 December and 1.6 on 24 December. Rulings between versions were kept in project notes and applied before they reached the manual.
+
+**Screening software.** ASReview LAB 3.0.8, one project per module, TF-IDF features, support vector machine, most-likely-relevant first, balanced sampling. Stop after 100 irrelevant in a row.
+
+**Search strings and dates.** [search_strings.md](search_strings.md), [search_strings_final](search_strings_final/README.md), [search_runs_2026-12-15.md](search_runs_2026-12-15.md) and [citation_search_2026-12-24.md](citation_search_2026-12-24.md).
+
+**Records kept outside this repository.** The ASReview databases (label, time and note for each record), the list behind the table in section 2, the sample keys, the known-papers list with its results, the decisions for the wider search and the reference lists, and the full-text decisions. They show screening decisions, so they stay private until the blind checks are finished. They should be archived with the thesis.
+
+**Not known, or not repeatable**
+- Which version made each label in the second part of screening.
+- Which records the reviewer spot-checked during screening.
+- The exact wording of every instruction. Screening was done in conversation with Claude, mainly in one long session whose earlier parts were summarised as it filled up. There was no fixed prompt per record, so later labels could be influenced by earlier ones.
+- Model settings such as temperature, which the sessions do not show.
+- Whether the same model would give the same labels again. Screening was not repeated from scratch. AI output varies between runs, and model versions are withdrawn over time.
+- Whether any AI tool was used on the HT search in October and November. The repository doesn't say.
+
+## 9. Record counts for the flow diagram
+
+**Original database searches** (Web of Science; HT exported 16 November, HA, NT and NA on 15 December)
+
+| Step | HT | HA | NT | NA | Total |
+| :-- | --: | --: | --: | --: | --: |
+| Exported | 2,076 | 1,487 | 1,412 | 1,208 | 6,183 |
+| Duplicates inside a module, removed | 5 | 1 | 2 | 2 | 10 |
+| Already in an earlier module, removed | 0 | 4 | 119 | 33 | 156 |
+| **Unique records loaded into ASReview** | **2,071** | **1,482** | **1,291** | **1,173** | **6,017** |
+| Hidden by ASReview as duplicates, never labelled | 4 | 0 | 0 | 0 | 4 |
+| Never screened (stopping rule met) | 571 | 152 | 291 | 401 | 1,415 |
+| **Screened, starting labels included** | **1,496** | **1,330** | **1,000** | **772** | **4,598** |
+| Excluded | 1,143 | 1,170 | 733 | 640 | 3,686 |
+| **Kept for full text** | **353** | **160** | **267** | **132** | **912** |
+
+**The 4 hidden records.** ASReview hides a record whose title and abstract match another record. It flagged 7. Four (HT 1937, 1959, 1960 and 2017) are book reviews with no abstract, with the same title as another review of the same book. They and their matches were never reached. They were found by the search because of an author's name, Broadhead, and are off topic. The other 3 (HT 1571, HT 1696 and HA 1004) were given the same label as their match, all irrelevant, so they are counted as screened.
+
+**Later additions** (24 December unless stated)
+
+| Source | Found | Screened | New papers kept for full text |
+| :-- | :-- | --: | --: |
+| Wider human search (database) | 1,042 returned, 804 exported, 28 duplicates | 776 | 39 |
+| Reference lists of included papers (other methods) | 294 met the filter and the two-citation cut-off, 57 of them already judged for the known-papers list | 237 | 92 |
+| Known-papers list, missed by the searches (other methods) | 119, one already added | 118 | 118 |
+| Held-back known studies, missed by the searches, 22 December (other methods) | Added by human decision | – | 9 |
+| Found through one paper's reference list on 21 December (other methods) | A journal article and a book | 2 | 1 |
+
+**Papers going to full text: 1,171** = 912 + 39 + 92 + 118 + 9 + 1.
+
+- The reference-list step kept 76 and passed 19 to the reviewer, who sent them all to full text. That makes 95. One was already in the additions file, and two turned out to be HA 393 and HT 1955, which leaves 92.
+- The known-papers list is not a normal screening step. Its papers had already been judged to fit the rules, so all were kept.
+- For the wider search, records returned by the first HT and HA strings were removed inside Web of Science, together with papers already added. That took 1,042 down to 804.

@@ -1,6 +1,6 @@
 # Screening criteria
 
-Version 1.5, 22 December 2026 (1.1 adds the gear-trial rule; 1.2 adds scope decisions from in-app screening and the stop-and-ask rule for AI screening; 1.3 brings in legal bushmeat hunting and mixed-method papers; 1.4 adds the success-or-failure rule for HT and HA; 1.5 adds the rules from the last screening rounds and the stopping rule). Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
+Version 1.6, 24 December 2026 (1.1 adds the gear-trial rule; 1.2 adds scope decisions from in-app screening and the stop-and-ask rule for AI screening; 1.3 brings in legal bushmeat hunting and mixed-method papers; 1.4 adds the success-or-failure rule for HT and HA; 1.5 adds the rules from the last screening rounds and the stopping rule; 1.6 records the rulings of 24 December). Applies to all four modules (HT, HA, NT, NA). Agreed item by item after a pilot of 25 NT records and a recheck of the first 63 HT labels.
 
 This is the one-page summary. The full manual, with rationale, worked examples and instructions for a second reviewer or AI screener, is [screening_manual.md](screening_manual.md).
 
@@ -71,3 +71,11 @@ Keep a human-predation paper only if it reports a success-or-failure proportion:
 - **Unclear numbers:** hunter success or wounding loss mentioned without a number is in with Needs full text. Satisfaction surveys, site-choice models, recalled hunts with no counts, and books are out.
 
 The full wording is in [screening_manual.md](screening_manual.md), section 5.
+
+## Rulings, 24 December 2026
+
+- **Model-predicted kills:** kill rates based on them are out, even if the model was trained on field-checked sites. Field-confirmed kills count.
+- **Trained hunting dogs:** still out, as a stated limitation (6 records).
+- **Fishing gear:** marked at extraction as worked by a person or set and left. Screening is unchanged.
+
+Details: [screening_manual.md](screening_manual.md), section 14.
