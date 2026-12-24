@@ -59,7 +59,7 @@ The reviewer also spot-checked Claude's decisions during screening. Those checks
 | Second ranking model and replay | 22 Dec | 3 papers added. Details in the [manual](screening_manual.md), section 14 | Partly. The model learned from the same labels |
 | 145 random unscreened records | 22 Dec | No clear miss | No. Read by Claude |
 | 371 random exclusions | 22 Dec | 3 changed (0.8%) | No. Read by Claude |
-| Spot checks by the reviewer | 18 to 22 Dec | Borderline exclusions confirmed, plus roughly 3 to 5% of other abstracts, by the reviewer's account. Not logged (section 7) | Partly. The reviewer could see Claude's labels |
+| Spot checks by the reviewer | 18 to 22 Dec | Borderline exclusions confirmed, plus roughly 3% of other abstracts, by the reviewer's own conservative estimate. Not logged (section 7) | Partly. The reviewer could see Claude's labels |
 | Two blind practice sets | 24 Dec | 22 of 30 matched (section 4) | Yes, but small and not a counted check |
 | Known-papers test | 24 Dec | 59 of 62 kept (section 5) | Partly. Reviews chose the studies, but Claude built the list |
 | Outside reader | Planned | **Not done.** No reader found yet (section 5) | Yes |
@@ -140,7 +140,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 ## 7. Where practice differed from the written plan
 
 - **Records without an abstract.** Rule 31 says AI never decides them. Claude labelled 10 on its own, all as irrelevant: nine from a source it found online, one because it was a correction notice. The methods must not say that every such record went to a person.
-- **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. The reviewer's account, given on 24 December after screening had ended, is that every borderline exclusion Claude listed in its batch summaries was inspected and confirmed, and that roughly another 3 to 5% of the other abstracts were checked at random. These checks were not logged when they were made, so the records, the exact number and any disagreements are not known. The reviewer could see Claude's decisions, so they were not blind. They are not included in the counts in section 2.
+- **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. The reviewer's account, given on 24 December after screening had ended, is that every borderline exclusion Claude listed in its batch summaries was inspected and confirmed, and that roughly another 3% of the other abstracts were checked at random (the reviewer's own conservative estimate). These checks were not logged when they were made, so the records, the exact number and any disagreements are not known. The reviewer could see Claude's decisions, so they were not blind. They are not included in the counts in section 2.
 - **Calibration.** Manual section 12 asks for about 50 records screened independently by both reviewers, with kappa, before a second reviewer works alone. No record shows this was done before Claude began. The 25-record pilot was not independent.
 - **Rule changes during screening.** Rules were added as cases came up. Labels were rechecked for rule 41, and early exclusions were compared with later rules on 22 December. Changes are dated in manual section 14.
 
