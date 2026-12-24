@@ -1,6 +1,6 @@
 # Screening manual
 
-Version 1.5, 22 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods; 1.4 adds rule 41, the success-or-failure rule for human modules, see section 14; 1.5 adds rules 42-59 from the last screening rounds, the stopping rule and its checks, and updates section 11 to match how AI screening was done). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
+Version 1.6, 24 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods; 1.4 adds rule 41, the success-or-failure rule for human modules, see section 14; 1.5 adds rules 42-59 from the last screening rounds, the stopping rule and its checks, and updates section 11 to match how AI screening was done; 1.6 records the rulings of 24 December, see section 14). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
 
 ## Contents
 
@@ -115,7 +115,7 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 10 | Ethnographic hunters are included, with the note `ethnographic`. | Allows traditional and modern hunting to be compared. |
 | 11 | The `ethnographic` note covers traditional or forager hunting. Modern Indigenous subsistence hunting with rifles is treated as ordinary hunting. | The note marks a hunting style, not an identity. |
 | 12 | Recreational, subsistence and commercial hunting and fishing are all included. | All are human predation. |
-| 13 | Hunting with dogs is included, because the dog is a tool. Falconry is excluded, per the protocol. Hunts where the dog itself makes the kill (e.g. sighthound coursing) are excluded from every module. | A trained hawk or sighthound is neither a human hunter nor a wild predator (dogs decided 20-21 Dec 2026). |
+| 13 | Hunting with dogs is included, because the dog is a tool. Falconry is excluded, per the protocol. Hunts where the dog itself makes the kill (e.g. sighthound coursing) are excluded from every module. This is a stated limitation (section 14, 24 December). | A trained hawk or sighthound is neither a human hunter nor a wild predator (dogs decided 20-21 Dec 2026). |
 | 14 | Poaching (illegal hunting) is excluded. Legal or customary bushmeat (wild-meat) hunting, for food or for sale, is included like any other commercial or subsistence hunting. Add the note `bushmeat`. Where legality is unclear from the abstract (e.g. hunting in or near a park), include and check at full text. Subsistence or commercial wild-meat hunting that is technically prohibited stays in with a legality note. Killing protected species, or hunting inside a national park, counts as poaching. | Bushmeat hunters mostly use the same methods as other hunters (shotguns, plus snares), and many studies are researcher hunter follows with good encounter and catch data. Poaching data are poor and hidden (revised 20 Dec 2026; until then all bushmeat was excluded). |
 | 15 | Human trapping is included. Captures per trap-night are a rate per time. Captures per animal that visits a trap are a stage proportion. | Uses the same denominators as the rest of the review. |
 | 16 | Commercial fishing is included (mostly catch per effort). Bycatch is excluded. | Bycatch is not the target of the hunt. |
@@ -142,7 +142,7 @@ These rules settle the cases the questions alone don't. They are numbered so tha
 | 28 | When the same dataset appears in several papers, all of them are screened in. Duplicates are merged at extraction. | Overlap is easier to judge from full texts. |
 | 35 | A rate of attempts with no outcome (e.g. porpoise capture attempts, or buzzes, per hour) is included as rate-per-time data. | It still measures hunting effort and can pair with kill rates from other papers. |
 | 36 | Natural predators hunting birds on land or shore (e.g. raptors on shorebirds) belong in NT, even if they were found in NA. Label them relevant in whichever module they appear in, and note the module. | Records can't be moved between ASReview projects. |
-| 37 | Papers whose kills are only predicted by a model (e.g. GPS-cluster kill sites never checked in the field) are excluded. Papers with field-verified kills are included. | Applies rule 23 to kill-rate studies. |
+| 37 | Papers whose kills are only predicted by a model (e.g. GPS-cluster kill sites never checked in the field) are excluded, even if the model was trained on field-checked sites. Papers with field-verified kills are included. | Applies rule 23 to kill-rate studies. |
 | 38 | Fenced areas are included when conditions stay wild: prey free-ranging inside the fence, natural hunting and escape possible (e.g. large private game reserves). Small enclosures and pens stay excluded (rule 19). | What matters is whether hunts and outcomes match what would happen in the wild (decided 19 Dec 2026). |
 
 ### Added in version 1.5
@@ -249,7 +249,7 @@ Each module stops after **100 irrelevant records in a row**, set in ASReview on 
 
 ## 9. Records with no abstract
 
-Records with no abstract are never labelled from the title alone and never decided by AI. They go to a manual queue, where a human reviewer finds and skims the paper itself and then applies section 4 as usual. At export there were 112 in HT, 56 in HA, 8 in NT and 2 in NA. The `no_abstract` column in each module's CSV identifies them.
+Records with no abstract are never labelled from the title alone and never decided by AI. They go to a manual queue, where a human reviewer finds and skims the paper itself and then applies section 4 as usual. At export there were 112 in HT, 56 in HA, 8 in NT and 2 in NA. The `no_abstract` column in each module's CSV identifies them. Ten were labelled by AI against this rule (section 14, 24 December).
 
 ## 10. Stage 2: full-text screening
 
@@ -368,3 +368,18 @@ Dated changes to the rules after screening began, with their effect on labels al
 | HT 364, 1060, 1195, 1201 | Hunter success used but not given as a number (rule 52) |
 
 The stopping rule still holds in every module after these changes. Studies the searches missed are kept in a separate list outside ASReview, so they can be reported as coming from other sources.
+
+### 24 December 2026: rulings during full-text screening and the blind practice sets
+
+No title and abstract label changed. How the AI screening was checked is in [ai_use_log.md](ai_use_log.md).
+
+**Kill rates from model-predicted kills are out (rule 37).** This holds at full text too, and even if the model was trained on field-checked sites. Kills confirmed in the field still count. First case: NT 237, excluded as "only model outputs".
+
+**Trained hunting dogs stay out (rule 13).** A sighthound that makes the kill is bred, trained and released by people, so its success is neither a human hunter's nor a wild predator's. The line is debatable. It was kept because it had been applied throughout screening, and the paper will name it as a limitation. It removed 6 records (5 papers, because NT 81 and NT 157 are the same one): NT 81, 157, 218, 263 and 321, and HT 1005. Feral and free-roaming dogs are a separate rule (42).
+
+**Fishing gear: worked by a person, or set and left.** The reviewer's distinction is that casting, jigging and similar fishing is like active hunting, while gear that is set and left, such as longlines, is like trapping. Gear type is to be marked for each paper at extraction, so the results can be tested with and without set gear. It does not change screening. Current rules do not follow it in two places:
+
+- **Rule 41.** Rod-and-line papers that give only a catch rate are out, although the gear is worked by a person, while hunting papers that give only a kill rate are in. The papers can be found again by the note `PER-EFFORT ONLY`.
+- **Rule 55.** Setline and longline papers that count stages are in, although the gear is set and left.
+
+**Correction: records with no abstract (rule 31, section 9).** Ten were labelled irrelevant by AI without being put to a human reviewer: HT 33, 1227, 1564 and 1835, and HA 266, 286, 368, 1346, 1349 and 1355. They were given to the reviewer on 24 December. Any change will be recorded here.
