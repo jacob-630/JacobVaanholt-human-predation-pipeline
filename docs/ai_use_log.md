@@ -36,7 +36,9 @@ Each labelled record is counted once, in the strongest category that applies.
 
 The list and group-question rows rest on the reviewer's own account that each paper in those batches was looked at. The reviewer answered about 180 questions during screening. Another 1,415 records were never screened because the stopping rule was met; four duplicates are also unlabelled.
 
-**So most screening decisions, and most inclusions, were made by Claude without a person looking at that record.** The checks below exist because of this.
+The reviewer also spot-checked Claude's decisions during screening. Those checks were not logged, so they are not in this table (section 7).
+
+**So most screening decisions, and most inclusions, were made by Claude with no logged human look at that record.** The checks below exist because of this.
 
 ## 3. Checks
 
@@ -47,6 +49,7 @@ The list and group-question rows rest on the reviewer's own account that each pa
 | Second ranking model and replay | 22 Dec | 3 papers added. Details in the [manual](screening_manual.md), section 14 | Partly. The model learned from the same labels |
 | 145 random unscreened records | 22 Dec | No clear miss | No. Read by Claude |
 | 371 random exclusions | 22 Dec | 3 changed (0.8%) | No. Read by Claude |
+| Spot checks by the reviewer | 18 to 22 Dec | Borderline exclusions confirmed, plus roughly 3 to 5% of other abstracts, by the reviewer's account. Not logged (section 7) | Partly. The reviewer could see Claude's labels |
 | Two blind practice sets | 24 Dec | 22 of 30 matched (section 4) | Yes, but small and not a counted check |
 | Known-papers test | 24 Dec | 59 of 62 kept (section 5) | Partly. Reviews chose the studies, but Claude built the list |
 | Outside reader | Planned | **Not done.** No reader found yet (section 5) | Yes |
@@ -104,7 +107,7 @@ Limits: 62 is below the 100 or so the method's authors suggest, only 18 of the 6
 ## 7. Where practice differed from the written plan
 
 - **Records without an abstract.** Rule 31 says AI never decides them. Claude labelled 10 on its own, all as irrelevant: nine from a source it found online, one because it was a correction notice. The methods must not say that every such record went to a person.
-- **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. No record shows this was done in full. Claude reported its closest calls in batch summaries, and those without a reply are not counted as human input. No record was found of a person checking a random sample of the other exclusions. The planned outside check covers part of this gap, because it reads the exclusions most likely to be wrong.
+- **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. The reviewer's account, given on 24 December after screening had ended, is that every borderline exclusion Claude listed in its batch summaries was inspected and confirmed, and that roughly another 3 to 5% of the other abstracts were checked at random. These checks were not logged when they were made, so the records, the exact number and any disagreements are not known. The reviewer could see Claude's decisions, so they were not blind. They are not included in the counts in section 2.
 - **Calibration.** Manual section 12 asks for about 50 records screened independently by both reviewers, with kappa, before a second reviewer works alone. No record shows this was done before Claude began. The 25-record pilot was not independent.
 - **Rule changes during screening.** Rules were added as cases came up. Labels were rechecked for rule 41, and early exclusions were compared with later rules on 22 December. Changes are dated in manual section 14.
 
@@ -134,6 +137,7 @@ Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extr
 
 **Not known, or not repeatable**
 - Which version made each label in the second part of screening.
+- Which records the reviewer spot-checked during screening.
 - The exact wording of every instruction. Screening was done in conversation with Claude, mainly in one long session whose earlier parts were summarised as it filled up. There was no fixed prompt per record, so later labels could be influenced by earlier ones.
 - Model settings such as temperature, which the sessions do not show.
 - Whether the same model would give the same labels again. Screening was not repeated from scratch. AI output varies between runs, and model versions are withdrawn over time.
