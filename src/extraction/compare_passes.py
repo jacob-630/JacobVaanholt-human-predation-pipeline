@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 PAPER_FIELDS = ["outcome", "module", "predator_type", "study_cluster"]
-MATERIAL_FIELDS = ("stage_from", "stage_to", "aggregation", "arm_normal_practice")
+MATERIAL_FIELDS = ("stage_from", "stage_to", "aggregation", "arm_normal_practice", "gear_mode")
 # Flags that change how a row is analysed. Other flag wording differences are ignored.
 KEY_FLAGS = ("derived", "approx", "treatment", "cited", "pers. commun", "figure", "successful hunters only",
              "n<10", "bag limit", "party")

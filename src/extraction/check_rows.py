@@ -24,6 +24,7 @@ import pymupdf4llm
 FAMILIES = {"P", "R", "S", "W"}
 STAGES = {"encounter", "approach", "attack", "contact", "kill", "loss"}
 AGGREGATIONS = {"pooled counts", "mean of unit rates", "ratio of means", "not stated"}
+GEAR_MODES = {"worked", "attended", "set", "mixed", "not stated", "n/a"}  # brief rule 20
 SOURCES = {"text", "table", "figure"}
 OUTCOMES = {"main", "rates", "context", "exclude"}
 
@@ -240,6 +241,13 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
             p(k, f"source {r.get('source')!r} not text/table/figure")
         if not r.get("unit"):
             p(k, "missing denominator unit")
+        gm = r.get("gear_mode")
+        if gm not in GEAR_MODES:
+            p(k, f"gear_mode {gm!r} must be one of {sorted(GEAR_MODES)} (brief rule 20)")
+        elif rec.get("predator_type") == "natural" and gm != "n/a":
+            p(k, "natural predator row needs gear_mode 'n/a'")
+        elif rec.get("predator_type") == "human" and gm == "n/a":
+            p(k, "human predator row needs a gear_mode other than 'n/a'")
 
         n_try, n_ok, val = r.get("n_tries"), r.get("n_success"), r.get("value_reported")
         bad_type = [f for f, v in (("n_tries", n_try), ("n_success", n_ok), ("value_reported", val), ("n_units", r.get("n_units")))

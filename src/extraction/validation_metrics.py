@@ -25,7 +25,8 @@ from pathlib import Path
 def pair_key(r: dict) -> tuple:
     anchor = r.get("n_tries") if r.get("n_tries") is not None else r.get("value_reported")
     anchor = None if anchor is None else round(float(anchor), 2)
-    return (r.get("family"), r.get("stage_from"), r.get("stage_to"), anchor)
+    # blanks normalised: the form stores None where Claude passes write ""
+    return (r.get("family") or None, r.get("stage_from") or None, r.get("stage_to") or None, anchor)
 
 
 def nums(r: dict) -> tuple:
@@ -37,7 +38,7 @@ def nums(r: dict) -> tuple:
 
 def score(pairs, families=None):
     ref_n = claude_n = matched = exact = 0
-    misses, extras, wrong = [], [], []
+    misses, extras, wrong, gear = [], [], [], [0, 0]
     for rid, ref, cl in pairs:
         rr = [r for r in ref.get("rows", []) if families is None or r.get("family") in families]
         cc = [r for r in cl.get("rows", []) if families is None or r.get("family") in families]
@@ -51,6 +52,9 @@ def score(pairs, families=None):
                 continue
             pool.remove(m)
             matched += 1
+            if r.get("gear_mode") and m.get("gear_mode"):
+                gear[1] += 1
+                gear[0] += r["gear_mode"] == m["gear_mode"]
             if nums(m) == nums(r):
                 exact += 1
             else:
@@ -58,7 +62,8 @@ def score(pairs, families=None):
         extras += [f"{rid} {c.get('row_id')} {pair_key(c)} {c.get('group')!r}" for c in pool]
     pct = lambda a, b: f"{100 * a / b:.1f}%" if b else "n/a"
     return dict(ref_rows=ref_n, claude_rows=claude_n, recall=pct(matched, ref_n), precision=pct(matched, claude_n),
-                exact=pct(exact, matched), misses=misses, extras=extras, wrong=wrong)
+                exact=pct(exact, matched), misses=misses, extras=extras, wrong=wrong,
+                gear=f"{gear[0]} of {gear[1]}")
 
 
 def main() -> int:
@@ -82,7 +87,7 @@ def main() -> int:
     for label, fams in (("P and W rows (main analysis)", {"P", "W"}), ("All rows", None)):
         s = score(pairs, fams)
         print(f"## {label}: reference {s['ref_rows']}, Claude {s['claude_rows']}; "
-              f"recall {s['recall']}, precision {s['precision']}, exact numbers {s['exact']}")
+              f"recall {s['recall']}, precision {s['precision']}, exact numbers {s['exact']}, same gear mode {s['gear']}")
         for title, items in (("missed by Claude", s["misses"]), ("not in reference", s["extras"]), ("numbers differ", s["wrong"])):
             if items:
                 print(f"  {title}:")

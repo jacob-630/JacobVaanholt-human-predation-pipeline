@@ -14,6 +14,6 @@ How successful are humans at capturing wild vertebrate prey (fish, mammals, bird
 ### 3. AI Workflow Strategy
 - **Search:** Automated API queries (Scopus/WoS).
 - **Screening:** ASReview (Active Learning) for efficiency. Eligibility rules and flowchart: [screening_criteria.md](screening_criteria.md); full manual: [screening_manual.md](screening_manual.md).
-- **Extraction:** AI-assisted (Claude replaces the first extractor) with two passes per paper (each a fresh session given one PDF and the fixed brief in `extraction_brief.md`), automatic checks, human verification of every number entering the main analysis, and validation against independent human extraction before the main run (see `extraction_manual.md`).
+- **Extraction:** AI-assisted (Claude replaces the first extractor) with two passes per paper (each a fresh session given one PDF and the fixed brief in `extraction_brief.md`), automatic checks, human verification of every number entering the main analysis, and validation against independent human extraction before the main run (see `extraction_manual.md`). Every human row records whether the gear was worked by the fisher or hunter, attended, or set and left, so that results can be checked with set gear (longlines, setlines) left out.
 
 ---
