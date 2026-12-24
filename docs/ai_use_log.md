@@ -115,7 +115,7 @@ Claude read every title and about 250 abstracts. The other abstracts were only s
 
 Limits: both steps were designed after seeing which known studies had been missed. The reference step alone would have found 47 of the 119, raising the share found from 49% to 69%, and the wider string returns 20 of the 34 missed human studies. Both figures are therefore optimistic. The test was not repeated on new studies. The natural-predator strings were not widened. The checks in section 3 cover the original searches only, so no independent check covers the exclusions made in these two steps.
 
-**Outside reader (planned, not done).** Someone who took no part in the screening reads the excluded records from the original searches that rank as most likely to be relevant, without seeing any decision. This follows phase 4 of the SAFE procedure (Boetje and van de Schoot 2024, PMC10908130), with some changes. The ranking, the sets and the stopping rule were fixed on 24 December, before anyone read a record. The full method stays outside this repository until the check is finished, so the reader stays blind. The fingerprint (SHA-256) of the answer key is `2074ff36d06fe6f706f0dbbd4ce050ab44575e1e982c120292b2eec86f88b0f7`.
+**Outside reader (planned, not done).** Someone who took no part in the screening reads the excluded records from the original searches that rank as most likely to be relevant, without seeing any decision. This follows phase 4 of the SAFE procedure (Boetje and van de Schoot 2024, PMC10908130), with some changes. The ranking, the sets and the stopping rule were fixed on 24 December, before anyone read a record. The full method stays outside this repository until the check is finished, so the reader stays blind. The fingerprint (SHA-256) of the answer key is `1f9f1dc278343b4d8280525c325ba5264905b3ef9a3e95ec2b7c97cf0919c627`. Two entries were replaced on 24 December, before anyone was sent a set, because they could be recognised from public project files. The fingerprint before that change was `2074ff36d06fe6f706f0dbbd4ce050ab44575e1e982c120292b2eec86f88b0f7`.
 
 **Disagreements (planned).** The reviewer judges what the outside reader marks, without knowing who gave which answer.
 
@@ -138,6 +138,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | 24 Dec | Rulings on model-predicted kills, hunting dogs and fishing gear added to the manual (v1.6, section 14) |
 | 24 Dec | Full-text list checked by Claude for retractions, corrections and duplicates, from bibliographic details only. No retractions found, six papers with corrections, 107 papers could not be checked. Three papers listed twice were merged at the reviewer's request, leaving 1,168 |
 | 24 Dec | Protocol rewritten as version 2.0 and a first analysis plan drafted, both by Claude. This was after screening and before the main extraction. The analysis plan is a proposal for the reviewer and supervisor to settle |
+| 24 Dec | Outside check: two entries replaced before anyone was sent a set, and the key fingerprint updated (section 5) |
 
 ## 7. Where practice differed from the written plan
 
