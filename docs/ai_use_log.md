@@ -44,7 +44,7 @@ Papers from reference lists and from the known-papers list are not in this table
 | Claude alone, applying the written rules | 3,516 | 76.5% | 547 | 60.0% |
 | Source not recorded | 1 | 0.0% | 0 | 0.0% |
 
-The list and group-question rows rest on the reviewer's own account that each paper in those batches was looked at. The reviewer answered about 180 questions during screening. Another 1,415 records were never screened because the stopping rule was met; four duplicates are also unlabelled.
+The list and group-question rows rest on the reviewer's own account that each paper in those batches was looked at. The reviewer answered about 180 questions during screening. Another 1,415 records were never screened because the stopping rule was met, and 4 were hidden by ASReview as duplicates (section 9).
 
 The reviewer also spot-checked Claude's decisions during screening. Those checks were not logged, so they are not in these tables (section 7).
 
@@ -175,3 +175,37 @@ Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extr
 - Model settings such as temperature, which the sessions do not show.
 - Whether the same model would give the same labels again. Screening was not repeated from scratch. AI output varies between runs, and model versions are withdrawn over time.
 - Whether any AI tool was used on the HT search in October and November. The repository doesn't say.
+
+## 9. Record counts for the flow diagram
+
+**Original database searches** (Web of Science; HT exported 16 November, HA, NT and NA on 15 December)
+
+| Step | HT | HA | NT | NA | Total |
+| :-- | --: | --: | --: | --: | --: |
+| Exported | 2,076 | 1,487 | 1,412 | 1,208 | 6,183 |
+| Duplicates inside a module, removed | 5 | 1 | 2 | 2 | 10 |
+| Already in an earlier module, removed | 0 | 4 | 119 | 33 | 156 |
+| **Unique records loaded into ASReview** | **2,071** | **1,482** | **1,291** | **1,173** | **6,017** |
+| Hidden by ASReview as duplicates, never labelled | 4 | 0 | 0 | 0 | 4 |
+| Never screened (stopping rule met) | 571 | 152 | 291 | 401 | 1,415 |
+| **Screened, starting labels included** | **1,496** | **1,330** | **1,000** | **772** | **4,598** |
+| Excluded | 1,143 | 1,170 | 733 | 640 | 3,686 |
+| **Kept for full text** | **353** | **160** | **267** | **132** | **912** |
+
+**The 4 hidden records.** ASReview hides a record whose title and abstract match another record. It flagged 7. Four (HT 1937, 1959, 1960 and 2017) are book reviews with no abstract, with the same title as another review of the same book. They and their matches were never reached. They were found by the search because of an author's name, Broadhead, and are off topic. The other 3 (HT 1571, HT 1696 and HA 1004) were given the same label as their match, all irrelevant, so they are counted as screened.
+
+**Later additions** (24 December unless stated)
+
+| Source | Found | Screened | New papers kept for full text |
+| :-- | :-- | --: | --: |
+| Wider human search (database) | 1,042 returned, 804 exported, 28 duplicates | 776 | 39 |
+| Reference lists of included papers (other methods) | 294 met the filter and the two-citation cut-off, 57 of them already judged for the known-papers list | 237 | 92 |
+| Known-papers list, missed by the searches (other methods) | 119, one already added | 118 | 118 |
+| Held-back known studies, missed by the searches, 22 December (other methods) | Added by human decision | – | 9 |
+| Found through one paper's reference list on 21 December (other methods) | A journal article and a book | 2 | 1 |
+
+**Papers going to full text: 1,171** = 912 + 39 + 92 + 118 + 9 + 1.
+
+- The reference-list step kept 76 and passed 19 to the reviewer, who sent them all to full text. That makes 95. One was already in the additions file, and two turned out to be HA 393 and HT 1955, which leaves 92.
+- The known-papers list is not a normal screening step. Its papers had already been judged to fit the rules, so all were kept.
+- For the wider search, records returned by the first HT and HA strings were removed inside Web of Science, together with papers already added. That took 1,042 down to 804.
