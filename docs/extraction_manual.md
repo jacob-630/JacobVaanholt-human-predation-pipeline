@@ -1,6 +1,6 @@
 # Data Extraction Manual
 
-Version 0.3 (draft), 22 December 2026. This manual explains how to extract data from the full texts of papers that pass screening. It follows on from the [screening manual](screening_manual.md): the stages, the three kinds of success measure and the scope rules are defined there and are not repeated here.
+Version 0.4 (draft), 24 December 2026. This manual explains how to extract data from the full texts of papers that pass screening. It follows on from the [screening manual](screening_manual.md): the stages, the three kinds of success measure and the scope rules are defined there and are not repeated here.
 
 The design follows current guidance and evidence on AI-assisted extraction (section 12). Claude takes the place of the first human extractor, and a human reviewer takes the place of the second. Claude extracts each paper in two passes that use different methods, and automatic checks run on every pass. A human reviewer then verifies every number that enters the main analysis against the paper, plus anything flagged and a random sample of the rest. Before the main run, the approach is validated on papers that a human reviewer has extracted independently (section 10).
 
@@ -89,7 +89,8 @@ The PDFs and extraction files stay in `data/`, which git ignores. The code and t
 | `family` | P, R, S or W |
 | `group` | Plain label for the subset: area, year, species, method, habitat |
 | `arm`, `arm_normal_practice` | For experiments: the treatment (e.g. `without orange`) and `true` if it is the way people or predators normally hunt. For observational data: `normal practice`, `true`. |
-| `stage_from`, `stage_to` | encounter, approach, attack, kill or loss. P rows need both. R and S rows need `stage_to` only. |
+| `stage_from`, `stage_to` | encounter, approach, attack, contact, kill or loss. `contact` (prey hit, struck or hooked but not yet secured) is used only when a paper counts hits or hooked fish separately from kills (brief rule 17e). P rows need both. R and S rows need `stage_to` only. |
+| `gear_mode` | How a human predator's gear works: `worked` (moved or aimed at prey: casting, jigging, trolling, spears, harpoons, shooting), `attended` (still, baited gear a person watches and strikes: still-fishing with rod or handline), `set` (left to fish alone and checked later: longlines, setlines, trotlines), `mixed`, `not stated`; `n/a` for natural predators (brief rule 20) |
 | `n_tries`, `n_success` | Counts as reported, or derived through `derive`. `n_success` always counts successes. P and W rows need `n_tries`. |
 | `n_units` | Number of independent hunters, anglers, predators or observers behind the row. Needed because rows built from means (deer seen per hunter × hunters) have far more "tries" than independent units. |
 | `value_reported` | The number exactly as printed, never converted (a printed 30% zero-kill share stays 30). Null if none is printed. Success proportions are computed by code from the counts. |
@@ -124,11 +125,14 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | 8 | Misaligned tables: fix alignment only by arithmetic with other numbers in the paper (totals that recombine, n × % giving whole counts); flag `alignment reconstructed`. If no single alignment fits, reject. | A 220-dpi page image did not settle a turkey table with 8 values for 9 years; recombining private and state land into the statewide table did, and three passes reached the same answer independently. |
 | 9 | Figures only when the number is nowhere else; `figure-read`. | Figure readings are approximate. |
 | 13, 18b | Party success is kept apart from hunter success (flag `party`). | 30% of parties vs 11% of hunters in the same paper. |
-| 15 | Calling or luring: prey answering = encounter, prey brought within range = approach. Provisional. | Passes split between approach and attack for turkeys called within 36.5 m with no shot fired. |
+| 15 | Calling or luring: prey answering = encounter, prey brought within range = approach. Interim decision, 24 Dec 2026, adopted so extraction can go ahead; the reviewer may overturn it before the main run. | Passes split between approach and attack for turkeys called within 36.5 m with no shot fired. |
 | 16 | Model outputs, test statistics and p-values are never rows. | A zero-inflation parameter looks like "% zero-catch trips" but isn't. |
 | 17b | Four aggregation values only; no "single value". | "Single value" was used for both pooled percentages and means, and caused most remaining disagreements. |
 | 17c | `n_success` always counts successes. | Two passes stored 35 (failures) and 81 (successes) for the same printed 30%. |
 | 17d | W rows need the number of animals examined. | Wound counts without a denominator are not prevalence. |
+| 17e | Optional `contact` stage (hit, struck, hooked) when hits are counted apart from kills. Interim decision, 24 Dec 2026, adopted so extraction can go ahead; the reviewer may overturn it before the main run. Overturning it costs nothing: code can merge contact rows back (attack → kill stays a row of its own). | In an unseen test set, shots → hits → recovered, strikes → hooked → landed and harpoon throws → struck → landed had no stage to go in, and passes split them differently. |
+| 17f | Injuries of captured or landed animals (deep hooking, time to death) are not W rows. | Both passes coded deep-hooking shares of landed fish as wounding prevalence; the screening rules exclude them. |
+| 20 | Every row records `gear_mode`: worked, attended, set, mixed, not stated, or n/a for natural predators. | Gear a person works (casting, jigging, shooting) is closer to active hunting than gear set and left (longlines), which is closer to trapping. The field lets the analysis test whether that matters (section 11) without re-reading papers. Still baited lines a person watches are kept apart as `attended` so they can be put on either side. |
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 
 ## 7. Automatic checks
@@ -229,6 +233,17 @@ The joint position statement of Cochrane, Campbell, JBI and the Collaboration fo
 4. Where the reference and Claude's final rows differ, the reviewer goes back to the paper and decides which is right. Human extraction makes mistakes too.
 5. Run `src/extraction/validation_metrics.py` to compare Claude's final rows with the corrected reference. For P and W rows it reports recall (share of reference rows Claude found), precision (share of Claude's rows that are real) and the share of matched rows with exactly the right numbers.
 
+### Validation set, chosen 24 December 2026
+
+The 10 papers and 8 spares are listed in [validation_set.csv](validation_set.csv). They were chosen by these rules:
+
+- Only papers already filed whose PDF prints an open licence (Creative Commons or public domain), so no library-licensed PDF is needed for the test.
+- None of the 13 papers used in the 22 December test, none of the 4 open examples or the 90 papers drawn for the blind full-text eligibility check, none of the abstracts drawn for the blind abstract check, and none whose screening note shows the reviewer discussed or decided it.
+- Coverage: human hunting on land (2: deer seen and killed per hunt; shots with wounded animals lost), human fishing and sealing (3: lure fishing worked by hand, spearfishing with catch taken by sharks, seals shot from boats with struck-and-lost counts; a longline paper was replaced by a spare on 24 December, so set gear is not tested), natural predators on land (3, one with kill rates only) and in water (2: sharks, killer whales). The spares add two more human hunting papers, whaling and four natural predators.
+- If full-text screening excludes a main paper before the reviewer starts it, it is replaced by the next spare of the same kind. A paper that is excluded after the reviewer has extracted it stays in: whether Claude also excludes it is part of the test.
+
+The reviewer extracts each paper on a private form page that saves answers as they are typed (rows: kind, group, stages, tries, successes, printed value, what it measures, unit, gear mode, page, place in the paper). The reviewer does not ask Claude about these papers or see any Claude extraction of them until all ten are done. The answers are exported from the page and converted with `python src/extraction/form_to_reference.py answers.json --out data/interim/validation_reference`, which flags rows with missing tries or text where a number should be. Claude passes A and B are run on the same papers with brief v0.9 in fresh sessions, one per paper and pass, and kept apart from the reviewer until the form is finished. Expected effort: about 20 to 45 minutes per paper.
+
 Go ahead with the main run only if, after human verification, no tier 1 errors remain and recall of P and W rows is at least 95%. If recall is lower, revise the brief and repeat on new papers. Recall is the measure to watch: published studies find that missed numbers are far more common than invented ones.
 
 ## 11. Reporting
@@ -240,6 +255,7 @@ The thesis methods should state:
 - results of the validation (section 10): recall, precision and number accuracy for P and W rows
 - the share of rows a human checked, the error rates found in tier 1 and in the tier 2 random sample, and, if reduced checking was used, when it started and the error rate in its 20% sample
 - the limits: one human reviewer, same model for both passes, scanned PDFs
+- a sensitivity analysis by gear mode for human fishing rows: main result with all hook-and-line rows, then `worked` only, then `worked` plus `attended`, so readers can see whether set gear (longlines, setlines), which works more like a trap, changes the human result
 
 Keep the brief, every pass file, the review queue with its corrections, and the validation output. They are the record that lets someone else audit the extraction.
 
