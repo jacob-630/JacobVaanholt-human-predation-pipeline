@@ -1,6 +1,6 @@
 # Extraction brief
 
-Version 0.9, 24 December 2026. This is the complete brief given to each Claude extraction session, together with one PDF. It is self-contained: the extractor does not need the screening or extraction manuals, and should not be given them (they describe earlier test papers, which would anchor the extractor). The reasons behind the rules are in [extraction_manual.md](extraction_manual.md). Rules were tested on 13 papers on 22 December 2026 (manual section 14).
+Version 0.10, 26 December 2026. This is the complete brief given to each Claude extraction session, together with one PDF. It is self-contained: the extractor does not need the screening or extraction manuals, and should not be given them (they describe earlier test papers, which would anchor the extractor). The reasons behind the rules are in [extraction_manual.md](extraction_manual.md). Rules were tested on 13 papers on 22 December 2026 (manual section 14).
 
 Run one session per paper and per pass. Pass A follows the steps below; pass B follows the "Pass B variant". Output goes to `data/interim/extraction/<record_id>.passA.json` or `.passB.json`. After writing, run `python src/extraction/check_rows.py <pdf> <json>` and fix what it rightly flags.
 
@@ -81,7 +81,7 @@ Pass B variant: in place of steps 2 and 3, work through the paper in order (abst
 8. Table values: quote the whole table row as printed (or, for a row you rebuilt from a misaligned table, quote the column values in printed order and add the flag; the checker then verifies the numbers only), and give table number and row in `location`. If a column has fewer values than the table has rows, or values sit between rows, try to fix the alignment from other numbers in the paper: values in another table, text that names a year, totals that must recombine, or counts (n x %) that must come out whole. If exactly one alignment fits, extract with the flag `alignment reconstructed` and explain the check in `notes`. If none or several fit, reject with `alignment unclear` and `author request`. A sharper page image does not settle it.
 9. Figures: only when the number appears nowhere else. Set `source` to `figure` and add the flag `figure-read`.
 10. Mixed-method papers: extract only in-scope methods.
-11. Flags: `self-report`, `successful hunters only`, `pers. commun.`, `treatment arm`, `survey group`, `party`, `n<10`, `figure-read`, `per year not season`, `aural encounter`, `group n not reported`, `derived from means`, `assumes 1 kill per successful hunter`, `alignment reconstructed`, `sightings only`, `conditional on success`, `cull`, `bushmeat`, `legality`, `pre-1980` (by publication year), `count rounded`, `lifetime recall`. Add a short new flag if none fits.
+11. Flags: `self-report`, `successful hunters only`, `pers. commun.`, `treatment arm`, `survey group`, `party`, `n<10`, `figure-read`, `per year not season`, `aural encounter`, `group n not reported`, `derived from means`, `assumes 1 kill per successful hunter`, `alignment reconstructed`, `sightings only`, `conditional on success`, `cull`, `bushmeat`, `legality`, `pre-1980` (by publication year), `count rounded`, `lifetime recall`, `mixed prey`. Add a short new flag if none fits.
 12. Papers sharing a dataset get the same `study_cluster`.
 13. Party or group success (% of hunting parties that killed) is an S row with `unit` "hunting party" and flag `party`. Keep it apart from hunter success.
 14. Groups that differ only in how data were collected (mailed a harvest card or not, kept a diary or not) are groups, not treatment arms: `arm_normal_practice` true for both, flag `survey group`. `treatment arm` is only for changes to the hunt itself (gear, clothing, calling method).
@@ -105,13 +105,17 @@ Pass B variant: in place of steps 2 and 3, work through the paper in order (abst
     - `not stated`: a human predator, but the paper does not say how the gear was used.
     - `n/a`: natural predators.
     When a paper names the gear (e.g. "longline", "rod and reel, casting lures"), add that phrase to `notes` or the row's `group`.
+21. A failed attack (a miss, a lunge that came up empty, a chase given up) is not the loss stage. It is a try without a success in the attack -> kill (or approach -> kill) row. Loss is only prey that was hit, hooked, caught or killed and then not obtained.
+22. Prey the predator noticed is an encounter, whatever happened next (ignored, passed, inspected, chased). Approach starts only when a stalk, chase or follow begins; inspecting prey is not approach.
+23. Rows for invertebrate prey alone are out of scope (`rejected`, reason `out of scope: invertebrate prey`). A printed total that mixes vertebrate and invertebrate or unknown prey is extracted with the flag `mixed prey`; do not rebuild it yourself. (Mixed-total part: interim decision, 26 Dec 2026; the reviewer may overturn it before the main run.)
+24. Kills that a model only predicted (e.g. GPS-cluster sites never checked in the field) are model outputs, even if the model was trained on checked sites. Kills confirmed in the field count.
 
 ## Record format (JSON)
 
 ```json
 {
   "record_id": "HT_0123",
-  "extractor": {"model": "<exact model name>", "date": "<YYYY-MM-DD>", "pass": "A", "brief_version": "0.9"},
+  "extractor": {"model": "<exact model name>", "date": "<YYYY-MM-DD>", "pass": "A", "brief_version": "0.10"},
   "title": "<title exactly as printed>",
   "citation": "Authors Year", "doi": null,
   "module": "HT | HA | NT | NA",
