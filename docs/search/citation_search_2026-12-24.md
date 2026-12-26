@@ -1,6 +1,6 @@
 # Backward citation search, 24 December 2026
 
-Why it was run and what it found: [ai_use_log.md](ai_use_log.md), section 5. The method was written before any of the new records were screened.
+Why it was run and what it found: [ai_use_log.md](../ai_use_log.md), section 5. The method was written before any of the new records were screened.
 
 ## Method (backward citation searching)
 1. Take the 921 papers going to full text. 834 have a DOI; 829 were matched in OpenAlex and 789 of those have a reference list there.

@@ -4,7 +4,7 @@ Final runs of the three remaining modules, exported and merged with HT the same 
 
 ## Searches
 
-Web of Science Core Collection, Advanced Search, Editions: All, accessed through the UVic Libraries proxy on 15 December 2026. Query strings are the approved files in `docs/search_strings_final/`, pasted unchanged ("angling" is quoted in HA).
+Web of Science Core Collection, Advanced Search, Editions: All, accessed through the UVic Libraries proxy on 15 December 2026. Query strings are the approved files in `docs/search/final/`, pasted unchanged ("angling" is quoted in HA).
 
 | Module | String | Approved count (3 Dec) | Count on 15 Dec | Exported |
 | :-- | :-- | --: | --: | --: |

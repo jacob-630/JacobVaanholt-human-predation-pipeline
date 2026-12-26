@@ -28,14 +28,15 @@ Claude, an AI model, labelled most records in screening, using written rules set
 | :-- | :-- |
 | [Protocol](docs/protocol.md) | The whole review in one place, and what changed from the first version. **Start here** |
 | [Analysis plan](docs/analysis_plan.md) | Proposed analysis, study quality checklist and open decisions |
-| [Search strings](docs/search_strings_final/README.md) | Final strings. The HT string is in [search_strings.md](docs/search_strings.md) |
-| [Search runs](docs/search_runs_2026-12-15.md) and [citation search](docs/citation_search_2026-12-24.md) | Dates, counts, duplicates and reference lists |
+| [Search strategy](docs/search/search_strategy.md) | How the four searches were designed |
+| [Search strings](docs/search/final/README.md) | Final strings. The HT string is in [search_strings.md](docs/search/search_strings.md) |
+| [Search runs](docs/search/search_runs_2026-12-15.md) and [citation search](docs/search/citation_search_2026-12-24.md) | Dates, counts, duplicates and reference lists |
 | [Screening criteria](docs/screening_criteria.md) and [manual](docs/screening_manual.md) | One-page summary, and the full rules with reasons |
 | [Full-text guide](docs/fulltext_download_guide.md) | How the PDFs are collected |
 | [Extraction manual](docs/extraction_manual.md) and [brief](docs/extraction_brief.md) | How data are taken from papers, and the instructions Claude gets |
 | [AI use log](docs/ai_use_log.md) | Dated record of AI use, checks and flow diagram counts |
 
-`docs/search_candidates_2026-12/` holds earlier search strings that were replaced.
+`docs/search/candidates/` holds earlier search strings that were replaced. [`docs/archive/`](docs/archive/README.md) holds superseded files and lists what was moved or removed on 26 December 2026.
 
 ## Code
 
@@ -44,8 +45,6 @@ Claude, an AI model, labelled most records in screening, using written rules set
 | `src/ingestion/` | `split_wos_bundle.py` and `merge_wos_exports.py` split, merge and deduplicate the Web of Science exports |
 | `src/fulltext/` | Build the paper list, find DOIs and free copies, and match PDFs to papers |
 | `src/extraction/` | Check extracted rows against the PDF, compare the two passes, build the human review queue and measure accuracy |
-
-`src/phases/`, `src/utils/`, `src/ingestion/metadata_extractor.py`, `system_test.py` and `test_uvic_ai.py` are early prototypes. Some of them call a university AI service that the project no longer uses.
 
 **Data are not in this repository.** Web of Science exports, PDFs, ASReview projects and extracted records are kept locally in `data/`, which git ignores.
 

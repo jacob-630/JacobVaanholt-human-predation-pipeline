@@ -21,4 +21,4 @@ Web of Science lemmatises unquoted `angling` to "angle": `TS=(angling)` returns 
 - **NA:** core, restricted to records with an aquatic habitat or aquatic predator word, minus invertebrate titles.
 
 ## Before you export
-Run each string with `AND` the DOI regression sets in `../NT/NT_report.md` (section 9), `../NA/NA_report.md` (section 1) and `../HA/HA_report.md` (section 8) if you want to reproduce the counts above. I could not view result titles to spot-check precision, because the browser pane was hidden, so skim the first 100 records of each before exporting.
+Run each string with `AND` the DOI regression sets in `../candidates/NT/NT_report.md` (section 9), `../candidates/NA/NA_report.md` (section 1) and `../candidates/HA/HA_report.md` (section 8) if you want to reproduce the counts above. I could not view result titles to spot-check precision, because the browser pane was hidden, so skim the first 100 records of each before exporting.

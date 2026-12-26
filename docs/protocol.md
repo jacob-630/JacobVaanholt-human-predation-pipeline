@@ -54,19 +54,19 @@ All database searches were run by hand in Web of Science Core Collection. There 
 | NA | Natural predators, in water | 15 December | 1,208 |
 | **Total** | | | **6,183** |
 
-After duplicates were removed, 6,017 unique records remained. Strings and dates are in [search_strings.md](search_strings.md), [search_strings_final](search_strings_final/README.md) and [search_runs_2026-12-15.md](search_runs_2026-12-15.md).
+After duplicates were removed, 6,017 unique records remained. Strings and dates are in [search_strings.md](search/search_strings.md), [search_strings_final](search/final/README.md) and [search_runs_2026-12-15.md](search/search_runs_2026-12-15.md).
 
 **The searches missed many relevant papers.** In a test against 233 studies used in published reviews, they found 114 (49%). Three additions on 24 December were made to close the gap:
 
 - **Missed known studies.** The 119 that the searches had missed were added.
 - **Wider human search.** A second Web of Science string returned 1,042 records. After duplicates, 776 were screened and 39 were kept.
-- **Reference lists.** Works cited by at least two included papers were filtered by wording. Of these, 237 were screened, which gave 92 new papers ([method](citation_search_2026-12-24.md)).
+- **Reference lists.** Works cited by at least two included papers were filtered by wording. Of these, 237 were screened, which gave 92 new papers ([method](search/citation_search_2026-12-24.md)).
 
 The natural-predator strings were not widened, and the 49% test was not repeated on new studies.
 
 **Check against an earlier list (26 December).** The final records were compared with 40 studies on a list compiled earlier in the research group. The original searches had found 20 and the later additions 6. Of the 14 not found, nine fit the inclusion rules and were added to the full-text list, two await a ruling and three fall outside the rules. This is not an independent test, because the search strings were partly built from the same list.
 
-**Gap for the wounding question.** Six of those nine report scars or injuries on live prey, which rule 25 of the manual includes. The final natural-predator strings contain no words for bites, scars or wounds. An earlier version did, and the clause was dropped on 3 December when the strings were limited to prey that humans hunt. An extra search for injury studies was [run on 26 December](search_strings_final/README.md). It returned 618 unique records, 539 of them new. After title and abstract screening 88 were kept and 451 were excluded.
+**Gap for the wounding question.** Six of those nine report scars or injuries on live prey, which rule 25 of the manual includes. The final natural-predator strings contain no words for bites, scars or wounds. An earlier version did, and the clause was dropped on 3 December when the strings were limited to prey that humans hunt. An extra search for injury studies was [run on 26 December](search/final/README.md). It returned 618 unique records, 539 of them new. After title and abstract screening 88 were kept and 451 were excluded.
 
 ## 5. Title and abstract screening
 
