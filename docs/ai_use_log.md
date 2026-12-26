@@ -22,11 +22,11 @@ Started 24 December 2026. This is the dated record of what Claude (an AI model m
 | | Records screened | Individually seen by the reviewer | Kept | Kept, seen by the reviewer |
 | :-- | --: | --: | --: | --: |
 | Original searches, screened in ASReview | 4,598 | **613 (13.3%)** | 912 | 253 (27.7%) |
-| Original searches, records ASReview never reached, 26 Dec | 1,419 | 55 (3.9%) | 2 | 2 |
+| Original searches, records ASReview never reached, 26 Dec | 1,419 | 65 (4.6%) | 2 | 2 |
 | Wider human search, 24 Dec | 776 | 82 (10.6%) | 39 | 10 (25.6%) |
-| **All database searches** | **6,793** | **750 (11.0%)** | **953** | **265 (27.8%)** |
+| **All database searches** | **6,793** | **760 (11.2%)** | **953** | **265 (27.8%)** |
 
-**The 1,419 records ASReview never reached** were screened outside it on 26 December (section 9). Of these, 53 have no abstract and had been ruled out by the reviewer on 22 December. Claude read the other 1,366. The reviewer decided two of them, and both were kept. Claude alone excluded 1,364.
+**The 1,419 records ASReview never reached** were screened outside it on 26 December (section 9). Of these, 53 have no abstract and had been ruled out by the reviewer on 22 December. Claude read the other 1,366. The reviewer decided two of them, and both were kept. The reviewer also checked the 10 closest exclusions Claude had listed, with its reasons, and agreed with all 10. That is confirmation, not a blind check. Claude alone excluded the other 1,354.
 
 **The 82 from the wider search are confirmation, not a blind check.** They are the 78 records with no abstract and the 4 unclear ones. The reviewer approved Claude's suggested split as a group, then answered each title, and every answer matched the split. The answers were saved within about two minutes, mostly on titles that were plainly off topic. They say nothing about Claude's accuracy. Claude alone decided the other 694.
 
@@ -146,7 +146,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | 24 Dec | Protocol rewritten as version 2.0 and a first analysis plan drafted, both by Claude. This was after screening and before the main extraction. The analysis plan is a proposal for the reviewer and supervisor to settle |
 | 24 Dec | Outside check: two entries replaced before anyone was sent a set, and the key fingerprint updated (section 5) |
 | 26 Dec | The reviewer judged the 10 records without an abstract that Claude had labelled alone. Nine answers matched the label. The tenth was changed after discussion, so no label changed (section 7). Human input is now 613 of 4,598 records, up from 603 |
-| 26 Dec | All 1,419 records from the original searches without a label were screened on title and abstract, at the reviewer's request, after the library confirmed that Web of Science exports may be used with AI. Two were kept by the reviewer's decision: HT 1111 (embedded shotgun pellets in live eiders, a small sample) and NA 1082 (capture success of largemouth bass in two wetlands; full text must show whether the fish were enclosed). Every record from the original searches has now been screened |
+| 26 Dec | All 1,419 records from the original searches without a label were screened on title and abstract, at the reviewer's request, after the library confirmed that Web of Science exports may be used with AI. Two were kept by the reviewer's decision: HT 1111 (embedded shotgun pellets in live eiders, a small sample) and NA 1082 (capture success of largemouth bass in two wetlands; full text must show whether the fish were enclosed). The reviewer checked the 10 closest exclusions and agreed that all stay out: HT 353, 648, 903 and 1083, HA 29 and 65, NT 391, 892 and 1193, and NA 71. Every record from the original searches has now been screened |
 
 ## 7. Where practice differed from the written plan
 
