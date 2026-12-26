@@ -17,3 +17,7 @@ logs/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Caches and session files
+synergy_cache.sqlite
+.Rhistory

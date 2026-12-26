@@ -100,9 +100,9 @@ The three exclusions appear to follow the written rules, but the score was not a
 
 Limits: 62 is below the 100 or so the method's authors suggest, only 18 of the 62 are on human hunting or fishing, 48 unclear studies were set aside, 53 were judged from the title alone, and Claude built the list as well as doing the screening.
 
-**Reference lists of included papers (done, 24 December).** This is backward citation searching. The references of the 921 papers then going to full text were pooled. A work was screened if at least two of those papers cite it and it matches a fixed wording filter ([citation_search_2026-12-24.md](citation_search_2026-12-24.md)). Claude screened 237 new records under manual v1.5: 76 kept, 133 excluded, 19 passed to the reviewer and 9 theses set aside. The 119 missed known studies were added at the same time. The reviewer sent all 48 undecided papers from both groups to full text as a group, not one by one. After duplicates, 210 new papers were added.
+**Reference lists of included papers (done, 24 December).** This is backward citation searching. The references of the 921 papers then going to full text were pooled. A work was screened if at least two of those papers cite it and it matches a fixed wording filter ([citation_search_2026-12-24.md](search/citation_search_2026-12-24.md)). Claude screened 237 new records under manual v1.5: 76 kept, 133 excluded, 19 passed to the reviewer and 9 theses set aside. The 119 missed known studies were added at the same time. The reviewer sent all 48 undecided papers from both groups to full text as a group, not one by one. After duplicates, 210 new papers were added.
 
-**Wider human search (done, 24 December).** A second Web of Science string targets wording the first human searches lacked, such as embedded shot, culling, foragers and baited hooks ([string](search_strings_final/human_wider_2026-12-24_wos.txt)).
+**Wider human search (done, 24 December).** A second Web of Science string targets wording the first human searches lacked, such as embedded shot, culling, foragers and baited hooks ([string](search/final/human_wider_2026-12-24_wos.txt)).
 
 | Step | Records |
 | :-- | --: |
@@ -179,7 +179,7 @@ Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extr
 
 **Screening software.** ASReview LAB 3.0.8, one project per module, TF-IDF features, support vector machine, most-likely-relevant first, balanced sampling. Stop after 100 irrelevant in a row.
 
-**Search strings and dates.** [search_strings.md](search_strings.md), [search_strings_final](search_strings_final/README.md), [search_runs_2026-12-15.md](search_runs_2026-12-15.md) and [citation_search_2026-12-24.md](citation_search_2026-12-24.md).
+**Search strings and dates.** [search_strings.md](search/search_strings.md), [search_strings_final](search/final/README.md), [search_runs_2026-12-15.md](search/search_runs_2026-12-15.md) and [citation_search_2026-12-24.md](search/citation_search_2026-12-24.md).
 
 **Records kept outside this repository.** The ASReview databases (label, time and note for each record), the list behind the table in section 2, the sample keys, the known-papers list with its results, the decisions for the wider search and the reference lists, and the full-text decisions. They show screening decisions, so they stay private until the blind checks are finished. They should be archived with the thesis.
 

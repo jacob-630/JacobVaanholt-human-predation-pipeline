@@ -1,28 +1,8 @@
-# Core Data Science
+# Packages used by the scripts in src/. ASReview LAB runs in its own environment (see README).
+
+# Tables of records
 pandas
-numpy
 
-# AI & Agents (LangChain, CrewAI, Anthropic)
-langchain
-langchain-openai
-langchain-anthropic
-crewai
-openai
-
-# PDF Parsing & Extraction
-pypdf2
+# Reading PDFs
 pymupdf
 pymupdf4llm
-unstructured
-
-# Database
-sqlalchemy
-
-# Screening & Visualization
-asreview
-matplotlib
-seaborn
-
-# Utilities
-python-dotenv
-ipykernel
