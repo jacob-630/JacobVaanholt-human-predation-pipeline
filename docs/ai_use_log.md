@@ -2,7 +2,7 @@
 
 Started 24 December 2026. This is the dated record of what Claude (an AI model made by Anthropic) did in this review, how its work was checked, and what a reader needs to repeat it. Add new entries at the end of section 6. Do not rewrite old ones.
 
-**Counts here are as of 24 December 2026.** They can still change: ten records without an abstract from the original searches are waiting for a human decision, and the outside check may bring papers back.
+**The counts of human input are as of 26 December 2026, and the rest as of 24 December.** They can still change, because the outside check may bring papers back.
 
 "The reviewer" is the one human reviewer on the project.
 
@@ -21,11 +21,11 @@ Started 24 December 2026. This is the dated record of what Claude (an AI model m
 
 | | Records screened | Individually seen by the reviewer | Kept | Kept, seen by the reviewer |
 | :-- | --: | --: | --: | --: |
-| Original searches (four ASReview sets) | 4,598 | **603 (13.1%)** | 912 | 253 (27.7%) |
+| Original searches (four ASReview sets) | 4,598 | **613 (13.3%)** | 912 | 253 (27.7%) |
 | Wider human search, 24 Dec | 776 | 82 (10.6%) | 39 | 10 (25.6%) |
-| **All database searches** | **5,374** | **685 (12.7%)** | **951** | **263 (27.7%)** |
+| **All database searches** | **5,374** | **695 (12.9%)** | **951** | **263 (27.7%)** |
 
-**The last 82 are confirmation, not a blind check.** They are the 78 records with no abstract and the 4 unclear ones. The reviewer approved Claude's suggested split as a group, then answered each title, and every answer matched the split. The answers were saved within about two minutes, mostly on titles that were plainly off topic. They say nothing about Claude's accuracy. Claude alone decided the other 694.
+**The 82 from the wider search are confirmation, not a blind check.** They are the 78 records with no abstract and the 4 unclear ones. The reviewer approved Claude's suggested split as a group, then answered each title, and every answer matched the split. The answers were saved within about two minutes, mostly on titles that were plainly off topic. They say nothing about Claude's accuracy. Claude alone decided the other 694.
 
 Papers from reference lists and from the known-papers list are not in this table (section 5).
 
@@ -39,9 +39,10 @@ Papers from reference lists and from the known-papers list are not in this table
 | Paper was in a list the reviewer went through | 112 | 2.4% | 51 | 5.6% |
 | Judged blind by the reviewer in a practice set | 30 | 0.7% | 4 | 0.4% |
 | Covered by a group question without titles, looked up by the reviewer | 28 | 0.6% | 11 | 1.2% |
-| **Individually seen by the reviewer** | **603** | **13.1%** | **253** | **27.7%** |
+| No abstract, labelled by Claude alone, then judged by the reviewer on 26 December (section 7) | 10 | 0.2% | 0 | 0.0% |
+| **Individually seen by the reviewer** | **613** | **13.3%** | **253** | **27.7%** |
 | Changed or confirmed only through a rule the reviewer approved | 478 | 10.4% | 112 | 12.3% |
-| Claude alone, applying the written rules | 3,516 | 76.5% | 547 | 60.0% |
+| Claude alone, applying the written rules | 3,506 | 76.3% | 547 | 60.0% |
 | Source not recorded | 1 | 0.0% | 0 | 0.0% |
 
 The list and group-question rows rest on the reviewer's own account that each paper in those batches was looked at. The reviewer answered about 180 questions during screening. Another 1,415 records were never screened because the stopping rule was met, and 4 were hidden by ASReview as duplicates (section 9).
@@ -139,10 +140,11 @@ Limits: both steps were designed after seeing which known studies had been misse
 | 24 Dec | Full-text list checked by Claude for retractions, corrections and duplicates, from bibliographic details only. No retractions found, six papers with corrections, 107 papers could not be checked. Three papers listed twice were merged at the reviewer's request, leaving 1,168 |
 | 24 Dec | Protocol rewritten as version 2.0 and a first analysis plan drafted, both by Claude. This was after screening and before the main extraction. The analysis plan is a proposal for the reviewer and supervisor to settle |
 | 24 Dec | Outside check: two entries replaced before anyone was sent a set, and the key fingerprint updated (section 5) |
+| 26 Dec | The reviewer judged the 10 records without an abstract that Claude had labelled alone. Nine answers matched the label. The tenth was changed after discussion, so no label changed (section 7). Human input is now 613 of 4,598 records, up from 603 |
 
 ## 7. Where practice differed from the written plan
 
-- **Records without an abstract.** Rule 31 says AI never decides them. Claude labelled 10 on its own, all as irrelevant: nine from a source it found online, one because it was a correction notice. The methods must not say that every such record went to a person.
+- **Records without an abstract.** Rule 31 says AI never decides them. Claude labelled 10 on its own, all as irrelevant: nine from a source it found online, one because it was a correction notice. The reviewer judged all 10 on 26 December, after screening had ended, from what could be found online about each. Nine answers were irrelevant, the same as the label. The reviewer first marked the correction notice (HT 33) relevant, not realising that it only corrects a paper already included (HT 89), and then chose to leave it out. No label changed. The methods must not say that every such record went to a person before it was labelled.
 - **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. The reviewer's account, given on 24 December after screening had ended, is that every borderline exclusion Claude listed in its batch summaries was inspected and confirmed, and that roughly another 3% of the other abstracts were checked at random (the reviewer's own conservative estimate). These checks were not logged when they were made, so the records, the exact number and any disagreements are not known. The reviewer could see Claude's decisions, so they were not blind. They are not included in the counts in section 2.
 - **Calibration.** Manual section 12 asks for about 50 records screened independently by both reviewers, with kappa, before a second reviewer works alone. No record shows this was done before Claude began. The 25-record pilot was not independent.
 - **Rule changes during screening.** Rules were added as cases came up. Labels were rechecked for rule 41, and early exclusions were compared with later rules on 22 December. Changes are dated in manual section 14.
