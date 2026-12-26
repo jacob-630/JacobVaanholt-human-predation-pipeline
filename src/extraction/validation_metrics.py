@@ -23,6 +23,7 @@ from pathlib import Path
 
 
 def pair_key(r: dict) -> tuple:
+    """What makes two rows the same result: family, stages, and tries (or value without tries)."""
     anchor = r.get("n_tries") if r.get("n_tries") is not None else r.get("value_reported")
     anchor = None if anchor is None else round(float(anchor), 2)
     # blanks normalised: the form stores None where Claude passes write ""
@@ -30,13 +31,16 @@ def pair_key(r: dict) -> tuple:
 
 
 def nums(r: dict) -> tuple:
+    """The three numbers of a row, rounded, for the exact comparison."""
     def f(x):
+        """Round to two decimals, keeping missing values."""
         return None if x is None else round(float(x), 2)
 
     return (f(r.get("n_tries")), f(r.get("n_success")), f(r.get("value_reported")))
 
 
 def score(pairs, families=None):
+    """Pair reference rows with Claude's rows and count hits, misses, extras and wrong numbers."""
     ref_n = claude_n = matched = exact = 0
     misses, extras, wrong, gear = [], [], [], [0, 0]
     for rid, ref, cl in pairs:
@@ -50,6 +54,7 @@ def score(pairs, families=None):
             if m is None:
                 misses.append(f"{rid} {r.get('row_id')} {pair_key(r)} {r.get('group')!r}")
                 continue
+            # Each Claude row can be used once, so one row can't count as two hits.
             pool.remove(m)
             matched += 1
             if r.get("gear_mode") and m.get("gear_mode"):
@@ -59,6 +64,7 @@ def score(pairs, families=None):
                 exact += 1
             else:
                 wrong.append(f"{rid} {r.get('row_id')}: reference {nums(r)} vs Claude {nums(m)}")
+        # Whatever is left has no partner in the reference.
         extras += [f"{rid} {c.get('row_id')} {pair_key(c)} {c.get('group')!r}" for c in pool]
     pct = lambda a, b: f"{100 * a / b:.1f}%" if b else "n/a"
     return dict(ref_rows=ref_n, claude_rows=claude_n, recall=pct(matched, ref_n), precision=pct(matched, claude_n),
@@ -67,6 +73,7 @@ def score(pairs, families=None):
 
 
 def main() -> int:
+    """Score every paper that has a reference file and print the results."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--claude-dir", required=True)
     ap.add_argument("--reference-dir", required=True)

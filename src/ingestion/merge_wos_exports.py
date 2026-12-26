@@ -26,6 +26,8 @@ import re
 import pandas as pd
 
 MODULES = ["HT", "HA", "NT", "NA"]  # priority order for assigning a screening project
+# Web of Science field codes: UT record id, DI DOI, TI title, AB abstract, AU authors, PY year,
+# SO journal, DE author keywords, ID Keywords Plus, WC subject category, DT type, LA language
 KEEP = ["UT", "DI", "TI", "AB", "AU", "PY", "SO", "DE", "ID", "WC", "DT", "LA"]
 
 
@@ -44,14 +46,17 @@ def read_wos(path):
 
 
 def norm_title(t):
+    """Title reduced to lower-case letters and digits, so punctuation and spacing can't hide a match."""
     return re.sub(r"[^a-z0-9]", "", (t or "").lower())
 
 
 def norm_doi(d):
+    """DOI in lower case and without the https://doi.org/ prefix."""
     return (d or "").strip().lower().replace("https://doi.org/", "")
 
 
 def main():
+    """Read every export, link duplicates, and write one CSV of all records and one per module."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="screening")
@@ -80,6 +85,7 @@ def main():
 
     all_rows = pd.concat(frames, ignore_index=True)
     all_rows["doi_n"] = all_rows["DI"].map(norm_doi)
+    # The year is part of the title key: the same title in another year may be another paper.
     all_rows["title_n"] = all_rows["TI"].map(norm_title) + all_rows["PY"].fillna("")
 
     # Same paper = same UT, else same DOI, else same normalised title + year.
@@ -102,9 +108,11 @@ def main():
 
     mods = (all_rows.groupby("key")["module"]
             .agg(lambda x: "|".join(sorted(set(x), key=MODULES.index))))
+    # The first copy is kept, so a paper found by several modules keeps the text of the first in MODULES.
     merged = all_rows.drop_duplicates("key").set_index("key")
     merged["modules"] = mods
     merged["n_modules"] = merged["modules"].str.count(r"\|") + 1
+    # Each paper is screened once, in the first module (in MODULES order) that found it.
     merged["screen_project"] = merged["modules"].map(
         lambda s: next(m for m in MODULES if m in s.split("|")))
     merged["no_abstract"] = (merged["AB"].str.strip() == "").astype(int)

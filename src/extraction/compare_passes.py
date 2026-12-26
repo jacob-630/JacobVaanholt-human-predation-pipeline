@@ -1,4 +1,4 @@
-"""Compare two independent extraction passes of the same paper (docs/extraction_manual.md, section 7).
+"""Compare two independent extraction passes of the same paper (docs/extraction_manual.md, section 8).
 
 Usage:
     python src/extraction/compare_passes.py data/interim/extraction/HT_0123.passA.json data/interim/extraction/HT_0123.passB.json
@@ -23,21 +23,26 @@ YEAR = re.compile(r"\b(1[89]\d\d|20\d\d)\b")
 
 
 def blank(x):
+    """Treat an empty string or list as missing, so "" and None count as the same answer."""
     return None if x in ("", [], None) else x
 
 
 def num(x):
+    """Number as a decimal, or None if missing."""
     return None if x is None else float(x)
 
 
 def close(x, y, rel=0.01, abs_=0.051) -> bool:
+    """True if x and y are equal apart from rounding, or both missing."""
     if x is None or y is None:
         return x is None and y is None
     return abs(x - y) <= max(abs_, rel * max(abs(x), abs(y)))
 
 
 def exact_key(r: dict) -> tuple:
+    """The numbers that identify a row. Two rows with the same key are the same result."""
     def rnd(x):
+        """Round to two decimals, keeping missing values."""
         return None if x is None else round(float(x), 2)
     return (r.get("family"), rnd(r.get("n_tries")), rnd(r.get("n_success")), rnd(r.get("value_reported")))
 
@@ -72,6 +77,7 @@ def loose_match(ra: dict, rb: dict) -> bool:
 
 
 def key_flags(r: dict) -> set[str]:
+    """The flags of a row that matter for the analysis, in a standard wording."""
     out = set()
     for f in r.get("flags", []) or []:
         fl = f.lower()
@@ -84,6 +90,7 @@ def key_flags(r: dict) -> set[str]:
 
 
 def compare(a: dict, b: dict, stats: dict | None = None) -> list[str]:
+    """Pair the rows of two passes and list every difference. Adds to the totals in stats, if given."""
     out = []
     st = stats if stats is not None else {}
     for k in ("exact", "loose", "only_a", "only_b", "material", "pw_a", "pw_b", "pw_matched"):
@@ -96,6 +103,7 @@ def compare(a: dict, b: dict, stats: dict | None = None) -> list[str]:
     st["pw_a"] += sum(r.get("family") in ("P", "W") for r in rows_a)
     st["pw_b"] += sum(r.get("family") in ("P", "W") for r in rows_b)
     pairs = []
+    # Exact matches are paired first, so a loose match can't take a row that has an exact partner.
     for how, test in (("exact", lambda x, y: exact_key(x) == exact_key(y)), ("loose", loose_match)):
         for ra in list(rows_a):
             # Prefer a partner whose group mentions the same years, so per-year rows pair correctly.
@@ -130,10 +138,12 @@ def compare(a: dict, b: dict, stats: dict | None = None) -> list[str]:
         if ya and yb and ya != yb:
             out.append(f"{tag} same numbers but different years: A={ra.get('group')!r} B={rb.get('group')!r}")
             st["material"] += 1
+        # Wording may differ between passes. Only flags that change the analysis are compared.
         fa, fb = key_flags(ra), key_flags(rb)
         if fa != fb:
             out.append(f"{tag} analysis flags differ: A only {sorted(fa - fb)}, B only {sorted(fb - fa)}")
             st["material"] += 1
+    # Rows left without a partner: one pass may have missed them.
     for ra in rows_a:
         out.append(f"only in A: {ra.get('row_id')} {exact_key(ra)} {ra.get('group')!r}")
         st["only_a"] += 1
@@ -146,6 +156,7 @@ def compare(a: dict, b: dict, stats: dict | None = None) -> list[str]:
 def compare_dirs(da: Path, db: Path) -> int:
     """Compare every record in two folders (matched on record_id) and print totals."""
     def load(d):
+        """All records in a folder, by record_id."""
         out = {}
         for j in sorted(d.glob("*.json")):
             rec = json.loads(j.read_text())
@@ -171,6 +182,7 @@ def compare_dirs(da: Path, db: Path) -> int:
 
 
 def main() -> int:
+    """Compare two files, or two folders with --dirs."""
     if len(sys.argv) == 4 and sys.argv[1] == "--dirs":
         return compare_dirs(Path(sys.argv[2]), Path(sys.argv[3]))
     if len(sys.argv) != 3:

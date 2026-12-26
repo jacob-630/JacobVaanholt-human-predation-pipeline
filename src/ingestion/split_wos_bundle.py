@@ -20,6 +20,7 @@ MARK = "#####FILE: "
 
 
 def main():
+    """Cut the bundle at its marker lines and write each section to its own file."""
     ap = argparse.ArgumentParser()
     ap.add_argument("bundle")
     ap.add_argument("--out", default="data/raw/WoS")
@@ -40,12 +41,14 @@ def main():
         raise SystemExit("No '#####FILE:' markers found.")
 
     for name, lines in sections:
+        # Never write outside the output folder, whatever the marker line says.
         if ".." in name or os.path.isabs(name):
             raise SystemExit(f"Refusing unsafe path: {name}")
         path = os.path.join(args.out, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="") as fh:
             fh.writelines(lines)
+        # The first line holds the column names, so it is not counted.
         n = sum(1 for l in lines[1:] if l.strip())
         print(f"{path}: {n} records")
 

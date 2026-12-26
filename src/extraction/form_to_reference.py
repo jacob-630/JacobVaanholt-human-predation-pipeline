@@ -24,11 +24,13 @@ OUTCOMES = {"main", "rates", "context", "exclude"}
 
 
 def to_num(x):
+    """Turn a typed answer into a number. Returns (number, None), or (None, the text) if it isn't one."""
     if x is None or isinstance(x, (int, float)) and not isinstance(x, bool):
         return x, None
     s = str(x).strip().replace("\u2212", "-").rstrip("%").strip()
     if not s:
         return None, None
+    # "1,076" is a thousand. Any other comma is read as a decimal comma ("13,4").
     s2 = s.replace(",", "") if re.fullmatch(r"-?\d{1,3}(,\d{3})+(\.\d+)?", s) else s.replace(",", ".")
     try:
         v = float(s2)
@@ -38,6 +40,7 @@ def to_num(x):
 
 
 def load(path: Path) -> list[dict]:
+    """Read the form's answers in any of the accepted shapes, as a list of answers."""
     text = path.read_text()
     try:
         data = json.loads(text)
@@ -46,6 +49,7 @@ def load(path: Path) -> list[dict]:
         items = [json.loads(line) for line in text.splitlines() if line.strip()]
     out = []
     for it in items:
+        # Exported documents hold the answers under "data", with the record_id as their id.
         d = it.get("data", it) if isinstance(it, dict) else {}
         if "code" not in d and isinstance(it, dict) and it.get("id"):
             d = {**d, "code": it["id"]}
@@ -54,6 +58,7 @@ def load(path: Path) -> list[dict]:
 
 
 def convert(ans: dict) -> tuple[dict, list[str]]:
+    """One paper's answers as a reference record, with a list of things for a person to look at."""
     rid, warn = ans.get("code"), []
     rows = []
     for i, r in enumerate(ans.get("rows") or [], 1):
@@ -90,6 +95,7 @@ def convert(ans: dict) -> tuple[dict, list[str]]:
 
 
 def main() -> int:
+    """Write a reference file for each paper and print what needs a look."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("answers")
     ap.add_argument("--out", required=True)
