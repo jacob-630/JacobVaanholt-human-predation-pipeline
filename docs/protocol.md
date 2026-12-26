@@ -66,7 +66,7 @@ The natural-predator strings were not widened, and the 49% test was not repeated
 
 **Check against an earlier list (26 December).** The final records were compared with 40 studies on a list compiled earlier in the research group. The original searches had found 20 and the later additions 6. Of the 14 not found, nine fit the inclusion rules and were added to the full-text list, two await a ruling and three fall outside the rules. This is not an independent test, because the search strings were partly built from the same list.
 
-**Gap for the wounding question.** Six of those nine report scars or injuries on live prey, which rule 25 of the manual includes. The final natural-predator strings contain no words for bites, scars or wounds. An earlier version did, and the clause was dropped on 3 December when the strings were limited to prey that humans hunt. An extra search for injury studies has been [drafted](search_strings_final/README.md) and has not been run.
+**Gap for the wounding question.** Six of those nine report scars or injuries on live prey, which rule 25 of the manual includes. The final natural-predator strings contain no words for bites, scars or wounds. An earlier version did, and the clause was dropped on 3 December when the strings were limited to prey that humans hunt. An extra search for injury studies was [run on 26 December](search_strings_final/README.md). It returned 618 unique records, 539 of them new, which have not been screened yet.
 
 ## 5. Title and abstract screening
 
@@ -113,7 +113,7 @@ See the [analysis plan](analysis_plan.md). It is a draft proposal with open deci
 
 - There is one human reviewer, and most screening decisions were made by Claude alone.
 - The original searches found about half of the known studies tested. The additions help, but by how much was not measured on new studies.
-- The natural-predator searches had no words for scars or wounds, so studies of injured prey are under-represented unless the drafted injury search is run.
+- The natural-predator searches had no words for scars or wounds, and the injury search that covers them was added after screening, once the gap was known.
 - Only one database was searched, and records with no English abstract may have been missed.
 - Several rules were set or changed after screening had started.
 - Trained hunting dogs that make the kill themselves were excluded. That line is debatable.
