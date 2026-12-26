@@ -66,7 +66,7 @@ The natural-predator strings were not widened, and the 49% test was not repeated
 
 **Check against an earlier list (26 December).** The final records were compared with 40 studies on a list compiled earlier in the research group. The original searches had found 20 and the later additions 6. Of the 14 not found, nine fit the inclusion rules and were added to the full-text list, two await a ruling and three fall outside the rules. This is not an independent test, because the search strings were partly built from the same list.
 
-**Gap for the wounding question.** Six of those nine report scars or injuries on live prey, which rule 25 of the manual includes. The final natural-predator strings contain no words for bites, scars or wounds. An earlier version did, and the clause was dropped on 3 December when the strings were limited to prey that humans hunt. An extra search for injury studies was [run on 26 December](search_strings_final/README.md). It returned 618 unique records, 539 of them new. After title and abstract screening 87 were kept, 450 were excluded and 2 await a human decision.
+**Gap for the wounding question.** Six of those nine report scars or injuries on live prey, which rule 25 of the manual includes. The final natural-predator strings contain no words for bites, scars or wounds. An earlier version did, and the clause was dropped on 3 December when the strings were limited to prey that humans hunt. An extra search for injury studies was [run on 26 December](search_strings_final/README.md). It returned 618 unique records, 539 of them new. After title and abstract screening 88 were kept and 451 were excluded.
 
 ## 5. Title and abstract screening
 
@@ -78,7 +78,7 @@ The natural-predator strings were not widened, and the 49% test was not repeated
 
 ## 6. Full-text screening
 
-**1,266 papers** went forward: 911 from the original searches, 268 from the later additions and 87 from the injury search. This is after three papers that were listed twice, in a Russian journal and its English edition, were merged.
+**1,267 papers** went forward: 911 from the original searches, 268 from the later additions and 88 from the injury search. This is after three papers that were listed twice, in a Russian journal and its English edition, were merged.
 
 - Every paper is checked again against the same rules. The reason for each exclusion is recorded.
 - The reviewer judges a random 25% of the papers without seeing Claude's decision, plus every unclear paper.

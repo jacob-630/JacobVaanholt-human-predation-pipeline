@@ -14,9 +14,9 @@ Honours project, University of Victoria. Supervisor: Prof. Chris Darimont.
 
 | Step | Status |
 | :-- | :-- |
-| Searches (Web of Science, four modules, plus later additions) | Done. An extra search for injury studies was added on 26 December and is screened, with two papers awaiting a human decision |
+| Searches (Web of Science, four modules, plus later additions) | Done. An extra search for injury studies was added on 26 December and is screened |
 | Title and abstract screening | Every record found has been screened. An outside check is outstanding |
-| Full texts | Under way. 1,266 papers on the list |
+| Full texts | Under way. 1,267 papers on the list |
 | Data extraction | Tested. The main run has not started |
 | Analysis | [Draft proposal](docs/analysis_plan.md), not agreed yet |
 
