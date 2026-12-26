@@ -21,15 +21,18 @@ Started 24 December 2026. This is the dated record of what Claude (an AI model m
 
 | | Records screened | Individually seen by the reviewer | Kept | Kept, seen by the reviewer |
 | :-- | --: | --: | --: | --: |
-| Original searches (four ASReview sets) | 4,598 | **613 (13.3%)** | 912 | 253 (27.7%) |
+| Original searches, screened in ASReview | 4,598 | **613 (13.3%)** | 912 | 253 (27.7%) |
+| Original searches, records ASReview never reached, 26 Dec | 1,419 | 65 (4.6%) | 2 | 2 |
 | Wider human search, 24 Dec | 776 | 82 (10.6%) | 39 | 10 (25.6%) |
-| **All database searches** | **5,374** | **695 (12.9%)** | **951** | **263 (27.7%)** |
+| **All database searches** | **6,793** | **760 (11.2%)** | **953** | **265 (27.8%)** |
+
+**The 1,419 records ASReview never reached** were screened outside it on 26 December (section 9). Of these, 53 have no abstract and had been ruled out by the reviewer on 22 December. Claude read the other 1,366. The reviewer decided two of them, and both were kept. The reviewer also checked the 10 closest exclusions Claude had listed, with its reasons, and agreed with all 10. That is confirmation, not a blind check. Claude alone excluded the other 1,354.
 
 **The 82 from the wider search are confirmation, not a blind check.** They are the 78 records with no abstract and the 4 unclear ones. The reviewer approved Claude's suggested split as a group, then answered each title, and every answer matched the split. The answers were saved within about two minutes, mostly on titles that were plainly off topic. They say nothing about Claude's accuracy. Claude alone decided the other 694.
 
 Papers from reference lists and from the known-papers list are not in this table (section 5).
 
-**Original searches in detail.** Each labelled record is counted once, in the strongest category that applies.
+**Records screened in ASReview, in detail.** Each labelled record is counted once, in the strongest category that applies.
 
 | How the decision was made | Records | % of 4,598 | Included | % of 912 |
 | :-- | --: | --: | --: | --: |
@@ -45,7 +48,7 @@ Papers from reference lists and from the known-papers list are not in this table
 | Claude alone, applying the written rules | 3,506 | 76.3% | 547 | 60.0% |
 | Source not recorded | 1 | 0.0% | 0 | 0.0% |
 
-The list and group-question rows rest on the reviewer's own account that each paper in those batches was looked at. The reviewer answered about 180 questions during screening. Another 1,415 records were never screened because the stopping rule was met, and 4 were hidden by ASReview as duplicates (section 9).
+The list and group-question rows rest on the reviewer's own account that each paper in those batches was looked at. The reviewer answered about 180 questions during screening. The 1,415 records left when the stopping rule was met, and the 4 hidden by ASReview as duplicates, are not in this table.
 
 The reviewer also spot-checked Claude's decisions during screening. Those checks were not logged, so they are not in these tables (section 7).
 
@@ -61,6 +64,8 @@ The reviewer also spot-checked Claude's decisions during screening. Those checks
 | 145 random unscreened records | 22 Dec | No clear miss | No. Read by Claude |
 | 371 random exclusions | 22 Dec | 3 changed (0.8%) | No. Read by Claude |
 | Spot checks by the reviewer | 18 to 22 Dec | Borderline exclusions confirmed, plus roughly 3% of other abstracts, by the reviewer's own conservative estimate. Not logged (section 7) | Partly. The reviewer could see Claude's labels |
+| All records left after the stopping rule | 26 Dec | 2 of 1,419 kept (section 9) | No. Abstracts read by Claude |
+| Second read of those exclusions: 70 at random, the borderline ones, and 76 that mention success, kills or wounding | 26 Dec | None changed | No. Read by Claude in the same session |
 | Two blind practice sets | 24 Dec | 22 of 30 matched (section 4) | Yes, but small and not a counted check |
 | Known-papers test | 24 Dec | 59 of 62 kept (section 5) | Partly. Reviews chose the studies, but Claude built the list |
 | Outside reader | Planned | **Not done.** No reader found yet (section 5) | Yes |
@@ -112,7 +117,7 @@ Limits: 62 is below the 100 or so the method's authors suggest, only 18 of the 6
 
 Claude read every title and about 250 abstracts. The other abstracts were only searched for key words, because the titles were plainly off topic.
 
-**Papers going to full text: 1,171, then 1,168 after three duplicates were merged (section 9).** The 1,171 is 921 from before, 210 from the reference lists and the known-papers list, 39 from the wider search, and 1 found earlier through a reference list and screened on 24 December. In the flow diagram, the wider search counts as a database search and the reference-list and known-papers additions count as other methods.
+**Papers going to full text on 24 December: 1,171, then 1,168 after three duplicates were merged. Section 9 has the current total.** The 1,171 is 921 from before, 210 from the reference lists and the known-papers list, 39 from the wider search, and 1 found earlier through a reference list and screened on 24 December. In the flow diagram, the wider search counts as a database search and the reference-list and known-papers additions count as other methods.
 
 Limits: both steps were designed after seeing which known studies had been missed. The reference step alone would have found 47 of the 119, raising the share found from 49% to 69%, and the wider string returns 20 of the 34 missed human studies. Both figures are therefore optimistic. The test was not repeated on new studies. The natural-predator strings were not widened. The checks in section 3 cover the original searches only, so no independent check covers the exclusions made in these two steps.
 
@@ -141,11 +146,13 @@ Limits: both steps were designed after seeing which known studies had been misse
 | 24 Dec | Protocol rewritten as version 2.0 and a first analysis plan drafted, both by Claude. This was after screening and before the main extraction. The analysis plan is a proposal for the reviewer and supervisor to settle |
 | 24 Dec | Outside check: two entries replaced before anyone was sent a set, and the key fingerprint updated (section 5) |
 | 26 Dec | The reviewer judged the 10 records without an abstract that Claude had labelled alone. Nine answers matched the label. The tenth was changed after discussion, so no label changed (section 7). Human input is now 613 of 4,598 records, up from 603 |
+| 26 Dec | All 1,419 records from the original searches without a label were screened on title and abstract, at the reviewer's request, after the library confirmed that Web of Science exports may be used with AI. Two were kept by the reviewer's decision: HT 1111 (embedded shotgun pellets in live eiders, a small sample) and NA 1082 (capture success of largemouth bass in two wetlands; full text must show whether the fish were enclosed). The reviewer checked the 10 closest exclusions and agreed that all stay out: HT 353, 648, 903 and 1083, HA 29 and 65, NT 391, 892 and 1193, and NA 71. Every record from the original searches has now been screened |
 
 ## 7. Where practice differed from the written plan
 
 - **Records without an abstract.** Rule 31 says AI never decides them. Claude labelled 10 on its own, all as irrelevant: nine from a source it found online, one because it was a correction notice. The reviewer judged all 10 on 26 December, after screening had ended, from what could be found online about each. Nine answers were irrelevant, the same as the label. The reviewer first marked the correction notice (HT 33) relevant, not realising that it only corrects a paper already included (HT 89), and then chose to leave it out. No label changed. The methods must not say that every such record went to a person before it was labelled.
 - **Spot checks.** Manual section 11 says a person spot-checks every batch and reviews each borderline exclusion. The reviewer's account, given on 24 December after screening had ended, is that every borderline exclusion Claude listed in its batch summaries was inspected and confirmed, and that roughly another 3% of the other abstracts were checked at random (the reviewer's own conservative estimate). These checks were not logged when they were made, so the records, the exact number and any disagreements are not known. The reviewer could see Claude's decisions, so they were not blind. They are not included in the counts in section 2.
+- **Stopping rule.** Screening stopped after 100 irrelevant records in a row in each module, as planned. On 26 December the records left over were screened as well, so the final set does not depend on the stopping rule. This was decided after screening had ended. The labels were kept outside ASReview.
 - **Calibration.** Manual section 12 asks for about 50 records screened independently by both reviewers, with kappa, before a second reviewer works alone. No record shows this was done before Claude began. The 25-record pilot was not independent.
 - **Rule changes during screening.** Rules were added as cases came up. Labels were rechecked for rule 41, and early exclusions were compared with later rules on 22 December. Changes are dated in manual section 14.
 
@@ -162,6 +169,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | Checks after stopping | 22 Dec | Opus 5.6 from 20:26 at the latest; earlier checks not known | Session usage records and commits |
 | Extraction tests | 20 to 22 Dec | Opus 5.5 and 5.6 | Model name saved in each 22 December output file; commits |
 | Full-text screening, known-papers test, reference-list step, wider search, outside check set-up, this log | 24 Dec | Opus 5.6 | Session records |
+| Records left after the stopping rule | 26 Dec | Opus 5.6 | Session records |
 
 Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extraction run, the exact name is saved with every pass.
 
@@ -191,13 +199,15 @@ Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extr
 | Duplicates inside a module, removed | 5 | 1 | 2 | 2 | 10 |
 | Already in an earlier module, removed | 0 | 4 | 119 | 33 | 156 |
 | **Unique records loaded into ASReview** | **2,071** | **1,482** | **1,291** | **1,173** | **6,017** |
-| Hidden by ASReview as duplicates, never labelled | 4 | 0 | 0 | 0 | 4 |
-| Never screened (stopping rule met) | 571 | 152 | 291 | 401 | 1,415 |
-| **Screened, starting labels included** | **1,496** | **1,330** | **1,000** | **772** | **4,598** |
-| Excluded | 1,143 | 1,170 | 733 | 640 | 3,686 |
-| **Kept for full text** | **353** | **160** | **267** | **132** | **912** |
+| Screened in ASReview, starting labels included | 1,496 | 1,330 | 1,000 | 772 | 4,598 |
+| Screened on 26 December, after the stopping rule | 575 | 152 | 291 | 401 | 1,419 |
+| **Screened in total** | **2,071** | **1,482** | **1,291** | **1,173** | **6,017** |
+| Excluded | 1,717 | 1,322 | 1,024 | 1,040 | 5,103 |
+| **Kept for full text** | **354** | **160** | **267** | **133** | **914** |
 
-**The 4 hidden records.** ASReview hides a record whose title and abstract match another record. It flagged 7. Four (HT 1937, 1959, 1960 and 2017) are book reviews with no abstract, with the same title as another review of the same book. They and their matches were never reached. They were found by the search because of an author's name, Broadhead, and are off topic. The other 3 (HT 1571, HT 1696 and HA 1004) were given the same label as their match, all irrelevant, so they are counted as screened.
+**The 1,419 records screened on 26 December** are the 1,415 left when the stopping rule was met and the 4 that ASReview hid. Of the 1,366 with an abstract, two were kept. The other 1,364 were excluded: 461 were off topic, 447 had no success, loss or kill data, and 456 failed another rule, mostly laboratory studies, rates measured on the prey side and models. The 53 without an abstract had been ruled out by the reviewer on 22 December.
+
+**The 4 hidden records.** ASReview hides a record whose title and abstract match another record. It flagged 7. Four (HT 1937, 1959, 1960 and 2017) are book reviews with no abstract, with the same title as another review of the same book. ASReview never reached them or their matches. The reviewer ruled out all 4 on 22 December. They were found by the search because of an author's name, Broadhead, and are off topic. The other 3 (HT 1571, HT 1696 and HA 1004) were given the same label as their match, all irrelevant, so they are counted as screened.
 
 **Later additions** (24 December unless stated)
 
@@ -209,9 +219,9 @@ Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extr
 | Held-back known studies, missed by the searches, 22 December (other methods) | Added by human decision | – | 9 |
 | Found through one paper's reference list on 21 December (other methods) | A journal article and a book | 2 | 1 |
 
-**Papers going to full text: 1,171** = 912 + 39 + 92 + 118 + 9 + 1. **After duplicate reports were merged: 1,168.**
+**Papers going to full text: 1,173** = 914 + 39 + 92 + 118 + 9 + 1. **After duplicate reports were merged: 1,170.**
 
-- Three articles were on the list twice, once in a Russian journal and once in its English edition. The English editions were kept: NT 614 went into NT 626, NT 1161 into NT 1167, and NT 1172 into NT 225. All came from the original searches, so 909 of the 1,168 come from there and 259 from later additions. The duplicates were found after screening, so the screening counts above stay as they are. The flow diagram needs a line before full-text retrieval: "3 records removed as duplicate reports".
+- Three articles were on the list twice, once in a Russian journal and once in its English edition. The English editions were kept: NT 614 went into NT 626, NT 1161 into NT 1167, and NT 1172 into NT 225. All came from the original searches, so 911 of the 1,170 come from there and 259 from later additions. The duplicates were found after screening, so the screening counts above stay as they are. The flow diagram needs a line before full-text retrieval: "3 records removed as duplicate reports".
 
 - The reference-list step kept 76 and passed 19 to the reviewer, who sent them all to full text. That makes 95. One was already in the additions file, and two turned out to be HA 393 and HT 1955, which leaves 92.
 - The known-papers list is not a normal screening step. Its papers had already been judged to fit the rules, so all were kept.
