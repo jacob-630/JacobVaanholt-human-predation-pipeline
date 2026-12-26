@@ -25,4 +25,4 @@ Older commits, pull requests and notes use the old paths.
 
 ## Files removed on 26 December 2026
 
-These were October 2026 prototypes and leftovers: `system_test.py`, `test_uvic_ai.py`, `src/utils/`, `src/phases/`, `src/ingestion/metadata_extractor.py`, `clean_data.csv` (made-up test records), `synergy_cache.sqlite` and `docs/.Rhistory`. They can still be read in the version tagged `before-tidy-2026-12-26`.
+These were October 2026 prototypes and leftovers: `system_test.py`, `test_uvic_ai.py`, `src/utils/`, `src/phases/`, `src/ingestion/metadata_extractor.py`, `clean_data.csv` (made-up test records), `synergy_cache.sqlite` and `docs/.Rhistory`. They can still be read in the [version before the tidy](https://github.com/jacob-630/jacobvaanholt-human-predation-pipeline/tree/c01a580) (commit `c01a580`).
