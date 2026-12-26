@@ -10,13 +10,13 @@ Honours project, University of Victoria. Supervisor: Prof. Chris Darimont.
 2. At which stages of a hunt (encounter, approach, attack, kill, loss) do they differ most?
 3. How often is prey hit or caught but then lost, and how does this compare between predators?
 
-## Status, 24 December 2026
+## Status, 26 December 2026
 
 | Step | Status |
 | :-- | :-- |
 | Searches (Web of Science, four modules, plus later additions) | Done |
-| Title and abstract screening | Stopping rule reached in all four modules. Ten records and an outside check are outstanding |
-| Full texts | Under way. 1,168 papers on the list |
+| Title and abstract screening | Every record found has been screened. One record is waiting for human review, and an outside check is outstanding |
+| Full texts | Under way. 1,169 papers on the list |
 | Data extraction | Tested. The main run has not started |
 | Analysis | [Draft proposal](docs/analysis_plan.md), not agreed yet |
 

@@ -247,6 +247,8 @@ Labels train the active learning model. A label that is wrong in a systematic wa
 
 Each module stops after **100 irrelevant records in a row**, set in ASReview on 19 December 2026. This follows the SAFE procedure (Boetje and van de Schoot 2024, doi:10.1186/s13643-024-02502-7), whose experts considered 50 in a row a reasonable minimum. After a module stops, four more checks are run: the share of records screened, whether the held-back known studies were reached, the shape of the recall plot, and a second model of a different type. Section 14 has the results.
 
+On 26 December the records left after stopping were screened as well (section 14), so the final set does not depend on this rule.
+
 ## 9. Records with no abstract
 
 Records with no abstract are never labelled from the title alone and never decided by AI. They go to a manual queue, where a human reviewer finds and skims the paper itself and then applies section 4 as usual. At export there were 112 in HT, 56 in HA, 8 in NT and 2 in NA. The `no_abstract` column in each module's CSV identifies them. Ten were labelled by AI against this rule (section 14, 24 December).
@@ -383,3 +385,11 @@ No title and abstract label changed. How the AI screening was checked is in [ai_
 - **Rule 55.** Setline and longline papers that count stages are in, although the gear is set and left.
 
 **Correction: records with no abstract (rule 31, section 9).** Ten were labelled irrelevant by AI without being put to a human reviewer: HT 33, 1227, 1564 and 1835, and HA 266, 286, 368, 1346, 1349 and 1355. They were given to the reviewer on 24 December and judged on 26 December. No label changed. Nine answers matched the label. The reviewer first marked HT 33 relevant, then left it out, because it is only a correction notice for a paper already included (HT 89). Extraction from HT 89 must use the corrected Tables 8 and 9.
+
+### 26 December 2026: the remaining records screened
+
+**Change.** The 1,419 records from the original searches without a label were screened on title and abstract with version 1.6 of this manual. They are the 1,415 left when the stopping rule was met and 4 that ASReview hid as duplicates. No rule changed.
+
+**Result.** One record was kept after human review: HT 1111, embedded shotgun pellets in live-caught eiders (wounding, small sample). NA 1082, on feeding trials with largemouth bass in two wetlands, is waiting for human review, because the abstract does not say whether the fish were enclosed. The others were excluded, including 53 without an abstract that human review had ruled out on 22 December.
+
+**Meaning.** By this reading, the stopping rule had missed at most two papers out of 1,419. Claude read them, so this is not an independent check. The labels are kept outside ASReview, so its record still shows where the rule was met. Counts are in the [AI use log](ai_use_log.md), section 9.
