@@ -15,8 +15,8 @@ Honours project, University of Victoria. Supervisor: Prof. Chris Darimont.
 | Step | Status |
 | :-- | :-- |
 | Searches (Web of Science, four modules, plus later additions) | Done |
-| Title and abstract screening | Every record found has been screened. One record is waiting for human review, and an outside check is outstanding |
-| Full texts | Under way. 1,169 papers on the list |
+| Title and abstract screening | Every record found has been screened. An outside check is outstanding |
+| Full texts | Under way. 1,170 papers on the list |
 | Data extraction | Tested. The main run has not started |
 | Analysis | [Draft proposal](docs/analysis_plan.md), not agreed yet |
 

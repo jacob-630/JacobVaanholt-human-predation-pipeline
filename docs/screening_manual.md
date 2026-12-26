@@ -390,6 +390,6 @@ No title and abstract label changed. How the AI screening was checked is in [ai_
 
 **Change.** The 1,419 records from the original searches without a label were screened on title and abstract with version 1.6 of this manual. They are the 1,415 left when the stopping rule was met and 4 that ASReview hid as duplicates. No rule changed.
 
-**Result.** One record was kept after human review: HT 1111, embedded shotgun pellets in live-caught eiders (wounding, small sample). NA 1082, on feeding trials with largemouth bass in two wetlands, is waiting for human review, because the abstract does not say whether the fish were enclosed. The others were excluded, including 53 without an abstract that human review had ruled out on 22 December.
+**Result.** Two records were kept after human review: HT 1111, embedded shotgun pellets in live-caught eiders (wounding, small sample), and NA 1082, feeding trials with largemouth bass in two wetlands. The NA 1082 abstract does not say whether the fish were enclosed, so the full text must settle that (enclosed prey is out). The others were excluded, including 53 without an abstract that human review had ruled out on 22 December.
 
-**Meaning.** By this reading, the stopping rule had missed at most two papers out of 1,419. Claude read them, so this is not an independent check. The labels are kept outside ASReview, so its record still shows where the rule was met. Counts are in the [AI use log](ai_use_log.md), section 9.
+**Meaning.** By this reading, the stopping rule had missed two papers out of 1,419. Claude read them, so this is not an independent check. The labels are kept outside ASReview, so its record still shows where the rule was met. Counts are in the [AI use log](ai_use_log.md), section 9.

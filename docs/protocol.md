@@ -67,14 +67,14 @@ The natural-predator strings were not widened, and the 49% test was not repeated
 ## 5. Title and abstract screening
 
 - **Tool.** ASReview LAB 3.0.8, one project per module, most likely relevant first. The later additions were screened outside ASReview, under the same rules.
-- **Who.** Claude labelled most records using the written rules and was told to stop and ask when unsure. The reviewer decided the rules and individually saw 667 of the 6,017 records from the original searches (11.1%).
-- **Stopping rule.** Each module stopped after 100 irrelevant records in a row. It was set on 19 December, after screening had begun. All four modules reached it. On 26 December the 1,419 records without a label were screened as well, outside ASReview, so every record found was screened. One was kept and one is waiting for the reviewer.
+- **Who.** Claude labelled most records using the written rules and was told to stop and ask when unsure. The reviewer decided the rules and individually saw 668 of the 6,017 records from the original searches (11.1%).
+- **Stopping rule.** Each module stopped after 100 irrelevant records in a row. It was set on 19 December, after screening had begun. All four modules reached it. On 26 December the 1,419 records without a label were screened as well, outside ASReview, so every record found was screened. Two were kept.
 - **Rule change during screening.** From 21 December, human papers that give only a rate, with no failures, were excluded. Kill rates of hunters on land were then allowed back in, but catch rates of fishers were not.
 - **Checks.** Of the 62 known studies that Claude had judged alone, it kept 59 (95%). The other checks, their limits and one blind check that was stopped early are in the [AI use log](ai_use_log.md), sections 3 to 5. An outside reader's check is planned and has not been done.
 
 ## 6. Full-text screening
 
-**1,169 papers** went forward: 910 from the original searches and 259 from the later additions. This is after three papers that were listed twice, in a Russian journal and its English edition, were merged.
+**1,170 papers** went forward: 911 from the original searches and 259 from the later additions. This is after three papers that were listed twice, in a Russian journal and its English edition, were merged.
 
 - Every paper is checked again against the same rules. The reason for each exclusion is recorded.
 - The reviewer judges a random 25% of the papers without seeing Claude's decision, plus every unclear paper.
