@@ -12,6 +12,8 @@ Run and exported on 15 December 2026 (HA 1,487, NT 1,412, NA 1,208). See `docs/s
 
 **Added 24 December 2026:** `human_wider_2026-12-24_wos.txt`, a wider string for human hunting and fishing. It returned 1,042 records, 804 after removing earlier results, and 776 were screened. Why it was added and what it found: [ai_use_log.md](../ai_use_log.md), section 5.
 
+**Drafted 26 December 2026, not run:** `injury_natural_DRAFT_not_run.txt` and `injury_fishing_DRAFT_not_run.txt`, for studies that count scars or injuries on live prey. The strings above have no words for these. The natural-predator draft matched all seven known injury studies it was tried on, but it was written with them in view. Rough size, estimated through OpenAlex: 400 to 500 records and about 40. Web of Science counts are not known yet.
+
 HT stays at v3 (`docs/search_strings.md`, 2,076 records). Its title exclusion uses unquoted `angling`, which Web of Science reads as "angle", so quote it if HT is re-run.
 
 `docs/search_candidates_2026-12/` holds the earlier literature reviews and the broader v2/v4 candidates (HA 31,560, NT 5,654, NA 4,048 records). They are superseded by this folder.
