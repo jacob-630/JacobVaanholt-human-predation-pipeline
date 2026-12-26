@@ -29,18 +29,21 @@ FIELDS = ["record_id", "accepted", "doi", "source", "title_match", "title", "fou
 
 
 def norm(text):
+    """Letters and digits only, without HTML tags or accents, for comparing titles and names."""
     text = re.sub(r"<[^>]+>", "", text or "")
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
 def get(url):
+    """Fetch a web address and return its JSON."""
     request = urllib.request.Request(url, headers={"User-Agent": "doi-lookup/1.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
 
 
 def crossref(title):
+    """Yield Crossref's five best hits for a title, with and without the subtitle."""
     query = urllib.parse.urlencode({"query.bibliographic": title, "rows": 5})
     for w in get(f"https://api.crossref.org/works?{query}")["message"]["items"]:
         year = (w.get("issued", {}).get("date-parts") or [[None]])[0][0]
@@ -52,6 +55,7 @@ def crossref(title):
 
 
 def openalex(title):
+    """Yield those of OpenAlex's five best hits for a title that have a DOI."""
     query = urllib.parse.urlencode({"search": re.sub(r"[^\w\s-]", " ", title), "per-page": 5})
     for w in get(f"https://api.openalex.org/works?{query}")["results"]:
         if not w.get("doi"):
@@ -64,17 +68,21 @@ def openalex(title):
 
 
 def best_match(paper, candidates):
+    """The candidate closest to the paper, marked "yes" or "check", or None if none is close."""
     best = None
     first_author = re.split(r";| et al", paper["authors"])[0].strip()
     surname = norm(first_author.split(",")[0] if "," in first_author else first_author.split()[-1])
     for c in candidates:
         ratio = SequenceMatcher(None, norm(paper["title"]), norm(c["found_title"])).ratio()
+        # Titles must be at least 90% alike. Lower, and different papers on one topic start to match.
         if ratio < 0.9:
             continue
+        # One year apart is allowed: online and print years often differ.
         same_year = c["found_year"] and abs(int(c["found_year"]) - int(paper["year"])) <= 1
         same_author = surname and surname in norm(c["found_author"])
         c["title_match"] = round(ratio, 2)
         c["accepted"] = "yes" if same_year and same_author else "check"
+        # A match on year and author beats a slightly closer title without one.
         if best is None or (c["accepted"] == "yes", ratio) > \
                 (best["accepted"] == "yes", best["title_match"]):
             best = c
@@ -82,6 +90,7 @@ def best_match(paper, candidates):
 
 
 def save(path, rows):
+    """Write the results so far."""
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
@@ -114,6 +123,7 @@ def look_up(papers, out):
             if match and (not found or match["accepted"] == "yes"):
                 found = {**match, "source": source}
             time.sleep(1)
+        # A search that failed is not the same as "none found", so it is tried again next time.
         if failed and not (found and found["accepted"] == "yes"):
             found = {"accepted": "search failed"}
         rows[paper["record_id"]].update(found or {"accepted": "none found"})
@@ -122,6 +132,7 @@ def look_up(papers, out):
 
 
 def main():
+    """Search for every listed paper whose DOI did not come from Web of Science or a person."""
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--list", default="data/interim/fulltext/fulltext_list.csv")

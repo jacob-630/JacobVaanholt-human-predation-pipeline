@@ -21,3 +21,6 @@ Thumbs.db
 # Caches and session files
 synergy_cache.sqlite
 .Rhistory
+
+# Personal Claude Code settings
+.claude/settings.local.json

@@ -24,13 +24,17 @@ from compare_passes import exact_key, loose_match  # noqa: E402
 
 
 def matched(row: dict, others: list[dict]) -> bool:
+    """True if any row in others reports the same result as this row."""
     return any(exact_key(o) == exact_key(row) or loose_match(row, o) for o in others)
 
+# Share of sum-confirmed P/W rows that is still checked in reduced mode
 SUM_SHARE = 0.25
+# Share of unflagged rate and season rows (tier 2) that is checked at random
 SAMPLE_SHARE = 0.10
 
 
 def main() -> int:
+    """Decide which rows a person must check, and write them to a CSV."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json-dir", required=True)
     ap.add_argument("--out", required=True)
@@ -57,6 +61,7 @@ def main() -> int:
                     scanned.add(rid)
                 flagged.setdefault((rid, row_id), []).append(msg)
 
+    # A fixed seed draws the same sample every time, so the draw can be repeated.
     rng = random.Random(a.seed)
     queue, tier2_pool, sum_pool = [], [], {}
     for j in sorted(Path(a.json_dir).glob("*.passA.json")):
@@ -69,6 +74,7 @@ def main() -> int:
             b_rows = json.loads(b_path.read_text()).get("rows", [])
 
         def add(row, tier, reason):
+            """Put one row in the queue with its tier and the reason it is there."""
             queue.append(dict(record_id=rid, row_id=row.get("row_id", "-"), tier=tier, reason=reason,
                               family=row.get("family", ""), group=row.get("group", ""),
                               stage=f"{row.get('stage_from') or ''}->{row.get('stage_to') or ''}",
@@ -77,6 +83,7 @@ def main() -> int:
                               quote=row.get("quote", ""), derive=json.dumps(row.get("derive") or {}),
                               verdict="", corrected_value=""))
 
+        # Tier 1 = main-analysis numbers, 2 = other rows, 3 = decisions about a whole paper or entry.
         if rec.get("outcome") == "exclude":
             add({"row_id": "-", "quote": rec.get("exclusion_reason", "")}, 3, "excluded paper: confirm reason")
         for rej in rec.get("rejected", []):

@@ -30,6 +30,7 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
+# Some Web of Science fields are longer than the csv module allows by default.
 csv.field_size_limit(10**9)
 MODULES = ["HT", "HA", "NT", "NA"]
 NO_DOI_BATCH = "no DOI"
@@ -39,11 +40,13 @@ FIELDS = ["record_id", "module", "title", "authors", "year", "journal", "volume"
 
 
 def read_csv(path, **kw):
+    """All rows of a CSV as dictionaries. Extra arguments go to csv.DictReader."""
     with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f, **kw))
 
 
 def norm(text):
+    """Lower case without spaces, punctuation or underscores, for comparing titles and DOIs."""
     return re.sub(r"\W|_", "", (text or "").lower())
 
 
@@ -66,6 +69,7 @@ def find_projects(asreview_dir):
 
 
 def included_records(db_path):
+    """Records labelled relevant in one ASReview project. The database is opened read-only."""
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
         return con.execute("select r.record_id, r.dataset_row, r.title, s.note from results s "
@@ -76,12 +80,14 @@ def included_records(db_path):
 
 
 def page_range(wos):
+    """First and last page, or the first page, or the article number when there are no pages."""
     if wos["BP"] and wos["EP"]:
         return f"{wos['BP']}-{wos['EP']}"
     return wos["BP"] or wos["AR"]
 
 
 def screened_papers(args):
+    """The papers kept in ASReview, with their full Web of Science details and any flags."""
     wos = {}
     for path in sorted(Path(args.wos).glob("*/*.txt")):
         for row in read_csv(path, delimiter="\t", quoting=csv.QUOTE_NONE):
@@ -91,11 +97,13 @@ def screened_papers(args):
         rows = read_csv(Path(args.merged) / f"asreview_{module}.csv")
         for rid, row_number, title, note in included_records(project / "results.db"):
             row = rows[row_number]
+            # Guard against pairing a label with the wrong paper if a CSV was changed after import.
             if norm(row["title"]) != norm(title):
                 raise SystemExit(f"{module} record {rid}: the title in ASReview does not match row "
                                  f"{row_number} of asreview_{module}.csv")
             w = wos[row["ut"]]
             flags = []
+            # Screening notes say when a paper was found by one module but fits another.
             other = re.search(r"belongs in (HT|HA|NT|NA)\b", note or "", re.I)
             if other:
                 flags.append(f"belongs in {other.group(1).upper()}")
@@ -142,6 +150,7 @@ def added_papers(path, listed):
 
 
 def fill_dois(papers, path):
+    """Copy accepted DOIs from doi_additions.csv to papers that have none."""
     if not path.exists():
         return
     new = {r["record_id"]: r for r in read_csv(path) if r["accepted"] == "yes"}
@@ -156,6 +165,7 @@ def spread(papers):
     groups = defaultdict(list)
     for p in papers:
         groups[p["doi"].split("/")[0]].append(p)
+    # Each publisher's papers are spaced evenly from 0 to 1, then all are sorted by that position.
     keyed = [((i + 0.5) / len(g), prefix, p) for prefix, g in groups.items()
              for i, p in enumerate(g)]
     return [p for _, _, p in sorted(keyed, key=lambda k: k[:2])]
@@ -167,6 +177,7 @@ def assign_batches(papers, size, test_size):
     free = spread([p for p in with_doi if p["open_access"]])
     paid = spread([p for p in with_doi if not p["open_access"]])
     half = test_size // 2
+    # The test batch takes half its papers from each group.
     test, free, paid = free[:half] + paid[:test_size - half], free[half:], paid[test_size - half:]
     for p in test:
         p["batch"] = "00"
@@ -181,6 +192,7 @@ def assign_batches(papers, size, test_size):
 
 
 def ris_entry(p):
+    """One paper in RIS, the format Zotero imports. The record_id goes in the Call Number (CN)."""
     lines = [("TY", "JOUR"), ("TI", p["title"])]
     lines += [("AU", a.strip()) for a in p["authors"].split(";") if a.strip()]
     lines += [("PY", p["year"]), ("T2", p["journal"]), ("VL", p["volume"]), ("IS", p["issue"])]
@@ -196,6 +208,7 @@ def ris_entry(p):
 
 
 def main():
+    """Collect the papers, flag possible duplicates, assign batches and write the list."""
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--asreview", default=Path.home() / ".asreview")
@@ -220,6 +233,7 @@ def main():
         papers += added_papers(args.additions, papers)
         fill_dois(papers, out / "doi_additions.csv")
 
+    # Possible duplicates are flagged for a person, never removed.
     for field in ("doi", "title"):
         seen = defaultdict(list)
         for p in papers:

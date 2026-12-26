@@ -1,4 +1,4 @@
-"""Automatic checks for one extraction file (see docs/extraction_manual.md, section 6).
+"""Automatic checks for one extraction file (see docs/extraction_manual.md, section 7).
 
 Usage:
     python src/extraction/check_rows.py path/to/paper.pdf path/to/record.passA.json
@@ -30,6 +30,7 @@ OUTCOMES = {"main", "rates", "context", "exclude"}
 
 
 def norm(s: str) -> str:
+    """Text made comparable: one kind of dash, words rejoined across lines, no markup, lower case."""
     s = unicodedata.normalize("NFKC", s or "")
     s = re.sub(r"[\u2010-\u2015\u2212]", "-", s)
     s = re.sub(r"-\s*\n\s*", "", s)  # join words split across lines
@@ -48,9 +49,11 @@ def text_layers(pdf: Path) -> tuple[str, str]:
 
 
 def fuzzy_in(q: str, t: str) -> float:
+    """How well the best-matching stretch of t resembles q, from 0 (not at all) to 1 (identical)."""
     n = len(q)
     if not n:
         return 0.0
+    # Slide along the text in steps of a quarter of the quote, which is fast and close enough.
     best, step = 0.0, max(1, n // 4)
     for i in range(0, max(1, len(t) - n + 1), step):
         r = SequenceMatcher(None, q, t[i : i + n + 10]).ratio()
@@ -61,6 +64,7 @@ def fuzzy_in(q: str, t: str) -> float:
 
 
 def numbers_in(s: str) -> list[str]:
+    """Every number printed in a string, as text."""
     return [x.rstrip(".,") for x in re.findall(r"\d[\d,]*\.?\d*", s or "")]
 
 
@@ -99,6 +103,7 @@ WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
 
 
 def number_in_text(x, text: str) -> bool:
+    """True if x is printed in the text in any usual form, as a word up to twenty."""
     text = ocr_digits(text)
     if isinstance(x, (int, float)) and float(x).is_integer() and 0 <= x <= 20:
         if re.search(rf"\b{WORDS[int(x)]}\b", text, re.I):
@@ -182,12 +187,14 @@ def sum_checks(rec: dict) -> tuple[set[str], list[tuple[str, str]]]:
 
 
 def check(pdf: Path, rec_path: Path) -> list[str]:
+    """Run every check on one extraction file. Returns one line per problem, or an empty list."""
     rec = json.loads(rec_path.read_text())
     raw, md = text_layers(pdf)
     problems: list[str] = []
     rid = rec.get("record_id", rec_path.stem)
 
     def p(row_id, msg):
+        """Record a problem with one row ("-" for the paper as a whole)."""
         problems.append(f"{rid}\t{row_id}\t{msg}")
 
     # Scanned PDFs (e.g. JSTOR) carry an invisible OCR layer that pymupdf4llm skips. When the
@@ -235,6 +242,7 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
         for st in ("stage_from", "stage_to"):
             if r.get(st) and r[st] not in STAGES:
                 p(k, f"{st} {r[st]!r} not a stage")
+        # The remaining fields must use the exact wording of the extraction brief.
         if r.get("aggregation") not in AGGREGATIONS:
             p(k, f"aggregation {r.get('aggregation')!r} not allowed")
         if r.get("source") not in SOURCES:
@@ -255,6 +263,7 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
         if bad_type:
             p(k, f"{', '.join(bad_type)} must be numbers, not text (write 1,076 as 1076)")
             continue
+        # A mean over units (hunters, packs) has n_units instead of n_tries.
         mean_row = r.get("aggregation") == "mean of unit rates" and r.get("n_units")
         if fam in ("P", "W") and n_try is None and not mean_row:
             p(k, f"{fam} row without n_tries (W rows need the number of animals examined)")
@@ -264,6 +273,7 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
             vt = (r.get("value_type") or "").lower()
             if val is not None and n_try and ("%" in vt or "percent" in vt or "share" in vt):
                 calc = 100 * n_ok / n_try
+                # Percentages from pooled counts should match to rounding. Means of unit rates can differ more.
                 tol = 0.6 if r.get("aggregation") == "pooled counts" else 3.0
                 if abs(calc - val) <= tol:
                     pass
@@ -291,8 +301,10 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
                 p(k, f"DERIVE {fld}: '{expr}' gives {got}, row says {want}")
             for lit in re.findall(r"\d[\d,]*\.?\d*", str(expr)):
                 lit = lit.rstrip(".").replace(",", "")
+                # 100 only converts a percentage, so the paper need not print it.
                 if lit in ("100",):
                     continue
+                # 0.11 in a formula may be printed as 11% in the paper.
                 alts = [float(lit)] + ([round(float(lit) * 100, 6)] if float(lit) < 1 else [])
                 if not any(number_in_text(a, raw) or number_in_text(a, md) for a in alts):
                     p(k, f"derive.{fld}: input {lit} not found anywhere in the PDF")
@@ -352,6 +364,7 @@ def check(pdf: Path, rec_path: Path) -> list[str]:
 
 
 def main() -> int:
+    """Check one pair of files, or every JSON in a folder against its PDF."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pdf", nargs="?")
     ap.add_argument("json", nargs="?")

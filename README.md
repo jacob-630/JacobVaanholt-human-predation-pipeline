@@ -40,6 +40,8 @@ Claude, an AI model, labelled most records in screening, using written rules set
 
 ## Code
 
+The [guide to the scripts](src/README.md) lists them in the order they run.
+
 | Folder | Purpose |
 | :-- | :-- |
 | `src/ingestion/` | `split_wos_bundle.py` and `merge_wos_exports.py` split, merge and deduplicate the Web of Science exports |

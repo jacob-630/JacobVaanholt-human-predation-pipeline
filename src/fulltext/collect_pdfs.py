@@ -40,6 +40,7 @@ STATUS = ["record_id", "status", "problem", "pdf_pages", "expected_pages", "batc
           "journal", "doi", "flags", "manual_status", "manual_note"]
 MISSING = ["record_id", "batch", "title", "authors", "year", "journal", "volume", "issue", "pages",
            "doi", "open_access", "link", "free_copy", "google_scholar", "flags", "manual_note"]
+# DOI prefix -> publisher, only used to group the links page
 PUBLISHERS = {"10.1002": "Wiley", "10.1111": "Wiley", "10.1046": "Wiley", "10.2193": "Wiley",
               "10.1016": "Elsevier (ScienceDirect)", "10.1006": "Elsevier (ScienceDirect)",
               "10.1007": "Springer", "10.1038": "Springer", "10.2307": "JSTOR",
@@ -54,11 +55,13 @@ NO_DOI_NO_COPY = "No DOI and no free copy found, these can wait for the library"
 
 
 def read_csv(path):
+    """All rows of a CSV as dictionaries."""
     with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
 
 def write_csv(path, fields, rows):
+    """Write rows to a CSV that Excel opens correctly (UTF-8 with a byte order mark)."""
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
@@ -66,6 +69,7 @@ def write_csv(path, fields, rows):
 
 
 def is_pdf(path):
+    """True if the file really is a PDF, whatever its name says."""
     with open(path, "rb") as f:
         return b"%PDF-" in f.read(1024)
 
@@ -82,10 +86,12 @@ def check(path, paper):
     if pages == 0:
         return 0, ["can't be opened: no pages"]
     problems = []
+    # Under about 200 characters a page there is no real text, so the PDF is a scan.
     if text_length < 200 * pages:
         problems.append("no text layer")
     else:
         overlap = title_overlap(paper["title"], first)
+        # Not 100%, because text from a PDF can lose or split some of the words.
         if overlap is not None and overlap < 0.6:
             problems.append("wrong paper?")
     expected = int(paper["n_pages"] or 0)
@@ -127,6 +133,7 @@ def write_links(path, missing):
 
 
 def main():
+    """Match and copy the PDFs, check every filed one, then write the status and missing lists."""
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", action="append", required=True, help="can be given more than once")
@@ -149,6 +156,7 @@ def main():
         if not source.is_dir():
             raise SystemExit(f"Source folder not found: {source}")
         for path in sorted(source.rglob("*.[pP][dD][fF]")):
+            # macOS writes these hidden files on USB sticks. They are not PDFs.
             if path.name.startswith("._"):
                 continue
             named = RECORD_NAME.fullmatch(path.stem)
@@ -168,11 +176,13 @@ def main():
 
     copied = 0
     for rid, paths in candidates.items():
+        # Several PDFs for one paper: take the shortest name, since copies get longer ones ("x (1).pdf").
         paths.sort(key=lambda p: (len(p.stem), str(p)))
         if len({hashlib.sha256(p.read_bytes()).digest() for p in paths}) > 1:
             print(f"  {rid}: {len(paths)} different PDFs, using {paths[0]}")
         target = dest / f"{rid}.pdf"
         if args.replace or not target.exists():
+            # Copy under a temporary name first, so an interrupted copy never looks finished.
             partial = target.with_suffix(".part")
             shutil.copyfile(paths[0], partial)
             partial.replace(target)
@@ -186,6 +196,7 @@ def main():
         path = dest / f"{p['record_id']}.pdf"
         if path.exists():
             by_hash[hashlib.sha256(path.read_bytes()).digest()].append(p["record_id"])
+    # Every filed paper is a key here. Its value lists other papers with the identical file.
     twins = {rid: [i for i in ids if i != rid] for ids in by_hash.values() for rid in ids}
 
     free = {r["record_id"]: r for r in read_csv(out / "free_copies.csv")} \
@@ -203,6 +214,7 @@ def main():
             p["pdf_pages"], problems = check(dest / f"{rid}.pdf", p)
             if twins[rid]:
                 problems.append(f"same file as {', '.join(twins[rid])}")
+            # A person's "ok" overrides the automatic checks.
             p["status"] = "check" if problems and p["manual_status"] != "ok" else "ok"
         else:
             if rid in bad:

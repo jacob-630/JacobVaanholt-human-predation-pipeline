@@ -96,6 +96,7 @@ def assign_new_batches(papers, start, size):
     with_doi = [p for p in papers if p["doi"]]
     for group in (spread([p for p in with_doi if p["open_access"]]),
                   spread([p for p in with_doi if not p["open_access"]])):
+        # Division rounded up: 76 papers with size 75 need two batches, of similar size.
         n_batches = -(-len(group) // size)
         for i, p in enumerate(group):
             p["batch"] = f"{start + i * n_batches // len(group):02d}"
@@ -105,6 +106,7 @@ def assign_new_batches(papers, start, size):
 
 
 def write_csv(path, fields, rows):
+    """Write rows to a CSV that Excel opens correctly (UTF-8 with a byte order mark)."""
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
@@ -112,6 +114,7 @@ def write_csv(path, fields, rows):
 
 
 def main():
+    """Find the new papers, complete their details, give them batches and write the files."""
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--list", default="data/interim/fulltext/fulltext_list.csv")
@@ -147,6 +150,7 @@ def main():
     with ThreadPoolExecutor(3) as pool:
         copies = list(pool.map(look_up_details, [p for p in new if p["doi"]]))
     for p in new:
+        # Below 0.8 the DOI may belong to another paper. It is only reported, for a person to judge.
         if p["doi"] and p["title_match"] < 0.8:
             print(f"  look at this DOI, its title differs: {p['record_id']} {p['doi']} "
                   f"{p['title'][:70]}")
