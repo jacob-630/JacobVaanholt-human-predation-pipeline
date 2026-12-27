@@ -125,12 +125,12 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | 8 | Misaligned tables: fix alignment only by arithmetic with other numbers in the paper (totals that recombine, n × % giving whole counts); flag `alignment reconstructed`. If no single alignment fits, reject. | A 220-dpi page image did not settle a turkey table with 8 values for 9 years; recombining private and state land into the statewide table did, and three passes reached the same answer independently. |
 | 9 | Figures only when the number is nowhere else; `figure-read`. | Figure readings are approximate. |
 | 13, 18b | Party success is kept apart from hunter success (flag `party`). | 30% of parties vs 11% of hunters in the same paper. |
-| 15 | Calling or luring: prey answering = encounter, prey brought within range = approach. Interim decision, 24 Dec 2026, adopted so extraction can go ahead; the reviewer may overturn it before the main run. | Passes split between approach and attack for turkeys called within 36.5 m with no shot fired. |
+| 15 | Calling or luring: prey answering = encounter, prey brought within range = approach. Adopted 24 Dec 2026, confirmed by the reviewer on 27 Dec 2026. The rows are flagged `called prey` (brief v1.0). | Passes split between approach and attack for turkeys called within 36.5 m with no shot fired. |
 | 16 | Model outputs, test statistics and p-values are never rows. | A zero-inflation parameter looks like "% zero-catch trips" but isn't. |
 | 17b | Four aggregation values only; no "single value". | "Single value" was used for both pooled percentages and means, and caused most remaining disagreements. |
 | 17c | `n_success` always counts successes. | Two passes stored 35 (failures) and 81 (successes) for the same printed 30%. |
 | 17d | W rows need the number of animals examined. | Wound counts without a denominator are not prevalence. |
-| 17e | Optional `contact` stage (hit, struck, hooked) when hits are counted apart from kills. Interim decision, 24 Dec 2026, adopted so extraction can go ahead; the reviewer may overturn it before the main run. Overturning it costs nothing: code can merge contact rows back (attack → kill stays a row of its own). | In an unseen test set, shots → hits → recovered, strikes → hooked → landed and harpoon throws → struck → landed had no stage to go in, and passes split them differently. |
+| 17e | Optional `contact` stage (hit, struck, hooked) when hits are counted apart from kills. Adopted 24 Dec 2026, confirmed by the reviewer on 27 Dec 2026. Code can still merge contact rows back (attack → kill stays a row of its own). | In an unseen test set, shots → hits → recovered, strikes → hooked → landed and harpoon throws → struck → landed had no stage to go in, and passes split them differently. |
 | 17f | Injuries of captured or landed animals (deep hooking, time to death) are not W rows. | Both passes coded deep-hooking shares of landed fish as wounding prevalence; the screening rules exclude them. |
 | 20 | Every row records `gear_mode`: worked, attended, set, mixed, not stated, or n/a for natural predators. | Gear a person works (casting, jigging, shooting) is closer to active hunting than gear set and left (longlines), which is closer to trapping. The field lets the analysis test whether that matters (section 11) without re-reading papers. Still baited lines a person watches are kept apart as `attended` so they can be put on either side. |
 | 21–24 | A failed attack is not loss; noticed or inspected prey is an encounter, not an approach; mixed totals are flagged (invertebrate-only rows were out until v0.11); model-predicted kills are out. | Added on 26 December 2026, after the reviewer had extracted the first validation paper and before any Claude pass on the set, so that the reviewer and Claude work from the same written rules. |
@@ -299,9 +299,16 @@ The reviewer's answers (43 rows, all P) were frozen before any Claude pass. Pass
 - **For the main run,** start passes from a thread that holds no extracted answers, and probe one session's starting context before each batch.
 - **Limits.** Five papers and 43 rows, 16 of them from one table. Set gear, scanned papers and wounding (W) rows are not in the repeat.
 
+### First batch of the main run, set up 27 December 2026
+
+The reviewer approved a first batch of 20 papers, not the full run. They are listed in [extraction_batch_01.csv](extraction_batch_01.csv), with brief v1.0. The batch shows how much checking the main run makes and covers two things the tests did not: set gear and a scanned paper.
+
+- **Pool.** Papers whose full-text decision is settled as an include with stage or wounding data, that Claude may read, and that were in neither test nor the pipeline trials.
+- **Choice.** Five each for human and natural predators, on land and in water, sorted by what the paper studies and not by the search that found it. A vertical longline paper (HA_X246) and a scanned leopard paper (NT_X59) were chosen on purpose. The other 18 were drawn at random (Python random, seed 20261227).
+
 ## 11. Reporting
 
-The proposed analysis, and open decisions that affect extraction (contact stage, prey called into range, study quality), are in the draft [analysis plan](analysis_plan.md).
+The proposed analysis, and open decisions that affect it (such as study quality), are in the draft [analysis plan](analysis_plan.md).
 
 The thesis methods should state:
 
