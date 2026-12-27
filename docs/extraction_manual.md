@@ -316,18 +316,19 @@ The reviewer then checked the numbers on a page that showed one value (or one ta
 
 | Measure | Result |
 | :-- | --: |
-| Screens answered | 209 (195 with values, 14 questions) |
-| Values marked wrong | 0 of 195 (95% interval 0 to 1.9%) |
-| P and W rows covered | 445 of 445 |
-| R and S rows covered | 34 of 181 |
+| Screens answered | 235 (220 with values, 15 questions) |
+| Values marked wrong | 0 of 220 (95% interval 0 to 1.7%) |
+| P and W rows covered | 457 of 457 |
+| R and S rows covered | 47 of 181 |
 | Rows ready for the main analysis | 406, from 12 of the 20 papers |
 | Active checking time | about 1 hour, or 3 minutes a paper |
 
 - **Second look.** The save times showed that 44 of the value screens had been answered in under 2 seconds, or under 10 seconds for a block of the longline table. The reviewer went through those 44 again, at a median of 11 seconds each, and marked all of them right. The checking time includes this.
 - **Not sure.** Nine values were marked not sure, all kills per monkey group in HT_1165. The question was where to use them, not the numbers. They stay outside the main averages.
-- **The 14 questions.** The reviewer chose the option Claude suggested every time. The decisions that apply to other papers are in the table in section 6.
+- **Added later the same day.** The table includes 26 screens answered after the first 209. NA_0073 (kingfishers) prints its observed success rates only in an online supplement, so both passes were run again with it. They agreed on all 12 rows (343 successes in 628 observations, split once by species and once by habitat). The rows stay outside the main averages, because the paper does not say whether one observation is one attempt, and four of the five species also ate invertebrates that are not separated from fish. The other 13 screens were the last unchecked rates from the scanned leopard paper (NT_X59).
+- **The 15 questions.** The reviewer chose the option Claude suggested every time. The decisions that apply to other papers are in the table in section 6.
 - **Limits.** The reviewer saw Claude's number and the marked source together, so an error could be missed because the answer was already in view. This error rate can't show how many errors such a check would catch. The rows are not independent: 272 of the 406 come from one longline table.
-- **Still open.** (1) 13 rates from the scanned leopard paper (NT_X59) have not been checked, although section 8 asks for every row of a scanned paper. (2) The 41 tier 3 entries, mostly results Claude left out because no usable count is printed, have not been confirmed. (3) NA_0073 prints its observed success rates only in an online supplement, which has not been read yet.
+- **Still open.** The 41 tier 3 entries, mostly results Claude left out because no usable count is printed, have not been confirmed.
 
 ## 11. Reporting
 
