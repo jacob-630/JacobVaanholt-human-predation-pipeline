@@ -136,6 +136,8 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | 21–24 | A failed attack is not loss; noticed or inspected prey is an encounter, not an approach; mixed totals are flagged (invertebrate-only rows were out until v0.11); model-predicted kills are out. | Added on 26 December 2026, after the reviewer had extracted the first validation paper and before any Claude pass on the set, so that the reviewer and Claude work from the same written rules. |
 | 5c3, 5f2, 5f3, 17g, 17h, 22, 23 | Rules added in brief v0.11: hunts that saw prey, conflicting totals, ranges, struck-and-lost base, prey that breaks free, where a count starts, livestock and invertebrate prey. | Decided by the reviewer on 27 December 2026 from the 18 points where the blind extractions of the validation papers disagreed (section 10). |
 | 22 | Rules added in brief v0.12: meetings with groups that had none of the attacked class are left out, meetings without an attack stay in encounter rows, and splits by who was present are sub-groups. | Decided by the reviewer on 27 December 2026 while checking the rows only Claude had found (section 10). |
+| 11, 17g, 22, 23 | Rules added in brief v0.13: "shot" animals that were hit start at contact; attempts defined by a strike start at attack; unidentified prey is flagged. | Decided by the reviewer on 27 December 2026 after the repeat test (section 10). |
+| — | Rows flagged `mixed prey` stay in the main analysis when the prey that was identified is almost all wild vertebrates (836 of 841 captures in the fur seal paper). Rows flagged `prey not identified` are used only in a sensitivity analysis. | Decided by the reviewer on 27 December 2026. In the alligator paper no prey could be identified. |
 | — | Observed counts from the authors' open data may replace model averages or settle conflicting totals. The row is flagged `author data` and the printed figures stay in `notes`. This is done by the reviewer's side after the passes, not by an extraction session. | In one validation paper, neither printed total for hunts with a kill (97 and 80) matched the authors' data (83 of 292 hunts with a record). |
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 
@@ -267,6 +269,35 @@ The reviewer extracted all ten papers (101 rows, 55 of them P). The answers were
 - This check does not cover extra rows already removed by the 18 rulings, the paper recounted from open data, or R and S rows, so it is not a full precision figure. The reviewer could see Claude's rows, so it was not blind.
 - **Against the go-ahead rule.** Recall at first reading was below 95%, and the later figures rest on rules settled on the same papers. The rule above therefore still asks for a repeat on new papers with the revised brief.
 - **Incident.** One pass B session saw part of the pass A output for its paper in a process list. It reported that its own file was already saved. Later runs must keep the passes apart.
+
+### Repeat on new papers, set up 27 December 2026
+
+The reviewer agreed to repeat the test on five new papers, marked `repeat test` in [validation_set.csv](validation_set.csv). This plan was written before the reviewer or Claude had extracted any of them.
+
+- **Papers.** Four spares from the list of 24 December: turtle-dove hunting (HT_0003), alligators (NA_0930), whaling (HA_0956) and fur seals (NA_0946). The only spare on natural predators on land gives kill rates without tries, so it can't test P rows. Chimpanzee hunts (NT_0935) were chosen instead, because the full-text screening note says the paper counts attempted and successful hunts.
+- **Method.** As in section 10, with brief v0.12. The reviewer's form carries the same rules. The reviewer finishes all five papers before any Claude pass on them is run. Passes A and B run in separate containers.
+- **Measure.** Recall of the reviewer's P and W rows, by content, after the reviewer has ruled on disagreements. A row counts as found if either pass has it, because the main run also combines the two passes. Strict matches, each pass alone and recall before the rulings are reported as well.
+- **Go-ahead.** At least 95%, with no tier 1 errors left after human verification. With only about 20 to 40 rows expected, one or two missed rows decide the result, so the number of rows is reported next to the percentage.
+- Set gear (longlines) is still not tested.
+
+### Results of the repeat, 27 December 2026
+
+The reviewer's answers (43 rows, all P) were frozen before any Claude pass. Passes A and B used `claude-opus-5-6` and brief v0.12.
+
+| Measure, P rows | Pass A | Pass B |
+| :-- | --: | --: |
+| Recall by content, before any ruling | 42 of 43 (98%) | 42 of 43 (98%) |
+| Recall by content, after the rulings | 43 of 43 | 43 of 43 |
+| Strict (same stage labels and counts), before any ruling | 17 of 43 (40%) | 17 of 43 (40%) |
+
+- **The one different count** was the reviewer's: 7 of 7 colobus hunts, where the paper's Table 1 prints 13 attempted. The reviewer corrected it to 13. The figure to report is the one before rulings.
+- **Stage labels** explain the other 25 strict mismatches. In 16 dove rows "shot" means birds that were hit, so the start is contact. In 9 fur seal rows the paper defines an attempt by "a striking behavior", so the start is attack. The reviewer chose Claude's label in both cases. Both rulings, and one on unidentified prey, are in brief v0.13. They spell out how Claude already read the rules, so the test was not run again.
+- **Rows only Claude found.** Three chimpanzee rows (8 of 19 hunts in a focal study, 9 of 11 solo and 60 of 78 group colobus hunts) were accepted by the reviewer. A mean daily loss rate for doves and 16 fur seal rows by prey size, partly measured from a graph, are kept in the data but not in the main totals, because they cover the same animals as rows already there. The reviewer has not confirmed checking these rows against the papers, so the second go-ahead condition (no tier 1 errors after human verification) is still open.
+- **Change from the plan.** The passes did not run in separate containers. All pass A sessions finished, and their files were moved away, before pass B began.
+- **Blinding problem, repeat test.** The first pass A sessions had been handed the reviewer's recent chat messages as background, including the answers for whaling and fur seals. Those two papers were run again, both passes, from a separate thread, after a probe session reported that it could see no answers. The other three papers' sessions reported no answers for their own paper. Only these clean runs are scored.
+- **Blinding problem, first test.** The same thing probably happened for the last five papers of the first test (HT_0476, NA_0957, HT_1240, HA_0349, NT_0168), whose answers were in chat just before the passes began. It can't be checked now. The answers for the first five papers had been sent hours earlier; there, Claude found 35 of 42 rows (83%) before the rulings. The repeat is therefore the main validation result.
+- **For the main run,** start passes from a thread that holds no extracted answers, and probe one session's starting context before each batch.
+- **Limits.** Five papers and 43 rows, 16 of them from one table. Set gear, scanned papers and wounding (W) rows are not in the repeat.
 
 ## 11. Reporting
 
