@@ -1,6 +1,6 @@
 # Extraction brief
 
-Version 0.11, 27 December 2026. This is the complete brief given to each Claude extraction session, together with one PDF. It is self-contained: the extractor does not need the screening or extraction manuals, and should not be given them (they describe earlier test papers, which would anchor the extractor). The reasons behind the rules are in [extraction_manual.md](extraction_manual.md). Rules were tested on 13 papers on 22 December 2026 (manual section 14).
+Version 0.12, 27 December 2026. This is the complete brief given to each Claude extraction session, together with one PDF. It is self-contained: the extractor does not need the screening or extraction manuals, and should not be given them (they describe earlier test papers, which would anchor the extractor). The reasons behind the rules are in [extraction_manual.md](extraction_manual.md). Rules were tested on 13 papers on 22 December 2026 (manual section 14).
 
 Run one session per paper and per pass. Pass A follows the steps below; pass B follows the "Pass B variant". Output goes to `data/interim/extraction/<record_id>.passA.json` or `.passB.json`. After writing, run `python src/extraction/check_rows.py <pdf> <json>` and fix what it rightly flags.
 
@@ -114,7 +114,9 @@ Pass B variant: in place of steps 2 and 3, work through the paper in order (abst
 22. Prey the predator noticed is an encounter, whatever happened next (ignored, passed, inspected, chased). Approach starts only when a stalk, chase or follow begins; inspecting prey is not approach.
     - **Where a count starts.** A "hunt" that can begin with focusing on or stalking prey starts from approach. A fish that follows a lure is at approach; a strike, landed or not, is an attack. "Interactions" or "meetings" that include cases with no attack start from encounter.
     - **Chases and attempts.** If the paper's definitions of chase and attempt overlap (both are pursuits), do not split them into stages: make one row from approach, with all chases, failed attempts and successes as tries.
-    - **Meetings with other animals.** Make encounter rows only for species the predator chased or tried to catch at least once in the study. Put the others in `rejected` with `no attempt recorded`.
+    - **Meetings with other animals.** Make encounter rows only for species the predator chased or tried to catch at least once in the study. Put the others in `rejected` with `no attempt recorded`. The same goes for age or sex classes: if the paper says the predator attacked only one class (e.g. calves), a row made only of meetings with groups that had none of that class goes in `rejected`. Keep printed totals that include such meetings, and say so in `notes`.
+    - **Meetings without an attack.** Keep them as tries in encounter -> attack rows. They are not failed attacks and never enter attack -> kill rows.
+    - **Splits by who was present** (e.g. adult male there or not) are sub-group rows. Extract them, however small, and list the total they belong to in `overlaps`.
     - Do not make a row from a total that includes things that are not prey (kelp, plastic, bait).
 23. **Other prey in an included paper.** Rows for livestock or for invertebrate prey alone are extracted with the flag `livestock` or `invertebrate prey`; code keeps them out of the main analysis. They do not bring a paper in: if a paper has no rows on wild vertebrate prey, exclude it (`out of scope: prey`). A printed total that mixes vertebrate and invertebrate or unknown prey is extracted with the flag `mixed prey`; do not rebuild it yourself.
 24. Kills that a model only predicted (e.g. GPS-cluster sites never checked in the field) are model outputs, even if the model was trained on checked sites. Kills confirmed in the field count.
@@ -124,7 +126,7 @@ Pass B variant: in place of steps 2 and 3, work through the paper in order (abst
 ```json
 {
   "record_id": "HT_0123",
-  "extractor": {"model": "<exact model name>", "date": "<YYYY-MM-DD>", "pass": "A", "brief_version": "0.11"},
+  "extractor": {"model": "<exact model name>", "date": "<YYYY-MM-DD>", "pass": "A", "brief_version": "0.12"},
   "title": "<title exactly as printed>",
   "citation": "Authors Year", "doi": null,
   "module": "HT | HA | NT | NA",
