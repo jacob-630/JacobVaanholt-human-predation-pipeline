@@ -330,6 +330,14 @@ The reviewer then checked the numbers on a page that showed one value (or one ta
 - **Limits.** The reviewer saw Claude's number and the marked source together, so an error could be missed because the answer was already in view. This error rate can't show how many errors such a check would catch. The rows are not independent: 272 of the 406 come from one longline table.
 - **Still open.** The 41 tier 3 entries, mostly results Claude left out because no usable count is printed, have not been confirmed.
 
+### Second batch, set up 27 December 2026
+
+The reviewer approved another 20 papers, listed in [extraction_batch_02.csv](extraction_batch_02.csv). The brief (v1.0), the two passes and the checking page stay the same.
+
+- **Pool.** The 36 papers left under the same rules as the first batch.
+- **Choice.** Only five papers on human predators in water and three on natural predators on land were left, so all eight are in. Six more on human predators on land and six on natural predators in water were drawn at random (Python random, seed 20261228).
+- **No planted errors.** The checking page shows only values Claude extracted. The reviewer decided against adding wrong numbers on purpose, because they could end up in the data.
+
 ## 11. Reporting
 
 The proposed analysis, and open decisions that affect it (such as study quality), are in the draft [analysis plan](analysis_plan.md).
