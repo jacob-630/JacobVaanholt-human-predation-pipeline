@@ -1,6 +1,6 @@
 # Data Extraction Manual
 
-Version 0.4 (draft), 24 December 2026. This manual explains how to extract data from the full texts of papers that pass screening. It follows on from the [screening manual](screening_manual.md): the stages, the three kinds of success measure and the scope rules are defined there and are not repeated here.
+Version 0.5 (draft), 27 December 2026. This manual explains how to extract data from the full texts of papers that pass screening. It follows on from the [screening manual](screening_manual.md): the stages, the three kinds of success measure and the scope rules are defined there and are not repeated here.
 
 The design follows current guidance and evidence on AI-assisted extraction (section 12). Claude takes the place of the first human extractor, and a human reviewer takes the place of the second. Claude extracts each paper in two passes that use different methods, and automatic checks run on every pass. A human reviewer then verifies every number that enters the main analysis against the paper, plus anything flagged and a random sample of the rest. Before the main run, the approach is validated on papers that a human reviewer has extracted independently (section 10).
 
@@ -133,7 +133,10 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | 17e | Optional `contact` stage (hit, struck, hooked) when hits are counted apart from kills. Interim decision, 24 Dec 2026, adopted so extraction can go ahead; the reviewer may overturn it before the main run. Overturning it costs nothing: code can merge contact rows back (attack → kill stays a row of its own). | In an unseen test set, shots → hits → recovered, strikes → hooked → landed and harpoon throws → struck → landed had no stage to go in, and passes split them differently. |
 | 17f | Injuries of captured or landed animals (deep hooking, time to death) are not W rows. | Both passes coded deep-hooking shares of landed fish as wounding prevalence; the screening rules exclude them. |
 | 20 | Every row records `gear_mode`: worked, attended, set, mixed, not stated, or n/a for natural predators. | Gear a person works (casting, jigging, shooting) is closer to active hunting than gear set and left (longlines), which is closer to trapping. The field lets the analysis test whether that matters (section 11) without re-reading papers. Still baited lines a person watches are kept apart as `attended` so they can be put on either side. |
-| 21–24 | A failed attack is not loss; noticed or inspected prey is an encounter, not an approach; invertebrate-only rows are out and mixed totals are flagged; model-predicted kills are out. | Added on 26 December 2026, after the reviewer had extracted the first validation paper and before any Claude pass on the set, so that the reviewer and Claude work from the same written rules. |
+| 21–24 | A failed attack is not loss; noticed or inspected prey is an encounter, not an approach; mixed totals are flagged (invertebrate-only rows were out until v0.11); model-predicted kills are out. | Added on 26 December 2026, after the reviewer had extracted the first validation paper and before any Claude pass on the set, so that the reviewer and Claude work from the same written rules. |
+| 5c3, 5f2, 5f3, 17g, 17h, 22, 23 | Rules added in brief v0.11: hunts that saw prey, conflicting totals, ranges, struck-and-lost base, prey that breaks free, where a count starts, livestock and invertebrate prey. | Decided by the reviewer on 27 December 2026 from the 18 points where the blind extractions of the validation papers disagreed (section 10). |
+| 22 | Rules added in brief v0.12: meetings with groups that had none of the attacked class are left out, meetings without an attack stay in encounter rows, and splits by who was present are sub-groups. | Decided by the reviewer on 27 December 2026 while checking the rows only Claude had found (section 10). |
+| — | Observed counts from the authors' open data may replace model averages or settle conflicting totals. The row is flagged `author data` and the printed figures stay in `notes`. This is done by the reviewer's side after the passes, not by an extraction session. | In one validation paper, neither printed total for hunts with a kill (97 and 80) matched the authors' data (83 of 292 hunts with a record). |
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 
 ## 7. Automatic checks
@@ -246,6 +249,24 @@ The 10 papers and 8 spares are listed in [validation_set.csv](validation_set.csv
 The reviewer extracts each paper on a private form page that saves answers as they are typed (rows: kind, group, stages, tries, successes, printed value, what it measures, unit, gear mode, page, place in the paper). The reviewer does not ask Claude about these papers or see any Claude extraction of them until all ten are done. The answers are exported from the page and converted with `python src/extraction/form_to_reference.py answers.json --out data/interim/validation_reference`, which flags rows with missing tries or text where a number should be. Claude passes A and B are run on the same papers with brief v0.10 in fresh sessions, one per paper and pass, and kept apart from the reviewer until the form is finished. Expected effort: about 20 to 45 minutes per paper.
 
 Go ahead with the main run only if, after human verification, no tier 1 errors remain and recall of P and W rows is at least 95%. If recall is lower, revise the brief and repeat on new papers. Recall is the measure to watch: published studies find that missed numbers are far more common than invented ones.
+
+### First results, 27 December 2026
+
+The reviewer extracted all ten papers (101 rows, 55 of them P). The answers were frozen before Claude ran. Passes A and B then ran with brief v0.10 (`claude-opus-5-6`), 20 fresh sessions in all.
+
+| Measure, P rows | Pass A | Pass B |
+| :-- | --: | --: |
+| Recall, strict (same stage labels and tries) | 63.6% | 61.8% |
+| Recall by content (same result, any stage label or base) | 48 of 55 (87%) | 48 of 55 (87%) |
+| Recall by content after the reviewer ruled on the disagreements | 48 of 51 (94%) | 48 of 51 (94%) |
+
+- The reviewer ruled on 18 disagreements from the papers' own words, without being told which reading came from whom. Four reference rows were removed: two model averages, one failed attack recorded as loss, and one total that included objects that are not prey.
+- The three rows left were two on jellyfish, which brief v0.10 told Claude to leave out, and one on fish, where the reviewer then chose the count that Claude had (1 of 106).
+- These rulings changed the brief, so a rerun on the same ten papers would not be an independent test.
+- **Rows only Claude found.** The reviewer checked 111 extra P rows against the papers' words and page images, in 60 judgements (two covered whole tables). None of the numbers shown was marked wrong. Two of them had been corrected before the check, because Claude's own versions did not follow the paper or the new rules, so 109 of 111 stood as Claude gave them. Five rows, all from one paper, were first marked unsure for usefulness. The reviewer then left out one (meetings with groups that had no calf, the only class attacked) and kept four, three of them as sub-groups of a total.
+- This check does not cover extra rows already removed by the 18 rulings, the paper recounted from open data, or R and S rows, so it is not a full precision figure. The reviewer could see Claude's rows, so it was not blind.
+- **Against the go-ahead rule.** Recall at first reading was below 95%, and the later figures rest on rules settled on the same papers. The rule above therefore still asks for a repeat on new papers with the revised brief.
+- **Incident.** One pass B session saw part of the pass A output for its paper in a process list. It reported that its own file was already saved. Later runs must keep the passes apart.
 
 ## 11. Reporting
 
