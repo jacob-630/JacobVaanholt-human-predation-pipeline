@@ -268,6 +268,16 @@ The reviewer extracted all ten papers (101 rows, 55 of them P). The answers were
 - **Against the go-ahead rule.** Recall at first reading was below 95%, and the later figures rest on rules settled on the same papers. The rule above therefore still asks for a repeat on new papers with the revised brief.
 - **Incident.** One pass B session saw part of the pass A output for its paper in a process list. It reported that its own file was already saved. Later runs must keep the passes apart.
 
+### Repeat on new papers, set up 27 December 2026
+
+The reviewer agreed to repeat the test on five new papers, marked `repeat test` in [validation_set.csv](validation_set.csv). This plan was written before the reviewer or Claude had extracted any of them.
+
+- **Papers.** Four spares from the list of 24 December: turtle-dove hunting (HT_0003), alligators (NA_0930), whaling (HA_0956) and fur seals (NA_0946). The only spare on natural predators on land gives kill rates without tries, so it can't test P rows. Chimpanzee hunts (NT_0935) were chosen instead, because the full-text screening note says the paper counts attempted and successful hunts.
+- **Method.** As in section 10, with brief v0.12. The reviewer's form carries the same rules. The reviewer finishes all five papers before any Claude pass on them is run. Passes A and B run in separate containers.
+- **Measure.** Recall of the reviewer's P and W rows, by content, after the reviewer has ruled on disagreements. A row counts as found if either pass has it, because the main run also combines the two passes. Strict matches, each pass alone and recall before the rulings are reported as well.
+- **Go-ahead.** At least 95%, with no tier 1 errors left after human verification. With only about 20 to 40 rows expected, one or two missed rows decide the result, so the number of rows is reported next to the percentage.
+- Set gear (longlines) is still not tested.
+
 ## 11. Reporting
 
 The proposed analysis, and open decisions that affect extraction (contact stage, prey called into range, study quality), are in the draft [analysis plan](analysis_plan.md).
