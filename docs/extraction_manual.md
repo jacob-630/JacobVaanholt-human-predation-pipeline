@@ -125,12 +125,12 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | 8 | Misaligned tables: fix alignment only by arithmetic with other numbers in the paper (totals that recombine, n × % giving whole counts); flag `alignment reconstructed`. If no single alignment fits, reject. | A 220-dpi page image did not settle a turkey table with 8 values for 9 years; recombining private and state land into the statewide table did, and three passes reached the same answer independently. |
 | 9 | Figures only when the number is nowhere else; `figure-read`. | Figure readings are approximate. |
 | 13, 18b | Party success is kept apart from hunter success (flag `party`). | 30% of parties vs 11% of hunters in the same paper. |
-| 15 | Calling or luring: prey answering = encounter, prey brought within range = approach. Interim decision, 24 Dec 2026, adopted so extraction can go ahead; the reviewer may overturn it before the main run. | Passes split between approach and attack for turkeys called within 36.5 m with no shot fired. |
+| 15 | Calling or luring: prey answering = encounter, prey brought within range = approach. Adopted 24 Dec 2026, confirmed by the reviewer on 27 Dec 2026. The rows are flagged `called prey` (brief v1.0). | Passes split between approach and attack for turkeys called within 36.5 m with no shot fired. |
 | 16 | Model outputs, test statistics and p-values are never rows. | A zero-inflation parameter looks like "% zero-catch trips" but isn't. |
 | 17b | Four aggregation values only; no "single value". | "Single value" was used for both pooled percentages and means, and caused most remaining disagreements. |
 | 17c | `n_success` always counts successes. | Two passes stored 35 (failures) and 81 (successes) for the same printed 30%. |
 | 17d | W rows need the number of animals examined. | Wound counts without a denominator are not prevalence. |
-| 17e | Optional `contact` stage (hit, struck, hooked) when hits are counted apart from kills. Interim decision, 24 Dec 2026, adopted so extraction can go ahead; the reviewer may overturn it before the main run. Overturning it costs nothing: code can merge contact rows back (attack → kill stays a row of its own). | In an unseen test set, shots → hits → recovered, strikes → hooked → landed and harpoon throws → struck → landed had no stage to go in, and passes split them differently. |
+| 17e | Optional `contact` stage (hit, struck, hooked) when hits are counted apart from kills. Adopted 24 Dec 2026, confirmed by the reviewer on 27 Dec 2026. Code can still merge contact rows back (attack → kill stays a row of its own). | In an unseen test set, shots → hits → recovered, strikes → hooked → landed and harpoon throws → struck → landed had no stage to go in, and passes split them differently. |
 | 17f | Injuries of captured or landed animals (deep hooking, time to death) are not W rows. | Both passes coded deep-hooking shares of landed fish as wounding prevalence; the screening rules exclude them. |
 | 20 | Every row records `gear_mode`: worked, attended, set, mixed, not stated, or n/a for natural predators. | Gear a person works (casting, jigging, shooting) is closer to active hunting than gear set and left (longlines), which is closer to trapping. The field lets the analysis test whether that matters (section 11) without re-reading papers. Still baited lines a person watches are kept apart as `attended` so they can be put on either side. |
 | 21–24 | A failed attack is not loss; noticed or inspected prey is an encounter, not an approach; mixed totals are flagged (invertebrate-only rows were out until v0.11); model-predicted kills are out. | Added on 26 December 2026, after the reviewer had extracted the first validation paper and before any Claude pass on the set, so that the reviewer and Claude work from the same written rules. |
@@ -139,6 +139,8 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | 11, 17g, 22, 23 | Rules added in brief v0.13: "shot" animals that were hit start at contact; attempts defined by a strike start at attack; unidentified prey is flagged. | Decided by the reviewer on 27 December 2026 after the repeat test (section 10). |
 | — | Rows flagged `mixed prey` stay in the main analysis when the prey that was identified is almost all wild vertebrates (836 of 841 captures in the fur seal paper). Rows flagged `prey not identified` are used only in a sensitivity analysis. | Decided by the reviewer on 27 December 2026. In the alligator paper no prey could be identified. |
 | — | Observed counts from the authors' open data may replace model averages or settle conflicting totals. The row is flagged `author data` and the printed figures stay in `notes`. This is done by the reviewer's side after the passes, not by an extraction session. | In one validation paper, neither printed total for hunts with a kill (97 and 80) matched the authors' data (83 of 292 hunts with a record). |
+| — | Rows kept outside the main averages: papers that describe only one or two hunts, animals killed per group met (this can be more than 1), and success percentages with no counts behind them (held until the authors send the counts). | Decided by the reviewer on 27 December 2026 in the first batch. Single hunts are often written up because something notable happened. |
+| — | When a printed total does not match its own rows, the sum of the rows is used if another table in the paper agrees with it. When the text and a table differ, the table is used if its columns add up. Tries with an unknown outcome are left out of the count. | Decided by the reviewer on 27 December 2026 in the first batch (NT_X59, HA_X246, NT_1092). |
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 
 ## 7. Automatic checks
@@ -292,16 +294,45 @@ The reviewer's answers (43 rows, all P) were frozen before any Claude pass. Pass
 
 - **The one different count** was the reviewer's: 7 of 7 colobus hunts, where the paper's Table 1 prints 13 attempted. The reviewer corrected it to 13. The figure to report is the one before rulings.
 - **Stage labels** explain the other 25 strict mismatches. In 16 dove rows "shot" means birds that were hit, so the start is contact. In 9 fur seal rows the paper defines an attempt by "a striking behavior", so the start is attack. The reviewer chose Claude's label in both cases. Both rulings, and one on unidentified prey, are in brief v0.13. They spell out how Claude already read the rules, so the test was not run again.
-- **Rows only Claude found.** Three chimpanzee rows (8 of 19 hunts in a focal study, 9 of 11 solo and 60 of 78 group colobus hunts) were accepted by the reviewer. A mean daily loss rate for doves and 16 fur seal rows by prey size, partly measured from a graph, are kept in the data but not in the main totals, because they cover the same animals as rows already there. The reviewer has not confirmed checking these rows against the papers, so the second go-ahead condition (no tier 1 errors after human verification) is still open.
+- **Rows only Claude found.** Three chimpanzee rows (8 of 19 hunts in a focal study, 9 of 11 solo and 60 of 78 group colobus hunts) were accepted by the reviewer. A mean daily loss rate for doves and 16 fur seal rows by prey size, partly measured from a graph, are kept in the data but not in the main totals, because they cover the same animals as rows already there. The reviewer checked the three chimpanzee rows against the paper on 27 December and all three are right, so no known tier 1 errors remain and both go-ahead conditions are met. The dove and seal rows outside the main totals have not been checked by a person.
 - **Change from the plan.** The passes did not run in separate containers. All pass A sessions finished, and their files were moved away, before pass B began.
 - **Blinding problem, repeat test.** The first pass A sessions had been handed the reviewer's recent chat messages as background, including the answers for whaling and fur seals. Those two papers were run again, both passes, from a separate thread, after a probe session reported that it could see no answers. The other three papers' sessions reported no answers for their own paper. Only these clean runs are scored.
 - **Blinding problem, first test.** The same thing probably happened for the last five papers of the first test (HT_0476, NA_0957, HT_1240, HA_0349, NT_0168), whose answers were in chat just before the passes began. It can't be checked now. The answers for the first five papers had been sent hours earlier; there, Claude found 35 of 42 rows (83%) before the rulings. The repeat is therefore the main validation result.
 - **For the main run,** start passes from a thread that holds no extracted answers, and probe one session's starting context before each batch.
 - **Limits.** Five papers and 43 rows, 16 of them from one table. Set gear, scanned papers and wounding (W) rows are not in the repeat.
 
+### First batch of the main run, set up 27 December 2026
+
+The reviewer approved a first batch of 20 papers, not the full run. They are listed in [extraction_batch_01.csv](extraction_batch_01.csv), with brief v1.0. The batch shows how much checking the main run makes and covers two things the tests did not: set gear and a scanned paper.
+
+- **Pool.** Papers whose full-text decision is settled as an include with stage or wounding data, that Claude may read, and that were in neither test nor the pipeline trials.
+- **Choice.** Five each for human and natural predators, on land and in water, sorted by what the paper studies and not by the search that found it. A vertical longline paper (HA_X246) and a scanned leopard paper (NT_X59) were chosen on purpose. The other 18 were drawn at random (Python random, seed 20261227).
+
+### Results of the first batch, 27 December 2026
+
+Passes A and B used `claude-opus-5-6` and brief v1.0. They ran from a thread that held no extracted answers. The two passes gave 576 and 631 rows, of which 562 matched (557 exactly, 5 after rounding). Most rows found by one pass only were one extra stage span in the longline table.
+
+The reviewer then checked the numbers on a page that showed one value (or one table row or block) at a time beside a picture of its source, with the number marked.
+
+| Measure | Result |
+| :-- | --: |
+| Screens answered | 235 (220 with values, 15 questions) |
+| Values marked wrong | 0 of 220 (95% interval 0 to 1.7%) |
+| P and W rows covered | 457 of 457 |
+| R and S rows covered | 47 of 181 |
+| Rows ready for the main analysis | 406, from 12 of the 20 papers |
+| Active checking time | about 1 hour, or 3 minutes a paper |
+
+- **Second look.** The save times showed that 44 of the value screens had been answered in under 2 seconds, or under 10 seconds for a block of the longline table. The reviewer went through those 44 again, at a median of 11 seconds each, and marked all of them right. The checking time includes this.
+- **Not sure.** Nine values were marked not sure, all kills per monkey group in HT_1165. The question was where to use them, not the numbers. They stay outside the main averages.
+- **Added later the same day.** The table includes 26 screens answered after the first 209. NA_0073 (kingfishers) prints its observed success rates only in an online supplement, so both passes were run again with it. They agreed on all 12 rows (343 successes in 628 observations, split once by species and once by habitat). The rows stay outside the main averages, because the paper does not say whether one observation is one attempt, and four of the five species also ate invertebrates that are not separated from fish. The other 13 screens were the last unchecked rates from the scanned leopard paper (NT_X59).
+- **The 15 questions.** The reviewer chose the option Claude suggested every time. The decisions that apply to other papers are in the table in section 6.
+- **Limits.** The reviewer saw Claude's number and the marked source together, so an error could be missed because the answer was already in view. This error rate can't show how many errors such a check would catch. The rows are not independent: 272 of the 406 come from one longline table.
+- **Still open.** The 41 tier 3 entries, mostly results Claude left out because no usable count is printed, have not been confirmed.
+
 ## 11. Reporting
 
-The proposed analysis, and open decisions that affect extraction (contact stage, prey called into range, study quality), are in the draft [analysis plan](analysis_plan.md).
+The proposed analysis, and open decisions that affect it (such as study quality), are in the draft [analysis plan](analysis_plan.md).
 
 The thesis methods should state:
 
