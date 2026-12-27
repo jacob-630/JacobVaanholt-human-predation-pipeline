@@ -139,6 +139,8 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | 11, 17g, 22, 23 | Rules added in brief v0.13: "shot" animals that were hit start at contact; attempts defined by a strike start at attack; unidentified prey is flagged. | Decided by the reviewer on 27 December 2026 after the repeat test (section 10). |
 | — | Rows flagged `mixed prey` stay in the main analysis when the prey that was identified is almost all wild vertebrates (836 of 841 captures in the fur seal paper). Rows flagged `prey not identified` are used only in a sensitivity analysis. | Decided by the reviewer on 27 December 2026. In the alligator paper no prey could be identified. |
 | — | Observed counts from the authors' open data may replace model averages or settle conflicting totals. The row is flagged `author data` and the printed figures stay in `notes`. This is done by the reviewer's side after the passes, not by an extraction session. | In one validation paper, neither printed total for hunts with a kill (97 and 80) matched the authors' data (83 of 292 hunts with a record). |
+| — | Rows kept outside the main averages: papers that describe only one or two hunts, animals killed per group met (this can be more than 1), and success percentages with no counts behind them (held until the authors send the counts). | Decided by the reviewer on 27 December 2026 in the first batch. Single hunts are often written up because something notable happened. |
+| — | When a printed total does not match its own rows, the sum of the rows is used if another table in the paper agrees with it. When the text and a table differ, the table is used if its columns add up. Tries with an unknown outcome are left out of the count. | Decided by the reviewer on 27 December 2026 in the first batch (NT_X59, HA_X246, NT_1092). |
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 
 ## 7. Automatic checks
@@ -305,6 +307,27 @@ The reviewer approved a first batch of 20 papers, not the full run. They are lis
 
 - **Pool.** Papers whose full-text decision is settled as an include with stage or wounding data, that Claude may read, and that were in neither test nor the pipeline trials.
 - **Choice.** Five each for human and natural predators, on land and in water, sorted by what the paper studies and not by the search that found it. A vertical longline paper (HA_X246) and a scanned leopard paper (NT_X59) were chosen on purpose. The other 18 were drawn at random (Python random, seed 20261227).
+
+### Results of the first batch, 27 December 2026
+
+Passes A and B used `claude-opus-5-6` and brief v1.0. They ran from a thread that held no extracted answers. The two passes gave 576 and 631 rows, of which 562 matched (557 exactly, 5 after rounding). Most rows found by one pass only were one extra stage span in the longline table.
+
+The reviewer then checked the numbers on a page that showed one value (or one table row or block) at a time beside a picture of its source, with the number marked.
+
+| Measure | Result |
+| :-- | --: |
+| Screens answered | 209 (195 with values, 14 questions) |
+| Values marked wrong | 0 of 195 (95% interval 0 to 1.9%) |
+| P and W rows covered | 445 of 445 |
+| R and S rows covered | 34 of 181 |
+| Rows ready for the main analysis | 406, from 12 of the 20 papers |
+| Active checking time | about 1 hour, or 3 minutes a paper |
+
+- **Second look.** The save times showed that 44 of the value screens had been answered in under 2 seconds, or under 10 seconds for a block of the longline table. The reviewer went through those 44 again, at a median of 11 seconds each, and marked all of them right. The checking time includes this.
+- **Not sure.** Nine values were marked not sure, all kills per monkey group in HT_1165. The question was where to use them, not the numbers. They stay outside the main averages.
+- **The 14 questions.** The reviewer chose the option Claude suggested every time. The decisions that apply to other papers are in the table in section 6.
+- **Limits.** The reviewer saw Claude's number and the marked source together, so an error could be missed because the answer was already in view. This error rate can't show how many errors such a check would catch. The rows are not independent: 272 of the 406 come from one longline table.
+- **Still open.** (1) 13 rates from the scanned leopard paper (NT_X59) have not been checked, although section 8 asks for every row of a scanned paper. (2) The 41 tier 3 entries, mostly results Claude left out because no usable count is printed, have not been confirmed. (3) NA_0073 prints its observed success rates only in an online supplement, which has not been read yet.
 
 ## 11. Reporting
 
