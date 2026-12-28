@@ -141,6 +141,8 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | — | Observed counts from the authors' open data may replace model averages or settle conflicting totals. The row is flagged `author data` and the printed figures stay in `notes`. This is done by the reviewer's side after the passes, not by an extraction session. | In one validation paper, neither printed total for hunts with a kill (97 and 80) matched the authors' data (83 of 292 hunts with a record). |
 | — | Rows kept outside the main averages: papers that describe only one or two hunts, animals killed per group met (this can be more than 1), and success percentages with no counts behind them (held until the authors send the counts). | Decided by the reviewer on 27 December 2026 in the first batch. Single hunts are often written up because something notable happened. |
 | — | When a printed total does not match its own rows, the sum of the rows is used if another table in the paper agrees with it. When the text and a table differ, the table is used if its columns add up. Tries with an unknown outcome are left out of the count. | Decided by the reviewer on 27 December 2026 in the first batch (NT_X59, HA_X246, NT_1092). |
+| — | Also kept outside the main averages: results counted per dive when the dive starts before prey is met, counts scaled up from a survey to a whole region when the real sample size is not printed, a number of shots that is inferred and not printed, and results for a species that is protected from hunting. | Decided by the reviewer on 27 December 2026 in the second batch (NA_0641, HT_0004, HT_1071, HT_0294). |
+| — | A hunter's "harvest opportunity" is the approach stage. A try may be a hunter's day, or a hunter who fired, when the paper gives nothing finer. The unit is noted. | Decided by the reviewer on 27 December 2026 in the second batch (HT_1069, HT_1612). |
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 
 ## 7. Automatic checks
@@ -328,7 +330,7 @@ The reviewer then checked the numbers on a page that showed one value (or one ta
 - **Added later the same day.** The table includes 26 screens answered after the first 209. NA_0073 (kingfishers) prints its observed success rates only in an online supplement, so both passes were run again with it. They agreed on all 12 rows (343 successes in 628 observations, split once by species and once by habitat). The rows stay outside the main averages, because the paper does not say whether one observation is one attempt, and four of the five species also ate invertebrates that are not separated from fish. The other 13 screens were the last unchecked rates from the scanned leopard paper (NT_X59).
 - **The 15 questions.** The reviewer chose the option Claude suggested every time. The decisions that apply to other papers are in the table in section 6.
 - **Limits.** The reviewer saw Claude's number and the marked source together, so an error could be missed because the answer was already in view. This error rate can't show how many errors such a check would catch. The rows are not independent: 272 of the 406 come from one longline table.
-- **Still open.** The 41 tier 3 entries, mostly results Claude left out because no usable count is printed, have not been confirmed.
+- **Results left out.** The 41 tier 3 entries, mostly results Claude left out because no usable count is printed, were put on the second batch's checking page. The reviewer agreed that all of them stay out, one after discussion (a figure of model estimates in NT_1260).
 
 ### Second batch, set up 27 December 2026
 
@@ -337,6 +339,29 @@ The reviewer approved another 20 papers, listed in [extraction_batch_02.csv](ext
 - **Pool.** The 36 papers left under the same rules as the first batch.
 - **Choice.** Only five papers on human predators in water and three on natural predators on land were left, so all eight are in. Six more on human predators on land and six on natural predators in water were drawn at random (Python random, seed 20261228).
 - **No planted errors.** The checking page shows only values Claude extracted. The reviewer decided against adding wrong numbers on purpose, because they could end up in the data.
+
+### Results of the second batch, 27 December 2026
+
+Passes A and B used `claude-opus-5-6` and brief v1.0, again from a thread that held no extracted answers. They gave 570 and 564 rows, of which 524 had identical numbers. In another 17, read from a graph in HT_0004, the two passes differed by at most 0.1 percentage points. The rest were mostly extra splits or worked-out averages that only one pass recorded.
+
+| Measure | Result |
+| :-- | --: |
+| Screens answered | 256 (217 with values, 10 questions, 29 lists of results left out) |
+| Values marked right at first | 211 of 217 |
+| Values marked wrong at first | 4 of 217 |
+| Values marked not sure at first | 2 of 217 |
+| Values changed after going back to the paper | 0 of 217 (95% interval 0 to 1.7%) |
+| P and W rows covered | 463 of 463 |
+| R and S rows covered | 16 of 108 |
+| Rows ready for the main analysis | 114, from 14 of the 20 papers |
+| Active checking time | about 95 minutes, or 5 minutes a paper |
+
+- **The four marked wrong.** Claude went back to each paper and explained its reading, and the reviewer then agreed to keep all four numbers. In HA_0343 the question was which attacks count as tries (32 of 68 with a hook in the bite, or 32 of all 78). In NA_0641 it was how one sentence gives different counts (62 of 87 dives that met a fish, or 62 of all 275). In HA_0620 it was whether the lost whales are part of the printed catch. The results section can be read either way, but the methods say losses were "calculated as a percentage of those that were landed", so the lost whales are added (4 of 130 and 15 of 669).
+- **The two not sure.** In HA_0343, 0 of 10 fish that bit a part of the bait without a hook were caught. This is kept as a side detail. In HT_0294, 1,163 is read as all wildlife encounters. The wording is slightly ambiguous, so the six counts built on it are approximate, while the printed percentages do not depend on it.
+- **Questions and left-out results.** The reviewer chose the option Claude suggested for all 10 questions, and agreed that everything on the 29 lists stays out, two lists after discussion.
+- **A wrong reason on one screen.** The second NA_0811 screen gave another paper's reason for keeping the row outside the main averages. The number was right, and the row stays outside because the paper follows one shark and three sightings.
+- **Set aside.** Five printed figures that conflict with a table or with the paper's own counts were replaced by the table or the counts (HA_0343 twice, HT_0089, NA_0460, NA_0934).
+- **Limits.** As in the first batch, the reviewer saw Claude's number beside the source. The outcome for the four values rests on a discussion in which Claude defended its own reading, so the first count is reported as well. The 114 rows are not independent: 41 come from one paper on embedded pellets, and totals and their splits are both included.
 
 ## 11. Reporting
 
