@@ -15,7 +15,7 @@ Started 24 December 2026. This is the dated record of what Claude (an AI model m
 | Title and abstract screening | Labelled most records in ASReview using the [screening manual](screening_manual.md). Screened the wider search and the reference lists outside ASReview | See section 2 |
 | Checks after screening | Ran them | Decided every label change that followed |
 | Full-text screening | Started 24 December | Planned: a random 25% judged blind, plus every unclear paper |
-| Data extraction | Tested, then a first batch of 20 papers extracted twice on 27 December. The rest of the main run has not started | Checks every number in the main analysis ([extraction manual](extraction_manual.md), section 10) |
+| Data extraction | Tested, then two batches of 20 papers extracted twice on 27 December. The rest of the main run has not started | Checks every number in the main analysis ([extraction manual](extraction_manual.md), section 10) |
 
 ## 2. How many screening decisions had human input
 
@@ -153,6 +153,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | 27 Dec | Repeat of the blind extraction test on five new papers. The reviewer extracted them and reports finding and pulling the numbers personally; Claude copied the answers from chat into the form unchanged, and they were frozen. Claude Opus 5.6 then extracted each paper twice with brief v0.12. Each pass matched 42 of 43 stage results before any ruling; the reviewer corrected the other one after Claude pointed to the paper's table. Two papers had to be run again from a separate thread, because the first sessions had been handed the reviewer's answers from chat. The same probably happened to five papers in the first test. The reviewer decided four open points, all as Claude suggested, and checked three further results that only Claude had found against the paper; all three were right. Claude wrote the decisions into brief v0.13. Details in the extraction manual, section 10 |
 | 27 Dec | First batch of the main extraction, 20 papers. Claude Opus 5.6 (`claude-opus-5-6`) extracted each paper twice in fresh sessions with brief v1.0, compared the passes and built a checking page that shows each value beside its source. The reviewer answered all 209 screens: none of the 195 values was marked wrong, and nine were marked not sure about where to use them. The reviewer also settled 14 questions, each as Claude suggested. Claude noticed from the save times that 44 screens had been answered within seconds, and the reviewer checked those again; all were right. Claude wrote the final records from these answers. The results Claude left out are still to be checked. Details in the extraction manual, section 10 |
 | 27 Dec | Two additions to the first batch. The reviewer supplied the online supplement of one paper (NA_0073), and Claude Opus 5.6 (`claude-opus-5-6`) extracted that paper twice more with it, in fresh sessions with brief v1.0. The passes agreed on all 12 results. The reviewer checked these and the last 13 rates from the scanned paper (NT_X59) beside their sources and marked all 25 right, and kept the 12 outside the main averages, as Claude suggested. Claude updated the final records |
+| 27 Dec | Second batch of the main extraction, 20 papers. Claude Opus 5.6 (`claude-opus-5-6`) extracted each paper twice in fresh sessions with brief v1.0, compared the passes and built the same kind of checking page. The page held no planted errors, by the reviewer's decision. The reviewer answered all 256 screens: 211 of 217 values were marked right, four wrong and two not sure. Claude went back to the papers and explained its reading of those six, and the reviewer agreed to keep every number. The reviewer also settled 10 questions, each as Claude suggested, and agreed with what Claude had left out of both batches. Claude then wrote the final records. Details in the extraction manual, section 10 |
 
 ## 7. Where practice differed from the written plan
 
@@ -179,6 +180,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | Blind extraction test, passes A and B | 27 Dec | Opus 5.6 | Model name saved in each output file |
 | Repeat test on five papers, passes A and B | 27 Dec | Opus 5.6 | Model name saved in each output file |
 | First extraction batch of 20 papers, passes A and B, comparison and checking page | 27 Dec | Opus 5.6 | Model name saved in each output file; session records |
+| Second extraction batch of 20 papers, passes A and B, comparison and checking page | 27 Dec | Opus 5.6 | Model name saved in each output file; session records |
 
 Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extraction run, the exact name is saved with every pass.
 
