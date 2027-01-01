@@ -14,7 +14,7 @@ Started 24 December 2026. This is the dated record of what Claude (an AI model m
 | Rules and flowchart | Drafted them | Decided the rules, item by item, and later rulings as cases came up |
 | Title and abstract screening | Labelled most records in ASReview using the [screening manual](screening_manual.md). Screened the wider search and the reference lists outside ASReview | See section 2 |
 | Checks after screening | Ran them | Decided every label change that followed |
-| Full-text screening | Started 24 December | Planned: a random 25% judged blind, plus every unclear paper |
+| Full-text screening | Read 260 papers, and each excluded one twice. The rest wait for access or licence answers | Judged 78 papers blind, 70 of them from a random 25% sample, and settled every open paper |
 | Data extraction | Tested, then two batches of 20 papers extracted twice on 27 December. The rest of the main run has not started | Checks every number in the main analysis ([extraction manual](extraction_manual.md), section 10) |
 
 ## 2. How many screening decisions had human input
@@ -69,7 +69,7 @@ The reviewer also spot-checked Claude's decisions during screening. Those checks
 | Two blind practice sets | 24 Dec | 22 of 30 matched (section 4) | Yes, but small and not a counted check |
 | Known-papers test | 24 Dec | 59 of 62 kept (section 5) | Partly. Reviews chose the studies, but Claude built the list |
 | Outside reader | Planned | **Not done.** No reader found yet (section 5) | Yes |
-| Blind full-text check | Under way | No result yet | Yes |
+| Blind full-text check | 24 Dec to 1 Jan | 27 of 36 firm pairs matched, in the random sample (end of section 5) | Yes |
 
 ## 4. The blind check that was stopped
 
@@ -125,6 +125,22 @@ Limits: both steps were designed after seeing which known studies had been misse
 
 **Disagreements (planned).** The reviewer judges what the outside reader marks, without knowing who gave which answer.
 
+**Blind full-text check (done, 1 January 2027).** The reviewer read 78 papers without seeing Claude's decision. Of these, 70 came from a random 25% sample (107 drawn, 37 not judged because their licences did not allow AI reading). The other 8 were added because Claude had not settled them. Only answers given before any suggestion are counted.
+
+| Random sample, first answers | Papers |
+| :-- | :-- |
+| Judged | 70 |
+| Reviewer unsure | 29 |
+| Reviewer firm, Claude not settled | 5 |
+| Both firm | 36 |
+| Same answer on in or out | 27 (75%, exact 95% interval 58 to 88%; Cohen's kappa 0.34) |
+| Same category too | 20 |
+
+- **Where they differed.** Of the 9 opposite answers, Claude kept 8 and the reviewer 1. Seven of the 8 are papers with kill or attempt rates and no failures. Of 19 papers Claude placed in the main data, the reviewer kept 18.
+- **Claude's errors.** After a second look, Claude's suggestion moved to the reviewer's answer for 3 of the 9 (NA 589, NA 603, NT 1227). Claude's reason for excluding HT 658 was wrong, though the paper stayed out as a review.
+- **Unsure answers.** After seeing the scores, the reviewer said that many of the unsure papers had leaned towards exclude. Counting all 29 as exclusions would give 29 of 58 (50%). After discussion, 22 of the 29 were included and 7 excluded.
+- **Limits.** Only 5 firm exclusions by Claude met a firm answer, and 4 matched, so this says little about papers wrongly excluded. Both of Claude's readings of an excluded paper came from the same model. Later agreement is not evidence of accuracy, because the reviewer had seen Claude's suggestion.
+
 ## 6. Dated log
 
 | Date (2026) | Entry |
@@ -154,6 +170,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | 27 Dec | First batch of the main extraction, 20 papers. Claude Opus 5.6 (`claude-opus-5-6`) extracted each paper twice in fresh sessions with brief v1.0, compared the passes and built a checking page that shows each value beside its source. The reviewer answered all 209 screens: none of the 195 values was marked wrong, and nine were marked not sure about where to use them. The reviewer also settled 14 questions, each as Claude suggested. Claude noticed from the save times that 44 screens had been answered within seconds, and the reviewer checked those again; all were right. Claude wrote the final records from these answers. The results Claude left out are still to be checked. Details in the extraction manual, section 10 |
 | 27 Dec | Two additions to the first batch. The reviewer supplied the online supplement of one paper (NA_0073), and Claude Opus 5.6 (`claude-opus-5-6`) extracted that paper twice more with it, in fresh sessions with brief v1.0. The passes agreed on all 12 results. The reviewer checked these and the last 13 rates from the scanned paper (NT_X59) beside their sources and marked all 25 right, and kept the 12 outside the main averages, as Claude suggested. Claude updated the final records |
 | 27 Dec | Second batch of the main extraction, 20 papers. Claude Opus 5.6 (`claude-opus-5-6`) extracted each paper twice in fresh sessions with brief v1.0, compared the passes and built the same kind of checking page. The page held no planted errors, by the reviewer's decision. The reviewer answered all 256 screens: 211 of 217 values were marked right, four wrong and two not sure. Claude went back to the papers and explained its reading of those six, and the reviewer agreed to keep every number. The reviewer also settled 10 questions, each as Claude suggested, and agreed with what Claude had left out of both batches. Claude then wrote the final records. Details in the extraction manual, section 10 |
+| 1 Jan 2027 | Blind full-text check finished (section 5). Claude Opus 5.6 (`claude-opus-5-6`) had read 260 papers between 24 and 26 December, and its decisions on the form papers stayed sealed until the last blind answer was saved. The reviewer then settled the open papers after seeing Claude's suggestions, the last 25 in one approval of the whole list. Rules 60 to 62 added (manual v1.7). Result: 199 papers included (107 main, 65 rates, 27 context) and 61 excluded. No person has looked at the full text of 35 of the 61 |
 
 ## 7. Where practice differed from the written plan
 
@@ -181,6 +198,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | Repeat test on five papers, passes A and B | 27 Dec | Opus 5.6 | Model name saved in each output file |
 | First extraction batch of 20 papers, passes A and B, comparison and checking page | 27 Dec | Opus 5.6 | Model name saved in each output file; session records |
 | Second extraction batch of 20 papers, passes A and B, comparison and checking page | 27 Dec | Opus 5.6 | Model name saved in each output file; session records |
+| Full-text screening, comparison with the blind forms | 24 to 26 Dec, 1 Jan | Opus 5.6 | Session records |
 
 Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extraction run, the exact name is saved with every pass.
 

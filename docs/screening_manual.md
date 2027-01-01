@@ -1,6 +1,6 @@
 # Screening manual
 
-Version 1.6, 24 December 2026 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods; 1.4 adds rule 41, the success-or-failure rule for human modules, see section 14; 1.5 adds rules 42-59 from the last screening rounds, the stopping rule and its checks, and updates section 11 to match how AI screening was done; 1.6 records the rulings of 24 December, see section 14). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
+Version 1.7, 1 January 2027 (1.1 adds rule 34 on gear trials; 1.2 revises rules 1, 3, 25 and 29 and adds rules 35-39 after in-app screening; 1.3 revises rule 14 on bushmeat and adds rule 40 on mixed methods; 1.4 adds rule 41, the success-or-failure rule for human modules, see section 14; 1.5 adds rules 42-59 from the last screening rounds, the stopping rule and its checks, and updates section 11 to match how AI screening was done; 1.6 records the rulings of 24 December, see section 14; 1.7 adds rules 60-62 for full-text screening). This manual explains how to screen records for the systematic review of predation success by human and natural predators. A second reviewer, or an AI model, should be able to follow it without further instructions. The short version is in [screening_criteria.md](screening_criteria.md), and the flowchart is in [figures/screening_flowchart.png](figures/screening_flowchart.png). If the two documents ever disagree, this manual applies.
 
 ## Contents
 
@@ -169,6 +169,14 @@ Decided by human review between 20 and 22 December 2026, as the cases came up.
 | 57 | Animals admitted to wildlife rehabilitation centres are excluded, even with gunshot injuries. | Patients are not a sample of the population. |
 | 58 | Hunts recalled in interviews with no count of hunts are excluded. | There is no denominator. |
 | 59 | Books, book chapters and handbook entries are excluded. | Their data come from other sources and access is poor. |
+
+### Added in version 1.7 (full-text screening)
+
+| # | Rule | Rationale |
+| :-- | :-- | :-- |
+| 60 | **Human modules (HT, HA) only.** Animals killed per hunter per year or season, with no days, trips or failures, is excluded at full text. | It is not a rate per unit of effort, and it can't be compared with kills per day. |
+| 61 | Observed values that appear only in a graph or a public data file are included. Values read off a graph are marked approximate at extraction. Values that exist only inside a fitted model are still excluded (rule 23). | The data are real. Only the way they are printed differs. |
+| 62 | An attempt rate taken only from clips of hunts already under way is excluded, unless the clips also show outcomes. | The time between hunts is missing, so the rate comes out too high. |
 
 ### Process
 
@@ -393,3 +401,21 @@ No title and abstract label changed. How the AI screening was checked is in [ai_
 **Result.** Two records were kept after human review: HT 1111, embedded shotgun pellets in live-caught eiders (wounding, small sample), and NA 1082, feeding trials with largemouth bass in two wetlands. The NA 1082 abstract does not say whether the fish were enclosed, so the full text must settle that (enclosed prey is out). The others were excluded, including 53 without an abstract that human review had ruled out on 22 December.
 
 **Meaning.** By this reading, the stopping rule had missed two papers out of 1,419. Claude read them, so this is not an independent check. The labels are kept outside ASReview, so its record still shows where the rule was met. Counts are in the [AI use log](ai_use_log.md), section 9.
+
+### 1 January 2027: rulings after the blind full-text check
+
+No title and abstract label changed. Scores are in the [AI use log](ai_use_log.md), section 5.
+
+**New rules 60 to 62.** They settle papers that were left open until all seven blind forms were finished, so that a ruling could not steer the answers. First cases:
+
+- **Rule 60, out:** HT 65, 240, 1291, 1309 and 1723.
+- **Rule 61, in:** NT 373, NT X87, HT 303 (context) and HT 1485. Out, because the values exist only in models: NT 585 and NA 589.
+- **Rule 62, out:** HA 587.
+
+**Kill rates with no failures stay in as rates (rules 22 and 41).** The reviewer had left out several of these when reading blind, and agreed afterwards to keep to the rule: NT 0, NT 132, NT 639 and HT 584. A share of encounters, hooked fish or hunts is a stage proportion, not a rate, so HT 1628, HA 514, HA 1419 and HA X20 moved to the main data.
+
+**Wounding needs animals as the denominator (rule 25).** HA 1033 gives the share of scars that came from gunshots, not the share of whales, so it is out.
+
+**Pooled data from other studies (rule 27).** At full text such a paper is excluded as a review, and only its reference list is used: HT 658 and NA 1057.
+
+**Exception to rule 47.** NT 1227 reports one wild boar attack told by an eyewitness, on rabbits fed by tourists. A single attack would normally be included. This one was left out because the authors did not see it and the prey was not behaving as wild prey.
