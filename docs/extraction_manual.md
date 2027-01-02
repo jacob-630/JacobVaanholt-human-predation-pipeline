@@ -415,7 +415,7 @@ The 33 settled main-data papers that were left at that point were extracted as o
 - **Shared videos.** NA_0982 and NA_0185 seem to report the same seven sailfish schools, so only NA_0982 is in the main averages. NA_0185 was moved outside and the change is logged. Three striped marlin papers may share videos (NA_0460, NA_0982, NA_1163), and only NA_0460 is used.
 - **The rule for attacks.** It was agreed after the checking page was made, and was applied to the final records. Casts in HA_0475 and first-shot kills in HT_0181 became side results where a later stage or all kills are available. HT_0181 and HT_X21 are flagged `per shot`.
 - **Not fully blind.** The extraction brief uses one result of NT_1265 (34 of 48) as an example.
-- **Speed.** Checking was faster than in earlier batches, and ten value screens were answered in under 5 seconds. Seven screens that feed the main averages (under 5 seconds, or under 10 seconds for a block of ten or more rows) were put up for a second look.
+- **Speed.** Checking was faster than in earlier batches, and ten value screens were answered in under 5 seconds. Seven screens that feed the main averages (under 5 seconds, or under 10 seconds for a block of ten or more rows) were put up for a second look. Two of them (NT_X87) later left the main averages. The other five were looked at again on 2 January and marked right.
 - **Later change.** The 45 wolf rows of NT_X87 left the main averages after the fifth batch (see below), which leaves 174 rows from 21 papers.
 - **Limits.** As before, the reviewer saw Claude's number beside the source. The 219 rows are not independent: 45 come from one dove study and 45 from one wolf study, and totals and their splits are both included.
 
@@ -439,7 +439,8 @@ The fifth batch held 44 main-data papers settled in full-text batch 05, and the 
 - **Yellowstone wolves.** Four papers use the same wolves. HT_1671 is used for elk and NT_1180 (third batch) for bison. NT_X87 (fourth batch, 45 rows) and NT_0438 became side results. The 15 first-step rows of NT_1180 now run from encounter to approach, to match. These changes are logged in `corrections.csv`, and no number changed.
 - **Test hooks.** In HA_0008 the total for all hooks includes the hook being tested, so the standard and barbless hooks are used and the total is a side result.
 - **Not fully blind.** HT_2011 was used while the method was being developed in December.
-- **Speed.** These pages were checked faster than any before: the median was about 4 seconds for a value screen, and 113 of 180 took under 5 seconds, including tables of 10 to 39 rows. That is too short to compare every number in the larger tables. So the "marked right" figures above show that nothing looked wrong to the reviewer, not that each number was compared with its source. They should not be used as an error rate unless the larger tables are looked at again.
+- **Speed.** The first check was faster than any before: the median was about 4 seconds for a value screen, and 113 of 180 took under 5 seconds, including tables of 10 to 39 rows. That is too short to compare every number in a larger table. The reviewer therefore looked again at the 17 largest or fastest tables that feed the main averages, and at five screens left from the fourth batch.
+- **Second look.** All 22 screens, with 275 rows, were marked right (95% interval for a screen with an error 0 to 15%). They took 12 to 35 seconds each, about 7 minutes in all. This is a visual comparison and not a second extraction, and the two longest tables (39 and 19 rows) had 21 and 35 seconds. The other screens had only the first check.
 - **Limits.** As before, the reviewer saw Claude's number beside the source, and totals and their splits are both included.
 
 ## 11. Reporting
