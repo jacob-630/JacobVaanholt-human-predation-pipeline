@@ -85,7 +85,7 @@ The natural-predator strings were not widened, and the 49% test was not repeated
 - The list was checked for retractions on 24 December and none were found. Six papers have published corrections that must be read before extraction. No check was possible for 107 papers, mostly because they have no DOI.
 - Papers that can't be obtained are listed as such in the flow diagram.
 
-**Licences.** Papers that reach the project through library subscriptions are on hold for AI reading until the library confirms what the licences allow. If the answer is no, they will need to be read by hand or left out and reported as a limitation.
+**Licences.** Papers that reach the project through library subscriptions were on hold for AI reading until the library confirmed what the licences allow. On 1 January 2027 the reviewer reported its answer: papers already held may be extracted with AI. Papers downloaded through a subscription after that stay on hold while the library looks into journal access. If the answer is no, they will need to be read by hand or left out and reported as a limitation.
 
 ## 7. Data extraction
 
