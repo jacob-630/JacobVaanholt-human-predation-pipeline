@@ -15,7 +15,7 @@ Started 24 December 2026. This is the dated record of what Claude (an AI model m
 | Title and abstract screening | Labelled most records in ASReview using the [screening manual](screening_manual.md). Screened the wider search and the reference lists outside ASReview | See section 2 |
 | Checks after screening | Ran them | Decided every label change that followed |
 | Full-text screening | Read 260 papers, and each excluded one twice. The rest wait for access or licence answers | Judged 78 papers blind, 70 of them from a random 25% sample, and settled every open paper |
-| Data extraction | Tested, then two batches of 20 papers extracted twice on 27 December. The rest of the main run has not started | Checks every number in the main analysis ([extraction manual](extraction_manual.md), section 10) |
+| Data extraction | Tested, then three batches of 20 papers extracted twice (two on 27 December, one on 1 January). The rest of the main run has not started | Checks every number in the main analysis ([extraction manual](extraction_manual.md), section 10) |
 
 ## 2. How many screening decisions had human input
 
@@ -171,6 +171,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | 27 Dec | Two additions to the first batch. The reviewer supplied the online supplement of one paper (NA_0073), and Claude Opus 5.6 (`claude-opus-5-6`) extracted that paper twice more with it, in fresh sessions with brief v1.0. The passes agreed on all 12 results. The reviewer checked these and the last 13 rates from the scanned paper (NT_X59) beside their sources and marked all 25 right, and kept the 12 outside the main averages, as Claude suggested. Claude updated the final records |
 | 27 Dec | Second batch of the main extraction, 20 papers. Claude Opus 5.6 (`claude-opus-5-6`) extracted each paper twice in fresh sessions with brief v1.0, compared the passes and built the same kind of checking page. The page held no planted errors, by the reviewer's decision. The reviewer answered all 256 screens: 211 of 217 values were marked right, four wrong and two not sure. Claude went back to the papers and explained its reading of those six, and the reviewer agreed to keep every number. The reviewer also settled 10 questions, each as Claude suggested, and agreed with what Claude had left out of both batches. Claude then wrote the final records. Details in the extraction manual, section 10 |
 | 1 Jan 2027 | Blind full-text check finished (section 5). Claude Opus 5.6 (`claude-opus-5-6`) had read 260 papers between 24 and 26 December, and its decisions on the form papers stayed sealed until the last blind answer was saved. The reviewer then settled the open papers after seeing Claude's suggestions, the last 25 in one approval of the whole list. Rules 60 to 62 added (manual v1.7). Result: 199 papers included (107 main, 65 rates, 27 context) and 61 excluded. No person has looked at the full text of 35 of the 61 |
+| 1 Jan 2027 | Third batch of the main extraction, 20 papers. Claude Opus 5.6 (`claude-opus-5-6`) extracted each paper twice in fresh sessions with brief v1.0, started from a thread that held no extracted answers, then compared the passes and built the same kind of checking page, again with no planted errors. The reviewer answered all 107 screens: 76 of 78 values were marked right, none wrong and two not sure. Claude reread the two papers behind the unsure answers (two values and two lists of results left out), and the reviewer agreed to keep all four as they were. The reviewer also settled 10 questions, each as Claude suggested. Claude then wrote the final records. Three sessions handled files outside the agreed steps, and this is described in the extraction manual, section 10 |
 
 ## 7. Where practice differed from the written plan
 
@@ -198,6 +199,7 @@ Limits: both steps were designed after seeing which known studies had been misse
 | Repeat test on five papers, passes A and B | 27 Dec | Opus 5.6 | Model name saved in each output file |
 | First extraction batch of 20 papers, passes A and B, comparison and checking page | 27 Dec | Opus 5.6 | Model name saved in each output file; session records |
 | Second extraction batch of 20 papers, passes A and B, comparison and checking page | 27 Dec | Opus 5.6 | Model name saved in each output file; session records |
+| Third extraction batch of 20 papers, passes A and B, comparison and checking page | 1 Jan 2027 | Opus 5.6 | Model name saved in each output file; session records |
 | Full-text screening, comparison with the blind forms | 24 to 26 Dec, 1 Jan | Opus 5.6 | Session records |
 
 Model identifiers are `claude-opus-5-5` and `claude-opus-5-6`. For the main extraction run, the exact name is saved with every pass.

@@ -143,6 +143,9 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | — | When a printed total does not match its own rows, the sum of the rows is used if another table in the paper agrees with it. When the text and a table differ, the table is used if its columns add up. Tries with an unknown outcome are left out of the count. | Decided by the reviewer on 27 December 2026 in the first batch (NT_X59, HA_X246, NT_1092). |
 | — | Also kept outside the main averages: results counted per dive when the dive starts before prey is met, counts scaled up from a survey to a whole region when the real sample size is not printed, a number of shots that is inferred and not printed, and results for a species that is protected from hunting. | Decided by the reviewer on 27 December 2026 in the second batch (NA_0641, HT_0004, HT_1071, HT_0294). |
 | — | A hunter's "harvest opportunity" is the approach stage. A try may be a hunter's day, or a hunter who fired, when the paper gives nothing finer. The unit is noted. | Decided by the reviewer on 27 December 2026 in the second batch (HT_1069, HT_1612). |
+| — | When two papers seem to report the same observations, only the one with more data goes in the main averages. The other is kept for a sensitivity analysis, and the papers share one `study_cluster`. | Decided by the reviewer on 1 January 2027 in the third batch (NA_X164 used, NA_0123 and NA_0905 set outside). |
+| — | Barbless hooks count as normal fishing, not as a test treatment. | Decided by the reviewer on 1 January 2027 in the third batch (HA_X20). Many anglers use them and some waters require them. |
+| — | Also kept outside the main averages: kills divided by hunts when one hunt can give several kills, attempts inferred only from sounds, and bars that do not give whole counts. | Decided by the reviewer on 1 January 2027 in the third batch (NT_1253, NA_1115, NA_1111). |
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 
 ## 7. Automatic checks
@@ -362,6 +365,32 @@ Passes A and B used `claude-opus-5-6` and brief v1.0, again from a thread that h
 - **A wrong reason on one screen.** The second NA_0811 screen gave another paper's reason for keeping the row outside the main averages. The number was right, and the row stays outside because the paper follows one shark and three sightings.
 - **Set aside.** Five printed figures that conflict with a table or with the paper's own counts were replaced by the table or the counts (HA_0343 twice, HT_0089, NA_0460, NA_0934).
 - **Limits.** As in the first batch, the reviewer saw Claude's number beside the source. The outcome for the four values rests on a discussion in which Claude defended its own reading, so the first count is reported as well. The 114 rows are not independent: 41 come from one paper on embedded pellets, and totals and their splits are both included.
+
+### Results of the third batch, 1 January 2027
+
+The reviewer approved 20 more papers, listed in [extraction_batch_03.csv](extraction_batch_03.csv). Sixteen were left from the first ready pool. Four more, released by full-text screening, were drawn at random (seed 20270101). Passes A and B used `claude-opus-5-6` and brief v1.0, again from a thread that held no extracted answers. Each pass gave 332 rows, and 318 had identical numbers. Another four, read from a graph in NA_0606, differed by at most 0.2 percentage points.
+
+| Measure | Result |
+| :-- | --: |
+| Screens answered | 107 (78 with values, 10 questions, 19 lists of results left out) |
+| Values marked right at first | 76 of 78 |
+| Values marked wrong at first | 0 of 78 |
+| Values marked not sure at first | 2 of 78 |
+| Values changed after going back to the paper | 0 of 78 (95% interval 0 to 4.6%) |
+| P and W rows covered | 292 of 292 |
+| R and S rows covered | 33 of 33 |
+| Rows ready for the main analysis | 113, from 12 of the 20 papers |
+| Active checking time | about 56 minutes, or 3 minutes a paper |
+
+One screen can hold a whole table, so there are fewer values than rows.
+
+- **The two not sure.** Both are in HT_0716: male and female deer killed out of deer seen (5 of 303 and 24 of 696). The question was whether the sightings cover both years. They do: 2.74 deer per hunt over the 487 hunts of 2008 and 2009 gives about 1,334, against a printed total of 1,336. The authors dropped 29 of 516 hunts before counting sightings and do not say whether any kills came from those hunts, so the record carries a note.
+- **Questions and left-out results.** The reviewer chose the option Claude suggested for all 10 questions. All 19 lists stay out, two of them after discussion (HT_0716 and HT_0084). One paper, NA_X49, was left out because it describes only chases that succeeded.
+- **Shared videos.** NA_0123 and NA_X164 both report 84.5 hours of video of Australian fur seals from Kanowna Island, in overlapping years. Only NA_X164 is in the main averages. NA_0905 and NA_0934 come from the same colony and may share some of the videos, so all four get one `study_cluster`. NA_0934 was already outside the main averages. The reviewer decided to keep the one remaining usable row of NA_0905 (364 of 389 attempts) outside as well. Neither paper says that the videos are shared, so the overlap is likely but not proven.
+- **Set aside.** Thirteen rows are kept out of the data, each with its reason in the final record. Most are printed figures that conflict with a table or another count in the same paper (for example NA_0745, NA_0193 and NA_X152).
+- **Procedure.** One pass A session (NA_X49) wrote its record through a shell command instead of the file tool. Two pass B sessions (NA_0745 and NA_1111) each opened one saved output file of their own outside their folder. No session failed or was run again.
+- **Speed.** Five value screens were answered in under 5 seconds. They were not checked a second time.
+- **Limits.** As before, the reviewer saw Claude's number beside the source. The 113 rows are not independent: 31 come from one study of wolves and bison and 28 from the fur seal paper, and totals and their splits are both included.
 
 ## 11. Reporting
 
