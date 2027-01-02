@@ -150,6 +150,7 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 | — | **One rule for an attack.** One attack is one go at one animal (or one group), until it is caught or gets away. Repeat shots or bites at the same animal are not new attacks, and all kills count, not only those made with the first shot. A chase is approach, unless the paper defines it by a lunge or a strike. Results counted per hunter’s day or per hunter stay outside the main averages, and so do casts when strikes are counted too. Papers that print only shots stay in, flagged `per shot`, for a sensitivity analysis. Bites at a hook or lure already fit, one per fish. | Decided by the reviewer on 2 January 2027, after five batches had been extracted. Papers had counted attacks per shot, per bite, per animal and per day. The rule was chosen from the stage definitions and from how each paper defines its counts, not from its effect on success rates. It moved 46 results in six papers out of the main averages (HT_X226, HT_X104, NA_0745, NT_X59, HT_1069, HT_1612). No number changed. |
 | — | Steel shot counts as normal hunting. Counts copied from other books into a paper’s own table may be used, flagged `compiled from secondary source`. A hunt may count once for each animal that takes part, flagged `per individual`. Kept outside the main averages: events found when the predator is already eating, and visits past a camera when failed hunts are not recorded. | Decided by the reviewer on 2 January 2027 in the fourth batch (HT_X21, HA_X17, NT_X87, NA_0186, NA_1047). |
+| — | When a predator runs at a group, picks out one animal and kills it, the steps are approach, attack and kill. Scars count as wounding by a predator only when a predator made them, so hook and line scars stay outside. Where a wound survey also counts only the animals with good photos, only those go in the main averages. Prey killed and not eaten counts as lost after the kill. Also kept outside the main averages: animals stranded by falling water, game bred and released for hunting when the paper separates it from wild game, food stolen from another animal when the thief is the predator being studied, and bites by cookie-cutter sharks. | Decided by the reviewer on 2 January 2027 in the fifth and sixth batches (HT_1671, NA_X339, NA_X341, NA_X322, NA_X326, NT_X281, NA_1035, NT_0030, NA_1016, NA_X291). |
 
 ## 7. Automatic checks
 
@@ -415,7 +416,31 @@ The 33 settled main-data papers that were left at that point were extracted as o
 - **The rule for attacks.** It was agreed after the checking page was made, and was applied to the final records. Casts in HA_0475 and first-shot kills in HT_0181 became side results where a later stage or all kills are available. HT_0181 and HT_X21 are flagged `per shot`.
 - **Not fully blind.** The extraction brief uses one result of NT_1265 (34 of 48) as an example.
 - **Speed.** Checking was faster than in earlier batches, and ten value screens were answered in under 5 seconds. Seven screens that feed the main averages (under 5 seconds, or under 10 seconds for a block of ten or more rows) were put up for a second look.
+- **Later change.** The 45 wolf rows of NT_X87 left the main averages after the fifth batch (see below), which leaves 174 rows from 21 papers.
 - **Limits.** As before, the reviewer saw Claude's number beside the source. The 219 rows are not independent: 45 come from one dove study and 45 from one wolf study, and totals and their splits are both included.
+
+### Results of the fifth and sixth batches, 2 January 2027
+
+The fifth batch held 44 main-data papers settled in full-text batch 05, and the sixth 21 from full-text batch 06, listed in [extraction_batch_05.csv](extraction_batch_05.csv) and [extraction_batch_06.csv](extraction_batch_06.csv). Passes A and B used `claude-opus-5-6` and brief v1.0, from separate threads. Each batch had its own checking page.
+
+| Measure | Fifth batch | Sixth batch |
+| :-- | --: | --: |
+| Screens answered | 190 (124 with values or tables, 20 questions, 42 lists of results left out, 4 with names) | 90 (58, 9, 21 and 2) |
+| P and W rows in pass A | 638 | 306 |
+| of which pass B had the same numbers | 578 | 295 |
+| Value screens marked right | 123 of 124 | 58 of 58 |
+| P and W rows in the final records, all shown on the page | 658 | 322 |
+| Rows ready for the main analysis | 292, from 36 of the 44 papers | 86, from 20 of the 21 papers |
+| Active checking time | about 18 minutes | about 7 minutes |
+
+- **The one marked wrong.** HT_0451, Figure 2B, two bars for the parts of the hunting season. The reviewer asked whether the graph shows only when hunting happens. Claude reread it: the axis is "% Wild boar hunting efficacy", the share of boar seen that were shot, so the values were kept. They have no counts and are outside the main averages either way.
+- **Questions.** The reviewer chose the suggested option for all 29.
+- **Changes of place.** HA_0365 has only rates and moved to the rates list. HT_1169 has no stage data and moved to the context list. NT_X275 describes a single kill and was taken out.
+- **Yellowstone wolves.** Four papers use the same wolves. HT_1671 is used for elk and NT_1180 (third batch) for bison. NT_X87 (fourth batch, 45 rows) and NT_0438 became side results. The 15 first-step rows of NT_1180 now run from encounter to approach, to match. These changes are logged in `corrections.csv`, and no number changed.
+- **Test hooks.** In HA_0008 the total for all hooks includes the hook being tested, so the standard and barbless hooks are used and the total is a side result.
+- **Not fully blind.** HT_2011 was used while the method was being developed in December.
+- **Speed.** These pages were checked faster than any before: the median was about 4 seconds for a value screen, and 113 of 180 took under 5 seconds, including tables of 10 to 39 rows. That is too short to compare every number in the larger tables. So the "marked right" figures above show that nothing looked wrong to the reviewer, not that each number was compared with its source. They should not be used as an error rate unless the larger tables are looked at again.
+- **Limits.** As before, the reviewer saw Claude's number beside the source, and totals and their splits are both included.
 
 ## 11. Reporting
 
