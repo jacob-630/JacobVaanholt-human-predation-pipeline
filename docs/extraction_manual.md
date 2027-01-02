@@ -149,6 +149,7 @@ The rules the extractor follows are in the [extraction brief](extraction_brief.m
 | — | Also kept outside the main averages: kills divided by hunts when one hunt can give several kills, attempts inferred only from sounds, and bars that do not give whole counts. | Decided by the reviewer on 1 January 2027 in the third batch (NT_1253, NA_1115, NA_1111). |
 | — | Extract everything in scope whatever the module; module keep-rules (rule 41 etc.) are applied by code. | One pass dropped 60 sightings rows because the HT module doesn't use them; another kept them. Extraction should not depend on that judgement. |
 | — | **One rule for an attack.** One attack is one go at one animal (or one group), until it is caught or gets away. Repeat shots or bites at the same animal are not new attacks, and all kills count, not only those made with the first shot. A chase is approach, unless the paper defines it by a lunge or a strike. Results counted per hunter’s day or per hunter stay outside the main averages, and so do casts when strikes are counted too. Papers that print only shots stay in, flagged `per shot`, for a sensitivity analysis. Bites at a hook or lure already fit, one per fish. | Decided by the reviewer on 2 January 2027, after five batches had been extracted. Papers had counted attacks per shot, per bite, per animal and per day. The rule was chosen from the stage definitions and from how each paper defines its counts, not from its effect on success rates. It moved 46 results in six papers out of the main averages (HT_X226, HT_X104, NA_0745, NT_X59, HT_1069, HT_1612). No number changed. |
+| — | Steel shot counts as normal hunting. Counts copied from other books into a paper’s own table may be used, flagged `compiled from secondary source`. A hunt may count once for each animal that takes part, flagged `per individual`. Kept outside the main averages: events found when the predator is already eating, and visits past a camera when failed hunts are not recorded. | Decided by the reviewer on 2 January 2027 in the fourth batch (HT_X21, HA_X17, NT_X87, NA_0186, NA_1047). |
 
 ## 7. Automatic checks
 
@@ -394,6 +395,27 @@ One screen can hold a whole table, so there are fewer values than rows.
 - **Procedure.** One pass A session (NA_X49) wrote its record through a shell command instead of the file tool. Two pass B sessions (NA_0745 and NA_1111) each opened one saved output file of their own outside their folder. No session failed or was run again.
 - **Speed.** Five value screens were answered in under 5 seconds. They were not checked a second time.
 - **Limits.** As before, the reviewer saw Claude's number beside the source. The 113 rows are not independent: 31 come from one study of wolves and bison and 28 from the fur seal paper, and totals and their splits are both included.
+
+### Results of the fourth batch, 2 January 2027
+
+The 33 settled main-data papers that were left at that point were extracted as one batch, listed in [extraction_batch_04.csv](extraction_batch_04.csv). HA_0066 was included but kept outside the main averages, by an earlier decision. Passes A and B used `claude-opus-5-6` and brief v1.0, from a separate thread. Pass A gave 522 P and W rows, and pass B had the same numbers for 483 of them. Most of the rest were counts that one pass worked out and the other left as a percentage, or extra splits.
+
+| Measure | Result |
+| :-- | --: |
+| Screens answered | 147 (97 with values, 17 questions, 33 lists of results left out) |
+| Values marked right | 97 of 97 (95% interval for errors 0 to 3.7%) |
+| P and W rows covered | 518 of 518 |
+| R and S rows covered | 127 of 127 |
+| Rows ready for the main analysis | 219, from 22 of the 33 papers |
+| Active checking time | about 30 minutes, or 1 minute a paper |
+
+- **Questions.** The reviewer chose the suggested option for 16 of 17 questions. The other was marked not sure: in HT_1628, kangaroos "elude the hunter on 70% of all encounters". The reviewer noted that the 70% could be read as escaped, and that the other 30% covers several stages and should not be used. The 70% is kept outside the main averages, because the paper gives no count and does not say whether the animals got away before or after a shot.
+- **New decisions for all papers.** Steel shot counts as normal hunting. Counts copied from other books into a paper's own table may be used, flagged as compiled. A hunt may be counted once for each animal that takes part (NT_X87), flagged, with one `study_cluster`. Events found when the predator is already eating stay outside the main averages. So do visits past a camera when failed hunts are not recorded.
+- **Shared videos.** NA_0982 and NA_0185 seem to report the same seven sailfish schools, so only NA_0982 is in the main averages. NA_0185 was moved outside and the change is logged. Three striped marlin papers may share videos (NA_0460, NA_0982, NA_1163), and only NA_0460 is used.
+- **The rule for attacks.** It was agreed after the checking page was made, and was applied to the final records. Casts in HA_0475 and first-shot kills in HT_0181 became side results where a later stage or all kills are available. HT_0181 and HT_X21 are flagged `per shot`.
+- **Not fully blind.** The extraction brief uses one result of NT_1265 (34 of 48) as an example.
+- **Speed.** Checking was faster than in earlier batches, and ten value screens were answered in under 5 seconds. Seven screens that feed the main averages (under 5 seconds, or under 10 seconds for a block of ten or more rows) were put up for a second look.
+- **Limits.** As before, the reviewer saw Claude's number beside the source. The 219 rows are not independent: 45 come from one dove study and 45 from one wolf study, and totals and their splits are both included.
 
 ## 11. Reporting
 
