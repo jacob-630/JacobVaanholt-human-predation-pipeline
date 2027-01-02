@@ -33,7 +33,7 @@ The full rules, with reasons, are in the [screening manual](screening_manual.md)
 
 ## 3. Stages and kinds of data
 
-Every hunt is split into the same stages: **encounter, approach, attack, kill, loss**. An optional **contact** stage (hit, struck or hooked, but not yet secured) sits between attack and kill. The contact stage, and counting prey called into range as an approach, are interim rules that the reviewer wants to revisit before extraction (analysis plan, decisions 4 and 5).
+Every hunt is split into the same stages: **encounter, approach, attack, kill, loss**. An optional **contact** stage (hit, struck or hooked, but not yet secured) sits between attack and kill. The contact stage, and counting prey called into range as an approach, were confirmed by the reviewer on 27 December.
 
 | Family | What it is | Use |
 | :-- | :-- | :-- |
