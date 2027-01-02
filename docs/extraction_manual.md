@@ -45,7 +45,7 @@ A paper with no row of any family is excluded at full text, with a reason (secti
 5. **Compare.** Run `src/extraction/compare_passes.py` on the two passes (section 8).
 6. **Review queue.** Run `src/extraction/review_queue.py`. It lists the rows the human reviewer must verify, and why (section 8).
 7. **Human verification.** The reviewer checks each queued row against the page, corrects it if needed, and saves the agreed record as `<record_id>.final.json`.
-8. **Load.** Final records are loaded into the review database (not built yet).
+8. **Load.** Once every screen of a batch is answered and the wrong or unsure ones are settled, the final records are loaded into the review database (section 15).
 
 The PDFs and extraction files stay in `data/`, which git ignores. The code and this manual stay in the repository.
 
@@ -56,6 +56,7 @@ The PDFs and extraction files stay in `data/`, which git ignores. The code and t
 | Full text | `data/raw/fulltext/<record_id>.pdf` |
 | Extraction passes | `data/interim/extraction/<record_id>.passA.json`, `.passB.json` |
 | Agreed record | `data/interim/extraction/<record_id>.final.json` |
+| Review database and its spreadsheets | `data/database/` (section 15) |
 
 `record_id` is the module and the ASReview record id, for example `HT_0123` or `NA_0475`.
 
@@ -455,3 +456,35 @@ Final-brief passes A and B agreed exactly on 166 of 168 rows, on every P and W r
 **Unseen papers.** After the brief was fixed, five more synthetic papers were written that no brief revision had seen: cheetah hunts in two columns with a figure-only value and kleptoparasitism, penguin accelerometer attempts with a video-validated subset, a barbed versus barbless hook trial, a struck-and-lost whale hunt, and a Spanish-language bushmeat paper with decimal commas. Passes A and B found 69 of 72 rows and rejected every trap. The 3 misses and 2 wrong rows (deep hooking of landed bass coded as wounding, by both passes) came from two gaps in the brief: no stage for a hit, strike or hooked fish, and no rule on injuries of captured animals. Rules 17e and 17f (brief v0.8) close them, and a re-run found every row with no wrong rows. Both passes making the same wrong row is a reminder that agreement between passes is not verification.
 
 Limits: the reference is built from Claude passes, so rows every pass missed are invisible to it. This is why the human-extracted validation set (section 10) is still needed. Most test papers are human-predator papers. Some early passes had seen notes about the 20 December pilot, but the final-brief runs saw only the brief and the PDF.
+
+## 15. The review database
+
+The checked final records are the source. `src/database/build_database.py` builds the database from them again each time, so the database is never edited by hand. It is one SQLite file, which keeps every result with its quote, page, check, flags and place in the analysis.
+
+| File in `data/database/` | What it holds |
+| :-- | :-- |
+| `predation.db` | Everything. The table `columns` explains each column |
+| `analysis.csv` | Only the results for the main averages, for R |
+| `all_results.csv`, `papers.csv` | Every result and every paper, as spreadsheets |
+| `labels.csv` | Standard names, and whether a person confirmed them |
+| `links.csv` | Which result is a total and which are its parts, where the records alone don't settle it |
+| `corrections.csv` | Every value changed after the final record was written |
+| `to_settle.csv` | Overlapping results that still need a decision. Empty when all is well |
+
+**What gets in.** A paper needs a settled full-text decision to include it. A result for the main averages needs counts, known stages and a check by a person. If anything fails, the build stops, says why and leaves the old database as it was. After each build, the script reads every value back and compares it with the records. Results outside the main averages are loaded too, marked with the reason, but they are not in `analysis.csv`.
+
+**Totals and parts.** A paper often gives a total and its split by sex, season or prey. Both are kept. `count_totals` marks the rows that count each hunt once with totals preferred, and `count_parts` does the same with the finest split. Use one or the other, never all rows. The analysis plan decides which.
+
+**Standard names.** Papers name the same predator or method in different words, so each row also gets a standard predator species, hunter kind and prey group. The paper's own wording stays beside them. For natural predators, the hunter kind is the species. For humans it is gun, bow, hook and line, spear or harpoon, trap, mixed or not stated. This split can be changed in `labels.csv` without touching a record.
+
+**Why prey was lost.** Each loss gets one reason:
+
+- *escaped*: got away alive, wounded or off the hook
+- *not retrieved*: struck but never secured, and may be dead
+- *stolen*: taken by another animal
+
+**Who decides the names.** Claude suggests them and the reviewer confirms or changes each one. `src/database/apply_names.py` records the answers and counts the changes. After at least 100 confirmed names with 2% or fewer changed, the reviewer may choose to see only new or unclear names plus a random 20%. If a later batch goes above 2%, every name is checked again.
+
+**Changing a value later.** Use `src/database/fix_value.py`. It changes the record and logs the old value, the new value, the date and the reason. Then build again. The build stops if a logged correction is missing from the record.
+
+**Study quality.** The table `study_quality` is empty until the checklist is agreed.
