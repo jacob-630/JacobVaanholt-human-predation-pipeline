@@ -35,3 +35,14 @@ Claude reads each paper twice, following the [extraction brief](../docs/extracti
 | 3 | `review_queue.py` | Makes the list of rows a person must check |
 | Validation | `form_to_reference.py` | Turns the answers of the human reviewer, who works blind, into reference files |
 | Validation | `validation_metrics.py` | Compares Claude's rows with those reference files |
+
+## 4. `database/`: from checked records to one database
+
+The rules are in section 15 of the [extraction manual](../docs/extraction_manual.md).
+
+| Order | Script | What it does |
+| --: | :-- | :-- |
+| 1 | `build_database.py` | Checks the final records, builds the database and its spreadsheets, and compares every value with the records |
+| 2 | `export_page.py` | Writes the data files for the page that searches the database and the page where a person confirms standard names |
+| 3 | `apply_names.py` | Puts those answers into `labels.csv`. Run step 1 again afterwards |
+| Later | `fix_value.py` | Corrects one value in a final record and logs the change. Run step 1 again afterwards |
