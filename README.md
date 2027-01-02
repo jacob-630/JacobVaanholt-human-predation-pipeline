@@ -17,7 +17,7 @@ Honours project, University of Victoria. Supervisor: Prof. Chris Darimont.
 | Searches (Web of Science, four modules, plus later additions) | Done. An extra search for injury studies was added on 26 December and is screened |
 | Title and abstract screening | Every record found has been screened. An outside check is outstanding |
 | Full texts | Under way. 1,267 papers on the list |
-| Data extraction | Tested. Two batches of 20 papers done, the rest of the main run has not started |
+| Data extraction | Tested. Three batches of 20 papers done, the rest of the main run has not started |
 | Analysis | [Draft proposal](docs/analysis_plan.md), not agreed yet |
 
 Claude, an AI model, labelled most records in screening, using written rules set by a human reviewer. What it did, how it was checked and what went wrong is in the [AI use log](docs/ai_use_log.md).

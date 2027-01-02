@@ -128,7 +128,7 @@ See the [analysis plan](analysis_plan.md). It is a draft proposal with open deci
 | Dates | 1980 to 2026 | No limit so far, decision open |
 | Outcome | Not defined | Stages and the four data families |
 | Screening | ASReview, method not described | ASReview with Claude labelling most records, stopping rule and checks. The records left over were then screened too |
-| Extraction | Two Claude passes with human checking (added in December) | The same, two batches of 20 papers done |
+| Extraction | Two Claude passes with human checking (added in December) | The same, three batches of 20 papers done |
 | Study quality | None | Proposed |
 | Analysis | None | Proposed |
 
